@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { checkRateLimit } from "@/lib/rate-limit";
 import { MIN_SCORE, RateLimitError, searchChunks } from "@/lib/search";
 
 export async function POST(request: Request) {
@@ -18,6 +19,14 @@ export async function POST(request: Request) {
   }
 
   try {
+    const limit = await checkRateLimit(request);
+    if (!limit.ok) {
+      return NextResponse.json(
+        { error: `Terlalu banyak pencarian. Coba lagi dalam ${limit.retryAfter} detik.` },
+        { status: 429, headers: { "Retry-After": String(limit.retryAfter) } },
+      );
+    }
+
     const results = await searchChunks(question);
     return NextResponse.json({ results, minScore: MIN_SCORE });
   } catch (error) {
