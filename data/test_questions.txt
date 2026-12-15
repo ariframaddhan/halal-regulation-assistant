@@ -1,0 +1,13 @@
+# label | question
+in | Apa 5 kriteria SJPH?
+in | Apa kewajiban pelatihan bagi Penyelia Halal?
+in | Bagaimana monitoring dan evaluasi pedoman SJPH dilakukan?
+in | Apakah stunning diperbolehkan?
+in | Apakah stuning diperbolehkan?
+in | Berapa lama waktu stunning ke penyembelihan ?
+in | Berapa jumlah juru sembelih halal ?
+in | Minimal berapa kali audit internal ?
+in | Stunning yang diperbolehkan?
+in | Apakah NKV wajib ?
+out | Berapa bea masuk untuk impor laptop?
+out | Bagaimana cara mengurus NIB untuk usaha baru?
