@@ -4,6 +4,7 @@ import { useState } from "react";
 
 type Result = {
   id: string;
+  source: string;
   citation: string;
   heading: string | null;
   pageStart: number | null;
@@ -31,6 +32,8 @@ const t = {
   aiNote: "Jawaban dibuat otomatis oleh AI dari kutipan di bawah. Periksa sumbernya.",
   sources: "Sumber",
   related: "Kutipan terkait",
+  openDocument: "Buka dokumen",
+  newTab: "tab baru",
 };
 
 const exampleQuestions = [
@@ -41,6 +44,12 @@ const exampleQuestions = [
 function preview(text: string) {
   const flat = text.replace(/\s+/g, " ");
   return flat.length > 220 ? `${flat.slice(0, 220)}...` : flat;
+}
+
+function documentUrl(r: Result) {
+  // PDF viewers jump to the page given in the #page fragment.
+  const page = r.pageStart ? `#page=${r.pageStart}` : "";
+  return `/dokumen/${encodeURIComponent(r.source)}.pdf${page}`;
 }
 
 export default function Chat() {
@@ -138,6 +147,16 @@ export default function Chat() {
                           </summary>
                           <p className="mt-3 whitespace-pre-line">{r.content}</p>
                         </details>
+                        <a
+                          href={documentUrl(r)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${t.openDocument}: ${r.citation} (${t.newTab})`}
+                          className="mt-3 inline-block text-sm font-medium text-blue-700 hover:underline dark:text-blue-300"
+                        >
+                          {t.openDocument}
+                          {r.pageStart ? ` (hlm. ${r.pageStart})` : ""}
+                        </a>
                       </li>
                     ))}
                   </ul>

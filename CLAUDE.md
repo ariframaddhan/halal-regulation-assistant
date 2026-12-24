@@ -23,7 +23,7 @@ Python scripts use the `.venv` virtualenv (there is no requirements file) and **
 
 ```bash
 # Ingestion pipeline, in order
-.venv/Scripts/python scripts/extract.py        # data/raw/*.pdf -> data/text/*.txt with [[PAGE n]] markers
+.venv/Scripts/python scripts/extract.py        # public/dokumen/*.pdf -> data/text/*.txt with [[PAGE n]] markers
 .venv/Scripts/python scripts/chunk.py          # data/text + data/sources.json -> data/chunks.json
 .venv/Scripts/python scripts/check_chunks.py   # sanity check: tiny chunks, random samples
 .venv/Scripts/python scripts/embed.py          # chunks.json -> Postgres `chunks` table (--reset truncates it first)
@@ -52,7 +52,7 @@ Python scripts use the `.venv` virtualenv (there is no requirements file) and **
 ## Things to know before changing code
 
 - **Some of the database schema is not in the repo.** `embed.py` creates `chunks` without the `tsv` column that `lib/search.ts` queries, and nothing creates the `rate_limits` table (it needs a unique constraint on `(key, window_start)`). A fresh database needs both added by hand. `embed.py` doesn't write `tsv`, so it has to be populated by the database.
-- **Adding a document:** the PDF's filename stem must be a key in `data/sources.json` (`title`, `short`); `chunk.py` only processes documents listed there. The stem also becomes the chunk ID prefix and the document name used in `data/eval_questions.txt`.
+- **Adding a document:** PDFs go in `public/dokumen/`, which the site serves publicly at `/dokumen/<stem>.pdf` (source cards link there), so only add documents cleared for public download. The PDF's filename stem must be a key in `data/sources.json` (`title`, `short`); `chunk.py` only processes documents listed there. The stem also becomes the chunk ID prefix and the document name used in `data/eval_questions.txt`.
 - **`embed.py` skips chunk IDs already stored.** IDs are sequential per document, so after changing chunking or text, run it with `--reset` or old content stays in the database. It is deliberately slow because of Voyage rate limits.
 - **The embedding model must match everywhere:** `voyage-4` is hardcoded in `lib/search.ts`, `embed.py`, `evaluate.py` and `search.py`, and the column is `vector(1024)`. Documents are embedded with `input_type="document"`, questions with `"query"`.
 - **`evaluate.py` measures vector search only,** not the keyword half or the fusion. Use its cut-off table to tune `MIN_SCORE`, but check fusion changes through the running app.

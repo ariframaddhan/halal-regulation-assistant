@@ -3,6 +3,7 @@ import glossary from "@/data/glossary.json";
 
 export type SearchResult = {
   id: string;
+  source: string; // PDF filename stem, served at /dokumen/{source}.pdf
   citation: string;
   heading: string | null;
   pageStart: number | null;
@@ -101,6 +102,7 @@ async function findRareTerms(sql: Sql, terms: string[]): Promise<string[]> {
 function toResult(row: Row, keyword: boolean): SearchResult {
   return {
     id: row.id as string,
+    source: row.source as string,
     citation: row.citation as string,
     heading: (row.heading as string) || null,
     pageStart: row.page_start as number | null,
@@ -130,7 +132,7 @@ export async function searchChunks(
   const noRows: Row[] = [];
   const [byMeaning, byKeyword] = await Promise.all([
     sql`
-      SELECT id, citation, heading, page_start, page_end, content,
+      SELECT id, source, citation, heading, page_start, page_end, content,
              1 - (embedding <=> ${vector}::vector) AS score
       FROM chunks
       WHERE kind = 'content'
@@ -139,7 +141,7 @@ export async function searchChunks(
     `,
     rareTerms.length > 0
       ? sql`
-          SELECT id, citation, heading, page_start, page_end, content,
+          SELECT id, source, citation, heading, page_start, page_end, content,
                  1 - (embedding <=> ${vector}::vector) AS score
           FROM chunks, to_tsquery('simple', ${tsQuery}) AS q
           WHERE kind = 'content' AND tsv @@ q

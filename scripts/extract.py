@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pymupdf
 
-RAW = Path("data/raw")
+RAW = Path("public/dokumen")  # also served by the site at /dokumen/
 OUT = Path("data/text")
 OUT.mkdir(parents=True, exist_ok=True)
 
