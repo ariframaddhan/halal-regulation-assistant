@@ -19,7 +19,7 @@ HEADING = re.compile(
 ALL_CAPS = re.compile(r"^[A-Z][A-Z\s,&/()\-]{7,}$")
 ITEM_START = re.compile(r"^(?:\d+(?:\.\d+)*\.|[A-Za-z]\.|\(\d+\))\s+\S")
 LONE_MARKER = re.compile(r"^(?:\d+(?:\.\d+)*\.|[A-Za-z]\.|\(\d+\))$")
-SHORT_WORD = re.compile(r"^[A-Za-z][A-Za-z ]*$")
+HEADER_LINES = 12  # how far down a page to look for header lines
 
 
 def is_caps_heading(line):
@@ -46,24 +46,35 @@ def load_lines(path):
 
 
 def drop_repeated(lines):
-    """Remove running headers/footers and stray words that repeat across many pages."""
-    pages = {p for p, _ in lines if p is not None}
-    if len(pages) < 4:
-        return lines
-    seen = {}
+    """Remove the running header (signature stamps, page number) from the top of each page.
+
+    Only the unbroken run of header lines at the start of a page is removed. Justified text
+    often puts ordinary words such as "yang" or "dan" alone on a line, so a repeated line in
+    the body must never be treated as noise.
+    """
+    pages = {}
     for p, line in lines:
-        seen.setdefault(line, set()).add(p)
-    long_limit = max(3, int(0.4 * len(pages)))
-    short_limit = max(3, int(0.25 * len(pages)))
-    noisy = set()
-    for line, ps in seen.items():
-        if 8 <= len(line) < 100 and len(ps) >= long_limit:
-            noisy.add(line)
-        elif len(line) < 13 and SHORT_WORD.match(line) and len(ps) >= short_limit:
-            noisy.add(line)
-    if noisy:
-        print(f"  removed repeated lines: {sorted(noisy)}")
-    return [(p, l) for p, l in lines if l not in noisy]
+        pages.setdefault(p, []).append(line)
+    if None in pages or len(pages) < 4:
+        return lines
+
+    seen = {}
+    for page_lines in pages.values():
+        for line in set(page_lines[:HEADER_LINES]):
+            seen[line] = seen.get(line, 0) + 1
+    header = {line for line, n in seen.items() if n >= max(3, 0.6 * len(pages))}
+
+    out = []
+    for p, page_lines in pages.items():
+        start = 0
+        while start < len(page_lines) and (
+            page_lines[start] in header or page_lines[start] == str(p)
+        ):
+            start += 1
+        out.extend((p, line) for line in page_lines[start:])
+    if header:
+        print(f"  removed page header lines: {sorted(header)}")
+    return out
 
 
 def chunk_lines(lines):
