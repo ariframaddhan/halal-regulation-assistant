@@ -1,0 +1,1977 @@
+{
+  "date": "2026-12-15T20:43:26",
+  "model": "voyage-4",
+  "tests": [
+    {
+      "label": "in",
+      "expected": [
+        "keputusan-kepala-bpjph-20-2023",
+        "keputusan-kepala-bpjph-371-2026",
+        "keputusan-kepala-bpjph-373-2026",
+        "keputusan-kepala-bpjph-381-2026"
+      ],
+      "question": "Apakah produk yang dikemas ulang boleh disertifikasi halal?",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-372-2026",
+          "citation": "Keputusan BPJPH 372/2026, hlm. 14",
+          "score": 0.6362230560912625
+        },
+        {
+          "source": "keputusan-kepala-bpjph-373-2026",
+          "citation": "Keputusan BPJPH 373/2026, hlm. 14",
+          "score": 0.6181973034680718
+        },
+        {
+          "source": "keputusan-kepala-bpjph-20-2023",
+          "citation": "Keputusan BPJPH 20/2023, hlm. 14",
+          "score": 0.6101160150558932
+        },
+        {
+          "source": "keputusan-kepala-bpjph-381-2026",
+          "citation": "Keputusan BPJPH 381/2026, hlm. 17",
+          "score": 0.600227457278151
+        },
+        {
+          "source": "keputusan-kepala-bpjph-376-2026",
+          "citation": "Keputusan BPJPH 376/2026, hlm. 7",
+          "score": 0.5926419143294157
+        }
+      ],
+      "top_score": 0.6362230560912625,
+      "rank": 2
+    },
+    {
+      "label": "in",
+      "expected": [
+        "keputusan-kepala-bpjph-20-2023",
+        "keputusan-kepala-bpjph-371-2026",
+        "keputusan-kepala-bpjph-373-2026",
+        "keputusan-kepala-bpjph-381-2026"
+      ],
+      "question": "syarat bahan pengemas produk halal",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-406-2026",
+          "citation": "Keputusan BPJPH 406/2026, hlm. 19",
+          "score": 0.7159345790089293
+        },
+        {
+          "source": "keputusan-kepala-bpjph-373-2026",
+          "citation": "Keputusan BPJPH 373/2026, hlm. 14",
+          "score": 0.6775425086208443
+        },
+        {
+          "source": "keputusan-kepala-bpjph-406-2026",
+          "citation": "Keputusan BPJPH 406/2026, hlm. 19",
+          "score": 0.6743694751703113
+        },
+        {
+          "source": "keputusan-kepala-bpjph-381-2026",
+          "citation": "Keputusan BPJPH 381/2026, hlm. 11",
+          "score": 0.6658334333698074
+        },
+        {
+          "source": "keputusan-kepala-bpjph-372-2026",
+          "citation": "Keputusan BPJPH 372/2026, hlm. 14",
+          "score": 0.6644071932567119
+        }
+      ],
+      "top_score": 0.7159345790089293,
+      "rank": 2
+    },
+    {
+      "label": "in",
+      "expected": [
+        "keputusan-kepala-bpjph-371-2026",
+        "keputusan-kepala-bpjph-372-2026",
+        "keputusan-kepala-bpjph-373-2026",
+        "keputusan-kepala-bpjph-374-2026"
+      ],
+      "question": "Apa yang harus dilakukan dengan produk yang tidak memenuhi kriteria halal?",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-372-2026",
+          "citation": "Keputusan BPJPH 372/2026, hlm. 15",
+          "score": 0.6999279081778471
+        },
+        {
+          "source": "keputusan-kepala-bpjph-20-2023",
+          "citation": "Keputusan BPJPH 20/2023, hlm. 15",
+          "score": 0.6891463028366939
+        },
+        {
+          "source": "keputusan-kepala-bpjph-374-2026",
+          "citation": "Keputusan BPJPH 374/2026, hlm. 12",
+          "score": 0.6795178640319902
+        },
+        {
+          "source": "keputusan-kepala-bpjph-381-2026",
+          "citation": "Keputusan BPJPH 381/2026, hlm. 17",
+          "score": 0.6785823511232347
+        },
+        {
+          "source": "keputusan-kepala-bpjph-370-2026",
+          "citation": "Keputusan BPJPH 370/2026, hlm. 14",
+          "score": 0.6743434064677367
+        }
+      ],
+      "top_score": 0.6999279081778471,
+      "rank": 1
+    },
+    {
+      "label": "in",
+      "expected": [
+        "keputusan-kepala-bpjph-371-2026",
+        "keputusan-kepala-bpjph-372-2026",
+        "keputusan-kepala-bpjph-373-2026",
+        "keputusan-kepala-bpjph-374-2026"
+      ],
+      "question": "produk gagal halal boleh diolah ulang lalu dijual sebagai halal?",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-372-2026",
+          "citation": "Keputusan BPJPH 372/2026, hlm. 14",
+          "score": 0.5982033727411519
+        },
+        {
+          "source": "keputusan-kepala-bpjph-382-2026",
+          "citation": "Keputusan BPJPH 382/2026, hlm. 10",
+          "score": 0.5860437154769897
+        },
+        {
+          "source": "keputusan-kepala-bpjph-20-2023",
+          "citation": "Keputusan BPJPH 20/2023, hlm. 15",
+          "score": 0.5840024278166104
+        },
+        {
+          "source": "keputusan-kepala-bpjph-382-2026",
+          "citation": "Keputusan BPJPH 382/2026, hlm. 9",
+          "score": 0.5830879211425781
+        },
+        {
+          "source": "keputusan-kepala-bpjph-372-2026",
+          "citation": "Keputusan BPJPH 372/2026, hlm. 15",
+          "score": 0.5727629236210267
+        }
+      ],
+      "top_score": 0.5982033727411519,
+      "rank": 1
+    },
+    {
+      "label": "in",
+      "expected": [
+        "keputusan-kepala-bpjph-370-2026",
+        "keputusan-kepala-bpjph-373-2026",
+        "keputusan-kepala-bpjph-374-2026",
+        "keputusan-kepala-bpjph-381-2026"
+      ],
+      "question": "Apa saja yang harus ada dalam prosedur PPH tertulis untuk bahan?",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-374-2026",
+          "citation": "Keputusan BPJPH 374/2026, hlm. 11",
+          "score": 0.6766946920777609
+        },
+        {
+          "source": "keputusan-kepala-bpjph-381-2026",
+          "citation": "Keputusan BPJPH 381/2026, hlm. 15",
+          "score": 0.6620125170361292
+        },
+        {
+          "source": "keputusan-kepala-bpjph-373-2026",
+          "citation": "Keputusan BPJPH 373/2026, hlm. 13",
+          "score": 0.6578390974614864
+        },
+        {
+          "source": "keputusan-kepala-bpjph-370-2026",
+          "citation": "Keputusan BPJPH 370/2026, hlm. 11",
+          "score": 0.6461004596442421
+        },
+        {
+          "source": "keputusan-kepala-bpjph-377-2026",
+          "citation": "Keputusan BPJPH 377/2026, hlm. 16",
+          "score": 0.6452978445678379
+        }
+      ],
+      "top_score": 0.6766946920777609,
+      "rank": 1
+    },
+    {
+      "label": "in",
+      "expected": [
+        "keputusan-kepala-bpjph-370-2026",
+        "keputusan-kepala-bpjph-373-2026",
+        "keputusan-kepala-bpjph-374-2026",
+        "keputusan-kepala-bpjph-381-2026"
+      ],
+      "question": "cara memilih dan menyetujui pemasok bahan produk halal",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-370-2026",
+          "citation": "Keputusan BPJPH 370/2026, hlm. 11",
+          "score": 0.6265331434964895
+        },
+        {
+          "source": "keputusan-kepala-bpjph-381-2026",
+          "citation": "Keputusan BPJPH 381/2026, hlm. 15",
+          "score": 0.6232959550552387
+        },
+        {
+          "source": "keputusan-kepala-bpjph-371-2026",
+          "citation": "Keputusan BPJPH 371/2026, hlm. 14",
+          "score": 0.6073459461755112
+        },
+        {
+          "source": "keputusan-kepala-bpjph-406-2026",
+          "citation": "Keputusan BPJPH 406/2026, hlm. 38",
+          "score": 0.5940644257145604
+        },
+        {
+          "source": "keputusan-kepala-bpjph-20-2023",
+          "citation": "Keputusan BPJPH 20/2023, hlm. 6",
+          "score": 0.5893846398959292
+        }
+      ],
+      "top_score": 0.6265331434964895,
+      "rank": 1
+    },
+    {
+      "label": "in",
+      "expected": [
+        "keputusan-kepala-bpjph-160-2026",
+        "keputusan-kepala-bpjph-377-2026"
+      ],
+      "question": "Stunning apa yang diizinkan untuk hewan ruminansia?",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-377-2026",
+          "citation": "Keputusan BPJPH 377/2026, hlm. 12",
+          "score": 0.47269669932933567
+        },
+        {
+          "source": "keputusan-kepala-bpjph-160-2026",
+          "citation": "Keputusan BPJPH 160/2026, hlm. 7",
+          "score": 0.4618006899119541
+        },
+        {
+          "source": "keputusan-kepala-bpjph-160-2026",
+          "citation": "Keputusan BPJPH 160/2026, hlm. 10",
+          "score": 0.4343486608890478
+        },
+        {
+          "source": "keputusan-kepala-bpjph-160-2026",
+          "citation": "Keputusan BPJPH 160/2026, hlm. 15",
+          "score": 0.3901259157399395
+        },
+        {
+          "source": "keputusan-kepala-bpjph-377-2026",
+          "citation": "Keputusan BPJPH 377/2026, hlm. 11",
+          "score": 0.3869020073180326
+        }
+      ],
+      "top_score": 0.47269669932933567,
+      "rank": 1
+    },
+    {
+      "label": "in",
+      "expected": [
+        "keputusan-kepala-bpjph-160-2026",
+        "keputusan-kepala-bpjph-377-2026"
+      ],
+      "question": "stunning unggas yang boleh apa",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-377-2026",
+          "citation": "Keputusan BPJPH 377/2026, hlm. 12",
+          "score": 0.4203262108856034
+        },
+        {
+          "source": "keputusan-kepala-bpjph-160-2026",
+          "citation": "Keputusan BPJPH 160/2026, hlm. 10",
+          "score": 0.3978319764137297
+        },
+        {
+          "source": "keputusan-kepala-bpjph-377-2026",
+          "citation": "Keputusan BPJPH 377/2026, hlm. 12",
+          "score": 0.38137388936437444
+        },
+        {
+          "source": "keputusan-kepala-bpjph-160-2026",
+          "citation": "Keputusan BPJPH 160/2026, hlm. 7",
+          "score": 0.3547829178105102
+        },
+        {
+          "source": "keputusan-kepala-bpjph-377-2026",
+          "citation": "Keputusan BPJPH 377/2026, hlm. 6",
+          "score": 0.3388422732510217
+        }
+      ],
+      "top_score": 0.4203262108856034,
+      "rank": 1
+    },
+    {
+      "label": "in",
+      "expected": [
+        "keputusan-kepala-bpjph-160-2026",
+        "keputusan-kepala-bpjph-377-2026"
+      ],
+      "question": "stuning ruminansia diizinkan apa saja",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-160-2026",
+          "citation": "Keputusan BPJPH 160/2026, hlm. 7",
+          "score": 0.415323833784603
+        },
+        {
+          "source": "keputusan-kepala-bpjph-377-2026",
+          "citation": "Keputusan BPJPH 377/2026, hlm. 12",
+          "score": 0.40852053190828974
+        },
+        {
+          "source": "keputusan-kepala-bpjph-160-2026",
+          "citation": "Keputusan BPJPH 160/2026, hlm. 15",
+          "score": 0.37146813784444754
+        },
+        {
+          "source": "keputusan-kepala-bpjph-160-2026",
+          "citation": "Keputusan BPJPH 160/2026, hlm. 10",
+          "score": 0.36387900329357437
+        },
+        {
+          "source": "keputusan-kepala-bpjph-371-2026",
+          "citation": "Keputusan BPJPH 371/2026, hlm. 12",
+          "score": 0.3462637869276879
+        }
+      ],
+      "top_score": 0.415323833784603,
+      "rank": 1
+    },
+    {
+      "label": "in",
+      "expected": [
+        "keputusan-kepala-bpjph-160-2026",
+        "keputusan-kepala-bpjph-377-2026"
+      ],
+      "question": "Apa persyaratan hewan ternak yang akan disembelih secara halal?",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-160-2026",
+          "citation": "Keputusan BPJPH 160/2026, hlm. 9",
+          "score": 0.7066892981529236
+        },
+        {
+          "source": "keputusan-kepala-bpjph-160-2026",
+          "citation": "Keputusan BPJPH 160/2026, hlm. 7",
+          "score": 0.6935774453190083
+        },
+        {
+          "source": "keputusan-kepala-bpjph-377-2026",
+          "citation": "Keputusan BPJPH 377/2026, hlm. 10",
+          "score": 0.6689781941201502
+        },
+        {
+          "source": "keputusan-kepala-bpjph-377-2026",
+          "citation": "Keputusan BPJPH 377/2026, hlm. 11",
+          "score": 0.6564481258392334
+        },
+        {
+          "source": "keputusan-kepala-bpjph-20-2023",
+          "citation": "Keputusan BPJPH 20/2023, hlm. 8",
+          "score": 0.6517478823661804
+        }
+      ],
+      "top_score": 0.7066892981529236,
+      "rank": 1
+    },
+    {
+      "label": "in",
+      "expected": [
+        "keputusan-kepala-bpjph-160-2026",
+        "keputusan-kepala-bpjph-377-2026"
+      ],
+      "question": "Apa pengertian stunning?",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-377-2026",
+          "citation": "Keputusan BPJPH 377/2026, hlm. 12",
+          "score": 0.22596762257717928
+        },
+        {
+          "source": "keputusan-kepala-bpjph-160-2026",
+          "citation": "Keputusan BPJPH 160/2026, hlm. 7",
+          "score": 0.22216105792986818
+        },
+        {
+          "source": "keputusan-kepala-bpjph-160-2026",
+          "citation": "Keputusan BPJPH 160/2026, hlm. 10",
+          "score": 0.20537208286690256
+        },
+        {
+          "source": "keputusan-kepala-bpjph-377-2026",
+          "citation": "Keputusan BPJPH 377/2026, hlm. 12",
+          "score": 0.2030792292262057
+        },
+        {
+          "source": "keputusan-kepala-bpjph-374-2026",
+          "citation": "Keputusan BPJPH 374/2026, hlm. 5",
+          "score": 0.19333405454957842
+        }
+      ],
+      "top_score": 0.22596762257717928,
+      "rank": 1
+    },
+    {
+      "label": "in",
+      "expected": [
+        "keputusan-kepala-bpjph-160-2026",
+        "keputusan-kepala-bpjph-377-2026"
+      ],
+      "question": "Apa itu RPH?",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-160-2026",
+          "citation": "Keputusan BPJPH 160/2026, hlm. 6",
+          "score": 0.37145570686723617
+        },
+        {
+          "source": "keputusan-kepala-bpjph-373-2026",
+          "citation": "Keputusan BPJPH 373/2026, hlm. 6",
+          "score": 0.3327836195955509
+        },
+        {
+          "source": "keputusan-kepala-bpjph-377-2026",
+          "citation": "Keputusan BPJPH 377/2026, hlm. 6",
+          "score": 0.325926901234347
+        },
+        {
+          "source": "keputusan-kepala-bpjph-373-2026",
+          "citation": "Keputusan BPJPH 373/2026, hlm. 6",
+          "score": 0.3174886325015267
+        },
+        {
+          "source": "keputusan-kepala-bpjph-372-2026",
+          "citation": "Keputusan BPJPH 372/2026, hlm. 6",
+          "score": 0.3139375857151999
+        }
+      ],
+      "top_score": 0.37145570686723617,
+      "rank": 1
+    },
+    {
+      "label": "in",
+      "expected": [
+        "keputusan-kepala-bpjph-20-2023",
+        "keputusan-kepala-bpjph-373-2026",
+        "keputusan-kepala-bpjph-374-2026",
+        "keputusan-kepala-bpjph-376-2026"
+      ],
+      "question": "Apa saja tanggung jawab pelaku usaha dalam menerapkan SJPH?",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-376-2026",
+          "citation": "Keputusan BPJPH 376/2026, hlm. 8",
+          "score": 0.6877089328939371
+        },
+        {
+          "source": "keputusan-kepala-bpjph-377-2026",
+          "citation": "Keputusan BPJPH 377/2026, hlm. 15",
+          "score": 0.6866315380774095
+        },
+        {
+          "source": "keputusan-kepala-bpjph-374-2026",
+          "citation": "Keputusan BPJPH 374/2026, hlm. 8",
+          "score": 0.686476171016698
+        },
+        {
+          "source": "keputusan-kepala-bpjph-373-2026",
+          "citation": "Keputusan BPJPH 373/2026, hlm. 9",
+          "score": 0.685482164784742
+        },
+        {
+          "source": "keputusan-kepala-bpjph-20-2023",
+          "citation": "Keputusan BPJPH 20/2023, hlm. 6",
+          "score": 0.6853186829928618
+        }
+      ],
+      "top_score": 0.6877089328939371,
+      "rank": 1
+    },
+    {
+      "label": "in",
+      "expected": [
+        "keputusan-kepala-bpjph-375-2026",
+        "keputusan-kepala-bpjph-376-2026",
+        "keputusan-kepala-bpjph-377-2026",
+        "keputusan-kepala-bpjph-382-2026"
+      ],
+      "question": "Bagaimana cara mensosialisasikan kebijakan halal ke semua pihak terkait?",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-382-2026",
+          "citation": "Keputusan BPJPH 382/2026, hlm. 8",
+          "score": 0.6554257293774385
+        },
+        {
+          "source": "keputusan-kepala-bpjph-377-2026",
+          "citation": "Keputusan BPJPH 377/2026, hlm. 15",
+          "score": 0.5774760405762134
+        },
+        {
+          "source": "keputusan-kepala-bpjph-375-2026",
+          "citation": "Keputusan BPJPH 375/2026, hlm. 8",
+          "score": 0.5762871332083133
+        },
+        {
+          "source": "keputusan-kepala-bpjph-372-2026",
+          "citation": "Keputusan BPJPH 372/2026, hlm. 10",
+          "score": 0.5756322741508647
+        },
+        {
+          "source": "keputusan-kepala-bpjph-370-2026",
+          "citation": "Keputusan BPJPH 370/2026, hlm. 8",
+          "score": 0.5649075767453059
+        }
+      ],
+      "top_score": 0.6554257293774385,
+      "rank": 1
+    },
+    {
+      "label": "in",
+      "expected": [
+        "keputusan-kepala-bpjph-371-2026",
+        "keputusan-kepala-bpjph-373-2026",
+        "keputusan-kepala-bpjph-374-2026",
+        "keputusan-kepala-bpjph-376-2026",
+        "keputusan-kepala-bpjph-381-2026",
+        "keputusan-kepala-bpjph-382-2026"
+      ],
+      "question": "Berapa kali monitoring dan evaluasi pedoman SJPH dilakukan setahun?",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-382-2026",
+          "citation": "Keputusan BPJPH 382/2026, hlm. 13",
+          "score": 0.7472953868474442
+        },
+        {
+          "source": "keputusan-kepala-bpjph-375-2026",
+          "citation": "Keputusan BPJPH 375/2026, hlm. 17",
+          "score": 0.7379507926033132
+        },
+        {
+          "source": "keputusan-kepala-bpjph-377-2026",
+          "citation": "Keputusan BPJPH 377/2026, hlm. 20",
+          "score": 0.7356472357967693
+        },
+        {
+          "source": "keputusan-kepala-bpjph-406-2026",
+          "citation": "Keputusan BPJPH 406/2026, hlm. 34",
+          "score": 0.7322697421232102
+        },
+        {
+          "source": "keputusan-kepala-bpjph-376-2026",
+          "citation": "Keputusan BPJPH 376/2026, hlm. 17",
+          "score": 0.7264264605514428
+        }
+      ],
+      "top_score": 0.7472953868474442,
+      "rank": 1
+    },
+    {
+      "label": "in",
+      "expected": [
+        "keputusan-kepala-bpjph-370-2026",
+        "keputusan-kepala-bpjph-371-2026",
+        "keputusan-kepala-bpjph-381-2026"
+      ],
+      "question": "Apakah bangkai ikan dan belalang halal?",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-371-2026",
+          "citation": "Keputusan BPJPH 371/2026, hlm. 12",
+          "score": 0.4995518028468977
+        },
+        {
+          "source": "keputusan-kepala-bpjph-381-2026",
+          "citation": "Keputusan BPJPH 381/2026, hlm. 13",
+          "score": 0.4984224139703768
+        },
+        {
+          "source": "keputusan-kepala-bpjph-20-2023",
+          "citation": "Keputusan BPJPH 20/2023, hlm. 7",
+          "score": 0.47083028977097885
+        },
+        {
+          "source": "keputusan-kepala-bpjph-371-2026",
+          "citation": "Keputusan BPJPH 371/2026, hlm. 12",
+          "score": 0.44833171059678345
+        },
+        {
+          "source": "keputusan-kepala-bpjph-20-2023",
+          "citation": "Keputusan BPJPH 20/2023, hlm. 8",
+          "score": 0.4331941604614258
+        }
+      ],
+      "top_score": 0.4995518028468977,
+      "rank": 1
+    },
+    {
+      "label": "in",
+      "expected": [
+        "keputusan-kepala-bpjph-370-2026",
+        "keputusan-kepala-bpjph-371-2026",
+        "keputusan-kepala-bpjph-381-2026"
+      ],
+      "question": "hewan air apa saja yang halal",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-381-2026",
+          "citation": "Keputusan BPJPH 381/2026, hlm. 13",
+          "score": 0.513243932103979
+        },
+        {
+          "source": "keputusan-kepala-bpjph-371-2026",
+          "citation": "Keputusan BPJPH 371/2026, hlm. 12",
+          "score": 0.5126962844808921
+        },
+        {
+          "source": "keputusan-kepala-bpjph-20-2023",
+          "citation": "Keputusan BPJPH 20/2023, hlm. 7",
+          "score": 0.5046742123981743
+        },
+        {
+          "source": "keputusan-kepala-bpjph-20-2023",
+          "citation": "Keputusan BPJPH 20/2023, hlm. 8",
+          "score": 0.49202601445265004
+        },
+        {
+          "source": "keputusan-kepala-bpjph-374-2026",
+          "citation": "Keputusan BPJPH 374/2026, hlm. 6",
+          "score": 0.4805891335888579
+        }
+      ],
+      "top_score": 0.513243932103979,
+      "rank": 1
+    },
+    {
+      "label": "in",
+      "expected": [
+        "keputusan-kepala-bpjph-20-2023",
+        "keputusan-kepala-bpjph-373-2026",
+        "keputusan-kepala-bpjph-374-2026",
+        "keputusan-kepala-bpjph-376-2026"
+      ],
+      "question": "Bagaimana pemisahan tempat penyimpanan produk halal dan tidak halal?",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-406-2026",
+          "citation": "Keputusan BPJPH 406/2026, hlm. 11",
+          "score": 0.7054882259812425
+        },
+        {
+          "source": "keputusan-kepala-bpjph-376-2026",
+          "citation": "Keputusan BPJPH 376/2026, hlm. 11",
+          "score": 0.6925036860995964
+        },
+        {
+          "source": "keputusan-kepala-bpjph-20-2023",
+          "citation": "Keputusan BPJPH 20/2023, hlm. 11",
+          "score": 0.6866238117218018
+        },
+        {
+          "source": "keputusan-kepala-bpjph-376-2026",
+          "citation": "Keputusan BPJPH 376/2026, hlm. 10",
+          "score": 0.6852441430091858
+        },
+        {
+          "source": "keputusan-kepala-bpjph-376-2026",
+          "citation": "Keputusan BPJPH 376/2026, hlm. 11",
+          "score": 0.6724385023117065
+        }
+      ],
+      "top_score": 0.7054882259812425,
+      "rank": 2
+    },
+    {
+      "label": "in",
+      "expected": [
+        "keputusan-kepala-bpjph-20-2023",
+        "keputusan-kepala-bpjph-370-2026",
+        "keputusan-kepala-bpjph-374-2026",
+        "keputusan-kepala-bpjph-381-2026"
+      ],
+      "question": "Bagaimana cara menyucikan alat produksi yang terkena najis mughallazah?",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-374-2026",
+          "citation": "Keputusan BPJPH 374/2026, hlm. 11",
+          "score": 0.6643901463252567
+        },
+        {
+          "source": "keputusan-kepala-bpjph-373-2026",
+          "citation": "Keputusan BPJPH 373/2026, hlm. 13",
+          "score": 0.6362185234157034
+        },
+        {
+          "source": "keputusan-kepala-bpjph-20-2023",
+          "citation": "Keputusan BPJPH 20/2023, hlm. 14",
+          "score": 0.6269857100550755
+        },
+        {
+          "source": "keputusan-kepala-bpjph-381-2026",
+          "citation": "Keputusan BPJPH 381/2026, hlm. 16",
+          "score": 0.6187578992925221
+        },
+        {
+          "source": "keputusan-kepala-bpjph-406-2026",
+          "citation": "Keputusan BPJPH 406/2026, hlm. 36",
+          "score": 0.6176034764292989
+        }
+      ],
+      "top_score": 0.6643901463252567,
+      "rank": 1
+    },
+    {
+      "label": "in",
+      "expected": [
+        "keputusan-kepala-bpjph-20-2023",
+        "keputusan-kepala-bpjph-370-2026",
+        "keputusan-kepala-bpjph-374-2026",
+        "keputusan-kepala-bpjph-381-2026"
+      ],
+      "question": "cuci najis berat pakai air berapa kali",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-374-2026",
+          "citation": "Keputusan BPJPH 374/2026, hlm. 11",
+          "score": 0.5092706832072399
+        },
+        {
+          "source": "keputusan-kepala-bpjph-406-2026",
+          "citation": "Keputusan BPJPH 406/2026, hlm. 36",
+          "score": 0.4999761283411912
+        },
+        {
+          "source": "keputusan-kepala-bpjph-406-2026",
+          "citation": "Keputusan BPJPH 406/2026, hlm. 35",
+          "score": 0.47946375608444547
+        },
+        {
+          "source": "keputusan-kepala-bpjph-376-2026",
+          "citation": "Keputusan BPJPH 376/2026, hlm. 10",
+          "score": 0.4579023470995012
+        },
+        {
+          "source": "keputusan-kepala-bpjph-370-2026",
+          "citation": "Keputusan BPJPH 370/2026, hlm. 12",
+          "score": 0.43205735492364505
+        }
+      ],
+      "top_score": 0.5092706832072399,
+      "rank": 1
+    },
+    {
+      "label": "in",
+      "expected": [
+        "keputusan-kepala-bpjph-20-2023",
+        "keputusan-kepala-bpjph-371-2026",
+        "keputusan-kepala-bpjph-374-2026",
+        "keputusan-kepala-bpjph-381-2026"
+      ],
+      "question": "Bolehkah peralatan dipakai bergantian untuk produk babi dan non babi?",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-374-2026",
+          "citation": "Keputusan BPJPH 374/2026, hlm. 10",
+          "score": 0.5910255556687392
+        },
+        {
+          "source": "keputusan-kepala-bpjph-372-2026",
+          "citation": "Keputusan BPJPH 372/2026, hlm. 14",
+          "score": 0.5823150277137797
+        },
+        {
+          "source": "keputusan-kepala-bpjph-20-2023",
+          "citation": "Keputusan BPJPH 20/2023, hlm. 12",
+          "score": 0.5762077569961589
+        },
+        {
+          "source": "keputusan-kepala-bpjph-382-2026",
+          "citation": "Keputusan BPJPH 382/2026, hlm. 9",
+          "score": 0.5756376638628455
+        },
+        {
+          "source": "keputusan-kepala-bpjph-373-2026",
+          "citation": "Keputusan BPJPH 373/2026, hlm. 13",
+          "score": 0.5677458047866861
+        }
+      ],
+      "top_score": 0.5910255556687392,
+      "rank": 1
+    },
+    {
+      "label": "in",
+      "expected": [
+        "keputusan-kepala-bpjph-20-2023",
+        "keputusan-kepala-bpjph-371-2026",
+        "keputusan-kepala-bpjph-374-2026",
+        "keputusan-kepala-bpjph-381-2026"
+      ],
+      "question": "wajib punya dokumen alur proses produksi?",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-373-2026",
+          "citation": "Keputusan BPJPH 373/2026, hlm. 13",
+          "score": 0.5647679735651212
+        },
+        {
+          "source": "keputusan-kepala-bpjph-374-2026",
+          "citation": "Keputusan BPJPH 374/2026, hlm. 11",
+          "score": 0.5612592028070487
+        },
+        {
+          "source": "keputusan-kepala-bpjph-381-2026",
+          "citation": "Keputusan BPJPH 381/2026, hlm. 15",
+          "score": 0.553294831121588
+        },
+        {
+          "source": "keputusan-kepala-bpjph-381-2026",
+          "citation": "Keputusan BPJPH 381/2026, hlm. 16",
+          "score": 0.5478692593730418
+        },
+        {
+          "source": "keputusan-kepala-bpjph-370-2026",
+          "citation": "Keputusan BPJPH 370/2026, hlm. 12",
+          "score": 0.5463240687460856
+        }
+      ],
+      "top_score": 0.5647679735651212,
+      "rank": 2
+    },
+    {
+      "label": "in",
+      "expected": [
+        "keputusan-kepala-bpjph-373-2026",
+        "keputusan-kepala-bpjph-374-2026"
+      ],
+      "question": "Bagaimana ketentuan kulit hewan yang disamak untuk bahan produk halal?",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-374-2026",
+          "citation": "Keputusan BPJPH 374/2026, hlm. 9",
+          "score": 0.6849740572235077
+        },
+        {
+          "source": "keputusan-kepala-bpjph-373-2026",
+          "citation": "Keputusan BPJPH 373/2026, hlm. 10",
+          "score": 0.6137212420203534
+        },
+        {
+          "source": "keputusan-kepala-bpjph-370-2026",
+          "citation": "Keputusan BPJPH 370/2026, hlm. 9",
+          "score": 0.6133460632952512
+        },
+        {
+          "source": "keputusan-kepala-bpjph-381-2026",
+          "citation": "Keputusan BPJPH 381/2026, hlm. 13",
+          "score": 0.5810051656967599
+        },
+        {
+          "source": "keputusan-kepala-bpjph-371-2026",
+          "citation": "Keputusan BPJPH 371/2026, hlm. 12",
+          "score": 0.5798984861252887
+        }
+      ],
+      "top_score": 0.6849740572235077,
+      "rank": 1
+    },
+    {
+      "label": "in",
+      "expected": [
+        "keputusan-kepala-bpjph-370-2026",
+        "keputusan-kepala-bpjph-377-2026",
+        "keputusan-kepala-bpjph-382-2026"
+      ],
+      "question": "SNI apa yang menjadi acuan sistem manajemen halal?",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-406-2026",
+          "citation": "Keputusan BPJPH 406/2026, hlm. 5",
+          "score": 0.6169105584350086
+        },
+        {
+          "source": "keputusan-kepala-bpjph-375-2026",
+          "citation": "Keputusan BPJPH 375/2026, hlm. 4",
+          "score": 0.6083723358775145
+        },
+        {
+          "source": "keputusan-kepala-bpjph-382-2026",
+          "citation": "Keputusan BPJPH 382/2026, hlm. 4",
+          "score": 0.6060145551549363
+        },
+        {
+          "source": "keputusan-kepala-bpjph-160-2026",
+          "citation": "Keputusan BPJPH 160/2026, hlm. 5",
+          "score": 0.591280740759353
+        },
+        {
+          "source": "keputusan-kepala-bpjph-20-2023",
+          "citation": "Keputusan BPJPH 20/2023, hlm. 5",
+          "score": 0.5888466344888977
+        }
+      ],
+      "top_score": 0.6169105584350086,
+      "rank": 3
+    },
+    {
+      "label": "in",
+      "expected": [
+        "keputusan-kepala-bpjph-20-2023"
+      ],
+      "question": "Apa yang dimaksud dengan bahan kritis?",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-20-2023",
+          "citation": "Keputusan BPJPH 20/2023, hlm. 4",
+          "score": 0.4258272774764086
+        },
+        {
+          "source": "keputusan-kepala-bpjph-381-2026",
+          "citation": "Keputusan BPJPH 381/2026, hlm. 7",
+          "score": 0.4008703948623712
+        },
+        {
+          "source": "keputusan-kepala-bpjph-20-2023",
+          "citation": "Keputusan BPJPH 20/2023, hlm. 7",
+          "score": 0.38661840558052063
+        },
+        {
+          "source": "keputusan-kepala-bpjph-381-2026",
+          "citation": "Keputusan BPJPH 381/2026, hlm. 12",
+          "score": 0.37441511445225917
+        },
+        {
+          "source": "keputusan-kepala-bpjph-381-2026",
+          "citation": "Keputusan BPJPH 381/2026, hlm. 6",
+          "score": 0.373470164926639
+        }
+      ],
+      "top_score": 0.4258272774764086,
+      "rank": 1
+    },
+    {
+      "label": "in",
+      "expected": [
+        "keputusan-kepala-bpjph-20-2023"
+      ],
+      "question": "definisi PPH",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-377-2026",
+          "citation": "Keputusan BPJPH 377/2026, hlm. 5",
+          "score": 0.7098388037229733
+        },
+        {
+          "source": "keputusan-kepala-bpjph-382-2026",
+          "citation": "Keputusan BPJPH 382/2026, hlm. 5",
+          "score": 0.7016610618445726
+        },
+        {
+          "source": "keputusan-kepala-bpjph-375-2026",
+          "citation": "Keputusan BPJPH 375/2026, hlm. 4",
+          "score": 0.6995266258998848
+        },
+        {
+          "source": "keputusan-kepala-bpjph-160-2026",
+          "citation": "Keputusan BPJPH 160/2026, hlm. 6",
+          "score": 0.6955281625918954
+        },
+        {
+          "source": "keputusan-kepala-bpjph-406-2026",
+          "citation": "Keputusan BPJPH 406/2026, hlm. 6",
+          "score": 0.6954088341215052
+        }
+      ],
+      "top_score": 0.7098388037229733,
+      "rank": 9
+    },
+    {
+      "label": "in",
+      "expected": [
+        "keputusan-kepala-bpjph-381-2026"
+      ],
+      "question": "Apa yang dimaksud dengan produk ruahan?",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-381-2026",
+          "citation": "Keputusan BPJPH 381/2026, hlm. 8",
+          "score": 0.4866301240447477
+        },
+        {
+          "source": "keputusan-kepala-bpjph-371-2026",
+          "citation": "Keputusan BPJPH 371/2026, hlm. 6",
+          "score": 0.4704380017780275
+        },
+        {
+          "source": "keputusan-kepala-bpjph-370-2026",
+          "citation": "Keputusan BPJPH 370/2026, hlm. 16",
+          "score": 0.45582001348019285
+        },
+        {
+          "source": "keputusan-kepala-bpjph-371-2026",
+          "citation": "Keputusan BPJPH 371/2026, hlm. 5",
+          "score": 0.4485776301807507
+        },
+        {
+          "source": "keputusan-kepala-bpjph-381-2026",
+          "citation": "Keputusan BPJPH 381/2026, hlm. 5",
+          "score": 0.4305297566723274
+        }
+      ],
+      "top_score": 0.4866301240447477,
+      "rank": 1
+    },
+    {
+      "label": "in",
+      "expected": [
+        "keputusan-kepala-bpjph-374-2026"
+      ],
+      "question": "Berapa kali monitoring dan evaluasi pedoman SJPH barang gunaan dilakukan setahun?",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-374-2026",
+          "citation": "Keputusan BPJPH 374/2026, hlm. 14",
+          "score": 0.7359909257883398
+        },
+        {
+          "source": "keputusan-kepala-bpjph-382-2026",
+          "citation": "Keputusan BPJPH 382/2026, hlm. 13",
+          "score": 0.712324006099941
+        },
+        {
+          "source": "keputusan-kepala-bpjph-406-2026",
+          "citation": "Keputusan BPJPH 406/2026, hlm. 34",
+          "score": 0.7107988172293528
+        },
+        {
+          "source": "keputusan-kepala-bpjph-376-2026",
+          "citation": "Keputusan BPJPH 376/2026, hlm. 17",
+          "score": 0.7058131274096406
+        },
+        {
+          "source": "keputusan-kepala-bpjph-373-2026",
+          "citation": "Keputusan BPJPH 373/2026, hlm. 16",
+          "score": 0.7053573131561329
+        }
+      ],
+      "top_score": 0.7359909257883398,
+      "rank": 1
+    },
+    {
+      "label": "in",
+      "expected": [
+        "keputusan-kepala-bpjph-371-2026"
+      ],
+      "question": "monitoring evaluasi SJPH suplemen kesehatan",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-371-2026",
+          "citation": "Keputusan BPJPH 371/2026, hlm. 19",
+          "score": 0.6610082387924194
+        },
+        {
+          "source": "keputusan-kepala-bpjph-371-2026",
+          "citation": "Keputusan BPJPH 371/2026, hlm. 17",
+          "score": 0.6183794097643588
+        },
+        {
+          "source": "keputusan-kepala-bpjph-373-2026",
+          "citation": "Keputusan BPJPH 373/2026, hlm. 16",
+          "score": 0.61557670738836
+        },
+        {
+          "source": "keputusan-kepala-bpjph-371-2026",
+          "citation": "Keputusan BPJPH 371/2026, hlm. 6",
+          "score": 0.6146409052182367
+        },
+        {
+          "source": "keputusan-kepala-bpjph-374-2026",
+          "citation": "Keputusan BPJPH 374/2026, hlm. 14",
+          "score": 0.6061773896217346
+        }
+      ],
+      "top_score": 0.6610082387924194,
+      "rank": 1
+    },
+    {
+      "label": "in",
+      "expected": [
+        "keputusan-kepala-bpjph-371-2026"
+      ],
+      "question": "Apa tujuan pedoman SJPH obat bahan alam, obat kuasi, dan suplemen kesehatan?",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-371-2026",
+          "citation": "Keputusan BPJPH 371/2026, hlm. 4",
+          "score": 0.7403209960269348
+        },
+        {
+          "source": "keputusan-kepala-bpjph-371-2026",
+          "citation": "Keputusan BPJPH 371/2026, hlm. 8",
+          "score": 0.7227035760879568
+        },
+        {
+          "source": "keputusan-kepala-bpjph-371-2026",
+          "citation": "Keputusan BPJPH 371/2026, hlm. 4",
+          "score": 0.7204711007791115
+        },
+        {
+          "source": "keputusan-kepala-bpjph-371-2026",
+          "citation": "Keputusan BPJPH 371/2026, hlm. 20",
+          "score": 0.7061439752578785
+        },
+        {
+          "source": "keputusan-kepala-bpjph-371-2026",
+          "citation": "Keputusan BPJPH 371/2026, hlm. 2",
+          "score": 0.6700161296119624
+        }
+      ],
+      "top_score": 0.7403209960269348,
+      "rank": 1
+    },
+    {
+      "label": "in",
+      "expected": [
+        "keputusan-kepala-bpjph-371-2026"
+      ],
+      "question": "Peraturan BPOM apa saja yang menjadi dasar pedoman SJPH obat bahan alam?",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-371-2026",
+          "citation": "Keputusan BPJPH 371/2026, hlm. 5",
+          "score": 0.7512854189446938
+        },
+        {
+          "source": "keputusan-kepala-bpjph-371-2026",
+          "citation": "Keputusan BPJPH 371/2026, hlm. 4",
+          "score": 0.7392528342310045
+        },
+        {
+          "source": "keputusan-kepala-bpjph-371-2026",
+          "citation": "Keputusan BPJPH 371/2026, hlm. 8",
+          "score": 0.7300737017524914
+        },
+        {
+          "source": "keputusan-kepala-bpjph-371-2026",
+          "citation": "Keputusan BPJPH 371/2026, hlm. 4",
+          "score": 0.7288764988036802
+        },
+        {
+          "source": "keputusan-kepala-bpjph-371-2026",
+          "citation": "Keputusan BPJPH 371/2026, hlm. 20",
+          "score": 0.7236983878073207
+        }
+      ],
+      "top_score": 0.7512854189446938,
+      "rank": 1
+    },
+    {
+      "label": "in",
+      "expected": [
+        "keputusan-kepala-bpjph-371-2026"
+      ],
+      "question": "Apa syarat bahan aktif pada obat bahan alam dan suplemen kesehatan?",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-371-2026",
+          "citation": "Keputusan BPJPH 371/2026, hlm. 11",
+          "score": 0.6558705177384411
+        },
+        {
+          "source": "keputusan-kepala-bpjph-371-2026",
+          "citation": "Keputusan BPJPH 371/2026, hlm. 10",
+          "score": 0.6100533372195575
+        },
+        {
+          "source": "keputusan-kepala-bpjph-371-2026",
+          "citation": "Keputusan BPJPH 371/2026, hlm. 8",
+          "score": 0.5709710121154826
+        },
+        {
+          "source": "keputusan-kepala-bpjph-371-2026",
+          "citation": "Keputusan BPJPH 371/2026, hlm. 5",
+          "score": 0.5581807563520379
+        },
+        {
+          "source": "keputusan-kepala-bpjph-371-2026",
+          "citation": "Keputusan BPJPH 371/2026, hlm. 4",
+          "score": 0.5550136896976058
+        }
+      ],
+      "top_score": 0.6558705177384411,
+      "rank": 1
+    },
+    {
+      "label": "in",
+      "expected": [
+        "keputusan-kepala-bpjph-382-2026"
+      ],
+      "question": "Apa yang dimaksud dengan komitmen dan tanggung jawab dalam SJPH jasa pengolahan?",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-382-2026",
+          "citation": "Keputusan BPJPH 382/2026, hlm. 8",
+          "score": 0.6293118441925235
+        },
+        {
+          "source": "keputusan-kepala-bpjph-375-2026",
+          "citation": "Keputusan BPJPH 375/2026, hlm. 8",
+          "score": 0.5991426527755686
+        },
+        {
+          "source": "keputusan-kepala-bpjph-160-2026",
+          "citation": "Keputusan BPJPH 160/2026, hlm. 14",
+          "score": 0.5866518267004603
+        },
+        {
+          "source": "keputusan-kepala-bpjph-377-2026",
+          "citation": "Keputusan BPJPH 377/2026, hlm. 15",
+          "score": 0.5834236889916032
+        },
+        {
+          "source": "keputusan-kepala-bpjph-376-2026",
+          "citation": "Keputusan BPJPH 376/2026, hlm. 8",
+          "score": 0.5817807566058195
+        }
+      ],
+      "top_score": 0.6293118441925235,
+      "rank": 1
+    },
+    {
+      "label": "in",
+      "expected": [
+        "keputusan-kepala-bpjph-382-2026"
+      ],
+      "question": "Bagaimana sosialisasi kebijakan halal untuk jasa pengolahan dilakukan?",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-382-2026",
+          "citation": "Keputusan BPJPH 382/2026, hlm. 8",
+          "score": 0.6611363493718905
+        },
+        {
+          "source": "keputusan-kepala-bpjph-375-2026",
+          "citation": "Keputusan BPJPH 375/2026, hlm. 8",
+          "score": 0.5751399316018782
+        },
+        {
+          "source": "keputusan-kepala-bpjph-375-2026",
+          "citation": "Keputusan BPJPH 375/2026, hlm. 14",
+          "score": 0.5520528554916382
+        },
+        {
+          "source": "keputusan-kepala-bpjph-376-2026",
+          "citation": "Keputusan BPJPH 376/2026, hlm. 8",
+          "score": 0.5501282215118408
+        },
+        {
+          "source": "keputusan-kepala-bpjph-375-2026",
+          "citation": "Keputusan BPJPH 375/2026, hlm. 8",
+          "score": 0.548464298248291
+        }
+      ],
+      "top_score": 0.6611363493718905,
+      "rank": 1
+    },
+    {
+      "label": "in",
+      "expected": [
+        "keputusan-kepala-bpjph-372-2026"
+      ],
+      "question": "Apakah jasad renik PRG boleh disisipi gen babi?",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-372-2026",
+          "citation": "Keputusan BPJPH 372/2026, hlm. 6",
+          "score": 0.4775189899658858
+        },
+        {
+          "source": "keputusan-kepala-bpjph-372-2026",
+          "citation": "Keputusan BPJPH 372/2026, hlm. 11",
+          "score": 0.46738509736612754
+        },
+        {
+          "source": "keputusan-kepala-bpjph-372-2026",
+          "citation": "Keputusan BPJPH 372/2026, hlm. 11",
+          "score": 0.46432335568438066
+        },
+        {
+          "source": "keputusan-kepala-bpjph-372-2026",
+          "citation": "Keputusan BPJPH 372/2026, hlm. 8",
+          "score": 0.4487087860318659
+        },
+        {
+          "source": "keputusan-kepala-bpjph-372-2026",
+          "citation": "Keputusan BPJPH 372/2026, hlm. 8",
+          "score": 0.41058130295816986
+        }
+      ],
+      "top_score": 0.4775189899658858,
+      "rank": 1
+    },
+    {
+      "label": "in",
+      "expected": [
+        "keputusan-kepala-bpjph-372-2026"
+      ],
+      "question": "media pertumbuhan jasad renik PRG harus pakai bahan apa",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-372-2026",
+          "citation": "Keputusan BPJPH 372/2026, hlm. 11",
+          "score": 0.5253967673059462
+        },
+        {
+          "source": "keputusan-kepala-bpjph-372-2026",
+          "citation": "Keputusan BPJPH 372/2026, hlm. 11",
+          "score": 0.5176767727943424
+        },
+        {
+          "source": "keputusan-kepala-bpjph-381-2026",
+          "citation": "Keputusan BPJPH 381/2026, hlm. 14",
+          "score": 0.4400071501731997
+        },
+        {
+          "source": "keputusan-kepala-bpjph-372-2026",
+          "citation": "Keputusan BPJPH 372/2026, hlm. 8",
+          "score": 0.4376119896903057
+        },
+        {
+          "source": "keputusan-kepala-bpjph-372-2026",
+          "citation": "Keputusan BPJPH 372/2026, hlm. 8",
+          "score": 0.41889100299966664
+        }
+      ],
+      "top_score": 0.5253967673059462,
+      "rank": 1
+    },
+    {
+      "label": "in",
+      "expected": [
+        "keputusan-kepala-bpjph-406-2026"
+      ],
+      "question": "Apa persyaratan area karantina untuk barang yang terkontaminasi?",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-406-2026",
+          "citation": "Keputusan BPJPH 406/2026, hlm. 12",
+          "score": 0.5807345509529114
+        },
+        {
+          "source": "keputusan-kepala-bpjph-406-2026",
+          "citation": "Keputusan BPJPH 406/2026, hlm. 21",
+          "score": 0.546452392320551
+        },
+        {
+          "source": "keputusan-kepala-bpjph-406-2026",
+          "citation": "Keputusan BPJPH 406/2026, hlm. 28",
+          "score": 0.5287260413169861
+        },
+        {
+          "source": "keputusan-kepala-bpjph-406-2026",
+          "citation": "Keputusan BPJPH 406/2026, hlm. 10",
+          "score": 0.517071185461145
+        },
+        {
+          "source": "keputusan-kepala-bpjph-406-2026",
+          "citation": "Keputusan BPJPH 406/2026, hlm. 19",
+          "score": 0.4909907872075321
+        }
+      ],
+      "top_score": 0.5807345509529114,
+      "rank": 1
+    },
+    {
+      "label": "in",
+      "expected": [
+        "keputusan-kepala-bpjph-406-2026"
+      ],
+      "question": "proses pengemasan harus pertimbangkan kontaminasi apa saja",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-406-2026",
+          "citation": "Keputusan BPJPH 406/2026, hlm. 21",
+          "score": 0.6476451141516992
+        },
+        {
+          "source": "keputusan-kepala-bpjph-406-2026",
+          "citation": "Keputusan BPJPH 406/2026, hlm. 19",
+          "score": 0.6239864006034386
+        },
+        {
+          "source": "keputusan-kepala-bpjph-406-2026",
+          "citation": "Keputusan BPJPH 406/2026, hlm. 29",
+          "score": 0.5701008695303885
+        },
+        {
+          "source": "keputusan-kepala-bpjph-406-2026",
+          "citation": "Keputusan BPJPH 406/2026, hlm. 13",
+          "score": 0.5696710261408435
+        },
+        {
+          "source": "keputusan-kepala-bpjph-406-2026",
+          "citation": "Keputusan BPJPH 406/2026, hlm. 20",
+          "score": 0.5483586730529498
+        }
+      ],
+      "top_score": 0.6476451141516992,
+      "rank": 1
+    },
+    {
+      "label": "in",
+      "expected": [
+        "keputusan-kepala-bpjph-406-2026"
+      ],
+      "question": "Bagaimana tingkat risiko kontaminasi dan skala kemungkinannya?",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-406-2026",
+          "citation": "Keputusan BPJPH 406/2026, hlm. 45",
+          "score": 0.5012160242328667
+        },
+        {
+          "source": "keputusan-kepala-bpjph-406-2026",
+          "citation": "Keputusan BPJPH 406/2026, hlm. 43",
+          "score": 0.4362654983997345
+        },
+        {
+          "source": "keputusan-kepala-bpjph-406-2026",
+          "citation": "Keputusan BPJPH 406/2026, hlm. 19",
+          "score": 0.29989888071411186
+        },
+        {
+          "source": "keputusan-kepala-bpjph-373-2026",
+          "citation": "Keputusan BPJPH 373/2026, hlm. 7",
+          "score": 0.2889223780906911
+        },
+        {
+          "source": "keputusan-kepala-bpjph-406-2026",
+          "citation": "Keputusan BPJPH 406/2026, hlm. 30",
+          "score": 0.28742561190433846
+        }
+      ],
+      "top_score": 0.5012160242328667,
+      "rank": 1
+    },
+    {
+      "label": "out",
+      "expected": [],
+      "question": "Berapa bea masuk untuk impor laptop?",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-381-2026",
+          "citation": "Keputusan BPJPH 381/2026, hlm. 4",
+          "score": 0.32586989844620895
+        },
+        {
+          "source": "keputusan-kepala-bpjph-406-2026",
+          "citation": "Keputusan BPJPH 406/2026, hlm. 43",
+          "score": 0.302546542731134
+        },
+        {
+          "source": "keputusan-kepala-bpjph-406-2026",
+          "citation": "Keputusan BPJPH 406/2026, hlm. 45",
+          "score": 0.3025002479553245
+        },
+        {
+          "source": "keputusan-kepala-bpjph-374-2026",
+          "citation": "Keputusan BPJPH 374/2026, hlm. 2",
+          "score": 0.29937936071280524
+        },
+        {
+          "source": "keputusan-kepala-bpjph-374-2026",
+          "citation": "Keputusan BPJPH 374/2026, hlm. 7",
+          "score": 0.2943136937244304
+        }
+      ],
+      "top_score": 0.32586989844620895,
+      "rank": null
+    },
+    {
+      "label": "out",
+      "expected": [],
+      "question": "Bagaimana cara mengurus NIB untuk usaha baru?",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-160-2026",
+          "citation": "Keputusan BPJPH 160/2026, hlm. 7",
+          "score": 0.3779682437238264
+        },
+        {
+          "source": "keputusan-kepala-bpjph-372-2026",
+          "citation": "Keputusan BPJPH 372/2026, hlm. 13",
+          "score": 0.3601935315189858
+        },
+        {
+          "source": "keputusan-kepala-bpjph-377-2026",
+          "citation": "Keputusan BPJPH 377/2026, hlm. 10",
+          "score": 0.3522487248929641
+        },
+        {
+          "source": "keputusan-kepala-bpjph-373-2026",
+          "citation": "Keputusan BPJPH 373/2026, hlm. 13",
+          "score": 0.3477893782665845
+        },
+        {
+          "source": "keputusan-kepala-bpjph-370-2026",
+          "citation": "Keputusan BPJPH 370/2026, hlm. 9",
+          "score": 0.3420353531837488
+        }
+      ],
+      "top_score": 0.3779682437238264,
+      "rank": null
+    },
+    {
+      "label": "out",
+      "expected": [],
+      "question": "Berapa tarif PPN untuk barang elektronik?",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-376-2026",
+          "citation": "Keputusan BPJPH 376/2026, hlm. 6",
+          "score": 0.4054985288082684
+        },
+        {
+          "source": "keputusan-kepala-bpjph-376-2026",
+          "citation": "Keputusan BPJPH 376/2026, hlm. 6",
+          "score": 0.3782976044239048
+        },
+        {
+          "source": "keputusan-kepala-bpjph-376-2026",
+          "citation": "Keputusan BPJPH 376/2026, hlm. 4",
+          "score": 0.34958031918826715
+        },
+        {
+          "source": "keputusan-kepala-bpjph-374-2026",
+          "citation": "Keputusan BPJPH 374/2026, hlm. 5",
+          "score": 0.3243291273313247
+        },
+        {
+          "source": "keputusan-kepala-bpjph-406-2026",
+          "citation": "Keputusan BPJPH 406/2026, hlm. 45",
+          "score": 0.3230745090886664
+        }
+      ],
+      "top_score": 0.4054985288082684,
+      "rank": null
+    },
+    {
+      "label": "out",
+      "expected": [],
+      "question": "Bagaimana cara membuat paspor baru?",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-370-2026",
+          "citation": "Keputusan BPJPH 370/2026, hlm. 9",
+          "score": 0.32027040724015365
+        },
+        {
+          "source": "keputusan-kepala-bpjph-373-2026",
+          "citation": "Keputusan BPJPH 373/2026, hlm. 13",
+          "score": 0.29693068192736727
+        },
+        {
+          "source": "keputusan-kepala-bpjph-370-2026",
+          "citation": "Keputusan BPJPH 370/2026, hlm. 11",
+          "score": 0.29535656827896073
+        },
+        {
+          "source": "keputusan-kepala-bpjph-372-2026",
+          "citation": "Keputusan BPJPH 372/2026, hlm. 13",
+          "score": 0.2938171554476896
+        },
+        {
+          "source": "keputusan-kepala-bpjph-370-2026",
+          "citation": "Keputusan BPJPH 370/2026, hlm. 11",
+          "score": 0.27443128588852295
+        }
+      ],
+      "top_score": 0.32027040724015365,
+      "rank": null
+    },
+    {
+      "label": "out",
+      "expected": [],
+      "question": "Apa syarat mendirikan PT?",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-406-2026",
+          "citation": "Keputusan BPJPH 406/2026, hlm. 42",
+          "score": 0.43281327388247204
+        },
+        {
+          "source": "keputusan-kepala-bpjph-406-2026",
+          "citation": "Keputusan BPJPH 406/2026, hlm. 41",
+          "score": 0.427907019853595
+        },
+        {
+          "source": "keputusan-kepala-bpjph-20-2023",
+          "citation": "Keputusan BPJPH 20/2023, hlm. 6",
+          "score": 0.4142327862284291
+        },
+        {
+          "source": "keputusan-kepala-bpjph-377-2026",
+          "citation": "Keputusan BPJPH 377/2026, hlm. 10",
+          "score": 0.40475429807526575
+        },
+        {
+          "source": "keputusan-kepala-bpjph-377-2026",
+          "citation": "Keputusan BPJPH 377/2026, hlm. 21",
+          "score": 0.40210623716041605
+        }
+      ],
+      "top_score": 0.43281327388247204,
+      "rank": null
+    },
+    {
+      "label": "hard_out",
+      "expected": [],
+      "question": "Berapa biaya sertifikasi halal untuk UMK?",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-20-2023",
+          "citation": "Keputusan BPJPH 20/2023, hlm. 5",
+          "score": 0.4855372147742423
+        },
+        {
+          "source": "keputusan-kepala-bpjph-375-2026",
+          "citation": "Keputusan BPJPH 375/2026, hlm. 2",
+          "score": 0.47493023946257784
+        },
+        {
+          "source": "keputusan-kepala-bpjph-376-2026",
+          "citation": "Keputusan BPJPH 376/2026, hlm. 8",
+          "score": 0.470837770154344
+        },
+        {
+          "source": "keputusan-kepala-bpjph-375-2026",
+          "citation": "Keputusan BPJPH 375/2026, hlm. 9",
+          "score": 0.46894297188860423
+        },
+        {
+          "source": "keputusan-kepala-bpjph-375-2026",
+          "citation": "Keputusan BPJPH 375/2026, hlm. 4",
+          "score": 0.4660619537756532
+        }
+      ],
+      "top_score": 0.4855372147742423,
+      "rank": null
+    },
+    {
+      "label": "hard_out",
+      "expected": [],
+      "question": "Bagaimana cara memperpanjang sertifikat halal yang sudah habis masa berlakunya?",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-373-2026",
+          "citation": "Keputusan BPJPH 373/2026, hlm. 10",
+          "score": 0.4975658056218428
+        },
+        {
+          "source": "keputusan-kepala-bpjph-374-2026",
+          "citation": "Keputusan BPJPH 374/2026, hlm. 10",
+          "score": 0.4958084523677826
+        },
+        {
+          "source": "keputusan-kepala-bpjph-406-2026",
+          "citation": "Keputusan BPJPH 406/2026, hlm. 9",
+          "score": 0.4836345603248223
+        },
+        {
+          "source": "keputusan-kepala-bpjph-377-2026",
+          "citation": "Keputusan BPJPH 377/2026, hlm. 18",
+          "score": 0.48336511652054137
+        },
+        {
+          "source": "keputusan-kepala-bpjph-20-2023",
+          "citation": "Keputusan BPJPH 20/2023, hlm. 15",
+          "score": 0.48314271716559576
+        }
+      ],
+      "top_score": 0.4975658056218428,
+      "rank": null
+    },
+    {
+      "label": "hard_out",
+      "expected": [],
+      "question": "Bagaimana ketentuan desain dan penempatan logo halal pada kemasan?",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-381-2026",
+          "citation": "Keputusan BPJPH 381/2026, hlm. 17",
+          "score": 0.6849457433787431
+        },
+        {
+          "source": "keputusan-kepala-bpjph-20-2023",
+          "citation": "Keputusan BPJPH 20/2023, hlm. 14",
+          "score": 0.6827223882625427
+        },
+        {
+          "source": "keputusan-kepala-bpjph-372-2026",
+          "citation": "Keputusan BPJPH 372/2026, hlm. 15",
+          "score": 0.6649445889840656
+        },
+        {
+          "source": "keputusan-kepala-bpjph-371-2026",
+          "citation": "Keputusan BPJPH 371/2026, hlm. 16",
+          "score": 0.6411642409411887
+        },
+        {
+          "source": "keputusan-kepala-bpjph-406-2026",
+          "citation": "Keputusan BPJPH 406/2026, hlm. 22",
+          "score": 0.6293297001519713
+        }
+      ],
+      "top_score": 0.6849457433787431,
+      "rank": null
+    },
+    {
+      "label": "hard_out",
+      "expected": [],
+      "question": "Apakah sertifikat halal dari luar negeri diakui di Indonesia?",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-374-2026",
+          "citation": "Keputusan BPJPH 374/2026, hlm. 10",
+          "score": 0.5085073275130042
+        },
+        {
+          "source": "keputusan-kepala-bpjph-373-2026",
+          "citation": "Keputusan BPJPH 373/2026, hlm. 10",
+          "score": 0.507794874017056
+        },
+        {
+          "source": "keputusan-kepala-bpjph-382-2026",
+          "citation": "Keputusan BPJPH 382/2026, hlm. 4",
+          "score": 0.5017637764177917
+        },
+        {
+          "source": "keputusan-kepala-bpjph-160-2026",
+          "citation": "Keputusan BPJPH 160/2026, hlm. 7",
+          "score": 0.49115534100401204
+        },
+        {
+          "source": "keputusan-kepala-bpjph-370-2026",
+          "citation": "Keputusan BPJPH 370/2026, hlm. 13",
+          "score": 0.4902455047138842
+        }
+      ],
+      "top_score": 0.5085073275130042,
+      "rank": null
+    },
+    {
+      "label": "hard_out",
+      "expected": [],
+      "question": "Bagaimana cara mengajukan permohonan sertifikasi halal melalui SIHALAL?",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-374-2026",
+          "citation": "Keputusan BPJPH 374/2026, hlm. 12",
+          "score": 0.5429461002349892
+        },
+        {
+          "source": "keputusan-kepala-bpjph-376-2026",
+          "citation": "Keputusan BPJPH 376/2026, hlm. 14",
+          "score": 0.5344729978474533
+        },
+        {
+          "source": "keputusan-kepala-bpjph-382-2026",
+          "citation": "Keputusan BPJPH 382/2026, hlm. 4",
+          "score": 0.53205362535482
+        },
+        {
+          "source": "keputusan-kepala-bpjph-382-2026",
+          "citation": "Keputusan BPJPH 382/2026, hlm. 7",
+          "score": 0.5286102856862355
+        },
+        {
+          "source": "keputusan-kepala-bpjph-375-2026",
+          "citation": "Keputusan BPJPH 375/2026, hlm. 9",
+          "score": 0.5274025201797523
+        }
+      ],
+      "top_score": 0.5429461002349892,
+      "rank": null
+    },
+    {
+      "label": "hard_out",
+      "expected": [],
+      "question": "Berapa lama proses penerbitan sertifikat halal?",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-377-2026",
+          "citation": "Keputusan BPJPH 377/2026, hlm. 18",
+          "score": 0.5157547593116907
+        },
+        {
+          "source": "keputusan-kepala-bpjph-376-2026",
+          "citation": "Keputusan BPJPH 376/2026, hlm. 9",
+          "score": 0.5119643197102202
+        },
+        {
+          "source": "keputusan-kepala-bpjph-377-2026",
+          "citation": "Keputusan BPJPH 377/2026, hlm. 5",
+          "score": 0.5064888143698497
+        },
+        {
+          "source": "keputusan-kepala-bpjph-160-2026",
+          "citation": "Keputusan BPJPH 160/2026, hlm. 4",
+          "score": 0.4998426437753096
+        },
+        {
+          "source": "keputusan-kepala-bpjph-406-2026",
+          "citation": "Keputusan BPJPH 406/2026, hlm. 31",
+          "score": 0.49896082288261123
+        }
+      ],
+      "top_score": 0.5157547593116907,
+      "rank": null
+    },
+    {
+      "label": "hard_out",
+      "expected": [],
+      "question": "Apa syarat menjadi auditor halal di LPH?",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-377-2026",
+          "citation": "Keputusan BPJPH 377/2026, hlm. 10",
+          "score": 0.5806715834541073
+        },
+        {
+          "source": "keputusan-kepala-bpjph-160-2026",
+          "citation": "Keputusan BPJPH 160/2026, hlm. 8",
+          "score": 0.5375315386792581
+        },
+        {
+          "source": "keputusan-kepala-bpjph-374-2026",
+          "citation": "Keputusan BPJPH 374/2026, hlm. 8",
+          "score": 0.5274764770993423
+        },
+        {
+          "source": "keputusan-kepala-bpjph-377-2026",
+          "citation": "Keputusan BPJPH 377/2026, hlm. 18",
+          "score": 0.5223729196746548
+        },
+        {
+          "source": "keputusan-kepala-bpjph-377-2026",
+          "citation": "Keputusan BPJPH 377/2026, hlm. 15",
+          "score": 0.5222960554869179
+        }
+      ],
+      "top_score": 0.5806715834541073,
+      "rank": null
+    },
+    {
+      "label": "hard_out",
+      "expected": [],
+      "question": "Apa sanksi bagi pelaku usaha yang tidak memiliki sertifikat halal?",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-375-2026",
+          "citation": "Keputusan BPJPH 375/2026, hlm. 15",
+          "score": 0.5752583399261125
+        },
+        {
+          "source": "keputusan-kepala-bpjph-20-2023",
+          "citation": "Keputusan BPJPH 20/2023, hlm. 15",
+          "score": 0.5743928976538039
+        },
+        {
+          "source": "keputusan-kepala-bpjph-375-2026",
+          "citation": "Keputusan BPJPH 375/2026, hlm. 13",
+          "score": 0.5626686736740303
+        },
+        {
+          "source": "keputusan-kepala-bpjph-375-2026",
+          "citation": "Keputusan BPJPH 375/2026, hlm. 14",
+          "score": 0.5587274362173792
+        },
+        {
+          "source": "keputusan-kepala-bpjph-381-2026",
+          "citation": "Keputusan BPJPH 381/2026, hlm. 17",
+          "score": 0.5586728550190223
+        }
+      ],
+      "top_score": 0.5752583399261125,
+      "rank": null
+    },
+    {
+      "label": "hard_out",
+      "expected": [],
+      "question": "Bagaimana tata cara pernyataan halal mandiri untuk usaha mikro?",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-375-2026",
+          "citation": "Keputusan BPJPH 375/2026, hlm. 9",
+          "score": 0.5345507104828764
+        },
+        {
+          "source": "keputusan-kepala-bpjph-406-2026",
+          "citation": "Keputusan BPJPH 406/2026, hlm. 42",
+          "score": 0.5256439760711179
+        },
+        {
+          "source": "keputusan-kepala-bpjph-406-2026",
+          "citation": "Keputusan BPJPH 406/2026, hlm. 41",
+          "score": 0.5186176167682665
+        },
+        {
+          "source": "keputusan-kepala-bpjph-377-2026",
+          "citation": "Keputusan BPJPH 377/2026, hlm. 18",
+          "score": 0.5017969759996219
+        },
+        {
+          "source": "keputusan-kepala-bpjph-382-2026",
+          "citation": "Keputusan BPJPH 382/2026, hlm. 11",
+          "score": 0.5000160336513568
+        }
+      ],
+      "top_score": 0.5345507104828764,
+      "rank": null
+    },
+    {
+      "label": "hard_out",
+      "expected": [],
+      "question": "Apa itu fatwa halal MUI dan bagaimana sidangnya?",
+      "results": [
+        {
+          "source": "keputusan-kepala-bpjph-20-2023",
+          "citation": "Keputusan BPJPH 20/2023, hlm. 5",
+          "score": 0.5141708101579417
+        },
+        {
+          "source": "keputusan-kepala-bpjph-374-2026",
+          "citation": "Keputusan BPJPH 374/2026, hlm. 4",
+          "score": 0.46627736694621524
+        },
+        {
+          "source": "keputusan-kepala-bpjph-406-2026",
+          "citation": "Keputusan BPJPH 406/2026, hlm. 2",
+          "score": 0.4634169681767296
+        },
+        {
+          "source": "keputusan-kepala-bpjph-372-2026",
+          "citation": "Keputusan BPJPH 372/2026, hlm. 4",
+          "score": 0.449950760608824
+        },
+        {
+          "source": "keputusan-kepala-bpjph-374-2026",
+          "citation": "Keputusan BPJPH 374/2026, hlm. 5",
+          "score": 0.44631870570910126
+        }
+      ],
+      "top_score": 0.5141708101579417,
+      "rank": null
+    }
+  ]
+}

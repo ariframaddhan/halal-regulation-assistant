@@ -1,0 +1,60 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+@AGENTS.md
+
+## What this is
+
+A retrieval-augmented Q&A site ("Asisten Regulasi Halal") over BPJPH halal-certification decisions. All user-facing text, API error messages and the answer prompt are in Indonesian; code and comments are in English. Answers must come only from the indexed documents, with citations.
+
+## Commands
+
+```bash
+npm run dev        # http://localhost:3000
+npm run build
+npm run lint
+npx tsc --noEmit   # type check (no npm script for it)
+```
+
+There is no unit test suite. Quality is checked with the retrieval evals below.
+
+Python scripts use the `.venv` virtualenv (there is no requirements file) and **must be run from the repo root**, since they use relative paths such as `data/...` and `.env.local`:
+
+```bash
+# Ingestion pipeline, in order
+.venv/Scripts/python scripts/extract.py        # data/raw/*.pdf -> data/text/*.txt with [[PAGE n]] markers
+.venv/Scripts/python scripts/chunk.py          # data/text + data/sources.json -> data/chunks.json
+.venv/Scripts/python scripts/check_chunks.py   # sanity check: tiny chunks, random samples
+.venv/Scripts/python scripts/embed.py          # chunks.json -> Postgres `chunks` table (--reset truncates it first)
+
+# Retrieval checks
+.venv/Scripts/python scripts/search.py "pertanyaan"   # one ad hoc query
+.venv/Scripts/python scripts/evaluate.py              # data/eval_questions.txt -> report + data/eval_last.json
+.venv/Scripts/python scripts/score_questions.py       # data/test_questions.txt via the running dev server's /api/search
+.venv/Scripts/python scripts/sample_chunks.py 25      # random passages to help write new eval questions
+```
+
+## Environment
+
+`.env.local` needs `DATABASE_URL` (Neon Postgres with pgvector), `VOYAGE_API_KEY` and `ANTHROPIC_API_KEY`. Optional: `ANSWER_MODEL` (overrides the default in `lib/answer.ts`), `VOYAGE_BASE_URL`, `RATE_LIMIT_SALT`.
+
+## Architecture
+
+**Request flow:** `components/Chat.tsx` → `POST /api/ask` → `checkRateLimit` → `searchChunks` → `generateAnswer`. `/api/search` is the same flow without the generation step; the UI doesn't use it, but `score_questions.py` does.
+
+**Search (`lib/search.ts`)** is hybrid. Vector similarity (Voyage embeddings, acronyms expanded from `data/glossary.json`) and Postgres full-text search are merged with reciprocal rank fusion. Full-text search uses only question words that are rare in the corpus. `score` is always cosine similarity, not the fused rank, so results are not sorted by `score`.
+
+**"Not found" is decided twice in `/api/ask`:** passages below `MIN_SCORE` without a rare-keyword match are dropped, and if none remain the model is never called. Otherwise the model can reply with the `NOT_FOUND` sentinel defined in `lib/answer.ts`. Both cases return `answer: null, results: []`. Citation numbers `[n]` in answers refer to positions in the returned `results` array, so its order must match what was sent to the model.
+
+**Rate limiting (`lib/rate-limit.ts`)** keeps per-visitor (hashed IP) and global daily counters in Postgres, with separate limits for the `search` and `ask` scopes.
+
+## Things to know before changing code
+
+- **Some of the database schema is not in the repo.** `embed.py` creates `chunks` without the `tsv` column that `lib/search.ts` queries, and nothing creates the `rate_limits` table (it needs a unique constraint on `(key, window_start)`). A fresh database needs both added by hand. `embed.py` doesn't write `tsv`, so it has to be populated by the database.
+- **Adding a document:** the PDF's filename stem must be a key in `data/sources.json` (`title`, `short`); `chunk.py` only processes documents listed there. The stem also becomes the chunk ID prefix and the document name used in `data/eval_questions.txt`.
+- **`embed.py` skips chunk IDs already stored.** IDs are sequential per document, so after changing chunking or text, run it with `--reset` or old content stays in the database. It is deliberately slow because of Voyage rate limits.
+- **The embedding model must match everywhere:** `voyage-4` is hardcoded in `lib/search.ts`, `embed.py`, `evaluate.py` and `search.py`, and the column is `vector(1024)`. Documents are embedded with `input_type="document"`, questions with `"query"`.
+- **`evaluate.py` measures vector search only,** not the keyword half or the fusion. Use its cut-off table to tune `MIN_SCORE`, but check fusion changes through the running app.
+- **Chunks of kind `legal_basis`** (the "Mengingat" lists of other regulations) are stored but excluded from every search with `kind = 'content'`.
+- `eval_questions.txt` lines are `label | documents | question`, where label is `in`, `out` or `hard_out` and documents is `-` when there are none. `test_questions.txt` uses the simpler `label | question`.

@@ -2,13 +2,25 @@ import { createHash } from "node:crypto";
 import { neon, type NeonQueryFunction } from "@neondatabase/serverless";
 
 type Limit = { name: string; windowSeconds: number; max: number };
+type Scope = "search" | "ask";
 
 // Edit these numbers to taste.
-const PER_VISITOR: Limit[] = [
-  { name: "minute", windowSeconds: 60, max: 5 },
-  { name: "day", windowSeconds: 86400, max: 60 },
-];
-const GLOBAL_PER_DAY = 1000; // circuit breaker for the whole site
+const LIMITS: Record<Scope, { perVisitor: Limit[]; globalPerDay: number }> = {
+  search: {
+    perVisitor: [
+      { name: "minute", windowSeconds: 60, max: 5 },
+      { name: "day", windowSeconds: 86400, max: 60 },
+    ],
+    globalPerDay: 1000,
+  },
+  ask: {
+    perVisitor: [
+      { name: "minute", windowSeconds: 60, max: 3 },
+      { name: "day", windowSeconds: 86400, max: 20 },
+    ],
+    globalPerDay: 300,
+  },
+};
 
 type Sql = NeonQueryFunction<false, false>;
 
@@ -47,19 +59,26 @@ function secondsLeft(windowSeconds: number) {
 
 export async function checkRateLimit(
   request: Request,
+  scope: Scope = "search",
 ): Promise<{ ok: true } | { ok: false; retryAfter: number }> {
   const databaseUrl = process.env.DATABASE_URL;
   if (!databaseUrl) throw new Error("DATABASE_URL is not set");
 
   const sql = neon(databaseUrl);
   const visitor = hashIp(getIp(request));
+  const config = LIMITS[scope];
 
-  for (const limit of PER_VISITOR) {
-    const allowed = await hit(sql, `ip:${visitor}:${limit.name}`, limit.windowSeconds, limit.max);
+  for (const limit of config.perVisitor) {
+    const allowed = await hit(
+      sql,
+      `ip:${scope}:${visitor}:${limit.name}`,
+      limit.windowSeconds,
+      limit.max,
+    );
     if (!allowed) return { ok: false, retryAfter: secondsLeft(limit.windowSeconds) };
   }
 
-  if (!(await hit(sql, "global:day", 86400, GLOBAL_PER_DAY))) {
+  if (!(await hit(sql, `global:${scope}:day`, 86400, config.globalPerDay))) {
     return { ok: false, retryAfter: secondsLeft(86400) };
   }
 

@@ -1,0 +1,65 @@
+# label | expected document(s), comma-separated | question
+
+# --- General questions: several decisions contain the same rule, so any of them counts ---
+in | keputusan-kepala-bpjph-371-2026,keputusan-kepala-bpjph-381-2026,keputusan-kepala-bpjph-373-2026,keputusan-kepala-bpjph-20-2023 | Apakah produk yang dikemas ulang boleh disertifikasi halal?
+in | keputusan-kepala-bpjph-371-2026,keputusan-kepala-bpjph-381-2026,keputusan-kepala-bpjph-373-2026,keputusan-kepala-bpjph-20-2023 | syarat bahan pengemas produk halal
+in | keputusan-kepala-bpjph-372-2026,keputusan-kepala-bpjph-374-2026,keputusan-kepala-bpjph-371-2026,keputusan-kepala-bpjph-373-2026 | Apa yang harus dilakukan dengan produk yang tidak memenuhi kriteria halal?
+in | keputusan-kepala-bpjph-372-2026,keputusan-kepala-bpjph-374-2026,keputusan-kepala-bpjph-371-2026,keputusan-kepala-bpjph-373-2026 | produk gagal halal boleh diolah ulang lalu dijual sebagai halal?
+in | keputusan-kepala-bpjph-381-2026,keputusan-kepala-bpjph-370-2026,keputusan-kepala-bpjph-374-2026,keputusan-kepala-bpjph-373-2026 | Apa saja yang harus ada dalam prosedur PPH tertulis untuk bahan?
+in | keputusan-kepala-bpjph-381-2026,keputusan-kepala-bpjph-370-2026,keputusan-kepala-bpjph-374-2026,keputusan-kepala-bpjph-373-2026 | cara memilih dan menyetujui pemasok bahan produk halal
+in | keputusan-kepala-bpjph-377-2026,keputusan-kepala-bpjph-160-2026 | Stunning apa yang diizinkan untuk hewan ruminansia?
+in | keputusan-kepala-bpjph-377-2026,keputusan-kepala-bpjph-160-2026 | stunning unggas yang boleh apa
+in | keputusan-kepala-bpjph-377-2026,keputusan-kepala-bpjph-160-2026 | stuning ruminansia diizinkan apa saja
+in | keputusan-kepala-bpjph-377-2026,keputusan-kepala-bpjph-160-2026 | Apa persyaratan hewan ternak yang akan disembelih secara halal?
+in | keputusan-kepala-bpjph-377-2026,keputusan-kepala-bpjph-160-2026 | Apa pengertian stunning?
+in | keputusan-kepala-bpjph-377-2026,keputusan-kepala-bpjph-160-2026 | Apa itu RPH?
+in | keputusan-kepala-bpjph-374-2026,keputusan-kepala-bpjph-376-2026,keputusan-kepala-bpjph-373-2026,keputusan-kepala-bpjph-20-2023 | Apa saja tanggung jawab pelaku usaha dalam menerapkan SJPH?
+in | keputusan-kepala-bpjph-382-2026,keputusan-kepala-bpjph-375-2026,keputusan-kepala-bpjph-376-2026,keputusan-kepala-bpjph-377-2026 | Bagaimana cara mensosialisasikan kebijakan halal ke semua pihak terkait?
+in | keputusan-kepala-bpjph-374-2026,keputusan-kepala-bpjph-376-2026,keputusan-kepala-bpjph-373-2026,keputusan-kepala-bpjph-382-2026,keputusan-kepala-bpjph-371-2026,keputusan-kepala-bpjph-381-2026 | Berapa kali monitoring dan evaluasi pedoman SJPH dilakukan setahun?
+in | keputusan-kepala-bpjph-381-2026,keputusan-kepala-bpjph-371-2026,keputusan-kepala-bpjph-370-2026 | Apakah bangkai ikan dan belalang halal?
+in | keputusan-kepala-bpjph-381-2026,keputusan-kepala-bpjph-371-2026,keputusan-kepala-bpjph-370-2026 | hewan air apa saja yang halal
+in | keputusan-kepala-bpjph-20-2023,keputusan-kepala-bpjph-374-2026,keputusan-kepala-bpjph-376-2026,keputusan-kepala-bpjph-373-2026 | Bagaimana pemisahan tempat penyimpanan produk halal dan tidak halal?
+in | keputusan-kepala-bpjph-20-2023,keputusan-kepala-bpjph-370-2026,keputusan-kepala-bpjph-381-2026,keputusan-kepala-bpjph-374-2026 | Bagaimana cara menyucikan alat produksi yang terkena najis mughallazah?
+in | keputusan-kepala-bpjph-20-2023,keputusan-kepala-bpjph-370-2026,keputusan-kepala-bpjph-381-2026,keputusan-kepala-bpjph-374-2026 | cuci najis berat pakai air berapa kali
+in | keputusan-kepala-bpjph-371-2026,keputusan-kepala-bpjph-381-2026,keputusan-kepala-bpjph-20-2023,keputusan-kepala-bpjph-374-2026 | Bolehkah peralatan dipakai bergantian untuk produk babi dan non babi?
+in | keputusan-kepala-bpjph-371-2026,keputusan-kepala-bpjph-381-2026,keputusan-kepala-bpjph-20-2023,keputusan-kepala-bpjph-374-2026 | wajib punya dokumen alur proses produksi?
+in | keputusan-kepala-bpjph-374-2026,keputusan-kepala-bpjph-373-2026 | Bagaimana ketentuan kulit hewan yang disamak untuk bahan produk halal?
+in | keputusan-kepala-bpjph-370-2026,keputusan-kepala-bpjph-377-2026,keputusan-kepala-bpjph-382-2026 | SNI apa yang menjadi acuan sistem manajemen halal?
+
+# --- Definitions (these may repeat in other decisions: add them if a "miss" is really a correct answer) ---
+in | keputusan-kepala-bpjph-20-2023 | Apa yang dimaksud dengan bahan kritis?
+in | keputusan-kepala-bpjph-20-2023 | definisi PPH
+in | keputusan-kepala-bpjph-381-2026 | Apa yang dimaksud dengan produk ruahan?
+
+# --- Category-specific: the category is named, so only that decision counts ---
+in | keputusan-kepala-bpjph-374-2026 | Berapa kali monitoring dan evaluasi pedoman SJPH barang gunaan dilakukan setahun?
+in | keputusan-kepala-bpjph-371-2026 | monitoring evaluasi SJPH suplemen kesehatan
+in | keputusan-kepala-bpjph-371-2026 | Apa tujuan pedoman SJPH obat bahan alam, obat kuasi, dan suplemen kesehatan?
+in | keputusan-kepala-bpjph-371-2026 | Peraturan BPOM apa saja yang menjadi dasar pedoman SJPH obat bahan alam?
+in | keputusan-kepala-bpjph-371-2026 | Apa syarat bahan aktif pada obat bahan alam dan suplemen kesehatan?
+in | keputusan-kepala-bpjph-382-2026 | Apa yang dimaksud dengan komitmen dan tanggung jawab dalam SJPH jasa pengolahan?
+in | keputusan-kepala-bpjph-382-2026 | Bagaimana sosialisasi kebijakan halal untuk jasa pengolahan dilakukan?
+in | keputusan-kepala-bpjph-372-2026 | Apakah jasad renik PRG boleh disisipi gen babi?
+in | keputusan-kepala-bpjph-372-2026 | media pertumbuhan jasad renik PRG harus pakai bahan apa
+in | keputusan-kepala-bpjph-406-2026 | Apa persyaratan area karantina untuk barang yang terkontaminasi?
+in | keputusan-kepala-bpjph-406-2026 | proses pengemasan harus pertimbangkan kontaminasi apa saja
+in | keputusan-kepala-bpjph-406-2026 | Bagaimana tingkat risiko kontaminasi dan skala kemungkinannya?
+
+# --- Clearly unrelated ---
+out | - | Berapa bea masuk untuk impor laptop?
+out | - | Bagaimana cara mengurus NIB untuk usaha baru?
+out | - | Berapa tarif PPN untuk barang elektronik?
+out | - | Bagaimana cara membuat paspor baru?
+out | - | Apa syarat mendirikan PT?
+
+# --- Halal-related but (I assume) not in your corpus: VERIFY each one first ---
+hard_out | - | Berapa biaya sertifikasi halal untuk UMK?
+hard_out | - | Bagaimana cara memperpanjang sertifikat halal yang sudah habis masa berlakunya?
+hard_out | - | Bagaimana ketentuan desain dan penempatan logo halal pada kemasan?
+hard_out | - | Apakah sertifikat halal dari luar negeri diakui di Indonesia?
+hard_out | - | Bagaimana cara mengajukan permohonan sertifikasi halal melalui SIHALAL?
+hard_out | - | Berapa lama proses penerbitan sertifikat halal?
+hard_out | - | Apa syarat menjadi auditor halal di LPH?
+hard_out | - | Apa sanksi bagi pelaku usaha yang tidak memiliki sertifikat halal?
+hard_out | - | Bagaimana tata cara pernyataan halal mandiri untuk usaha mikro?
+hard_out | - | Apa itu fatwa halal MUI dan bagaimana sidangnya?

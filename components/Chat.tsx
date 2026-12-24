@@ -15,18 +15,27 @@ type Result = {
 type Entry = {
   question: string;
   status: "loading" | "done" | "error";
+  answer?: string | null;
   results?: Result[];
-  minScore?: number;
+  bestScore?: number;
+  weakScore?: number;
   message?: string;
 };
 
 const t = {
   placeholder: "Tulis pertanyaan tentang sertifikasi halal...",
-  send: "Cari",
-  searching: "Mencari...",
+  send: "Tanya",
+  searching: "Mencari dan menyusun jawaban...",
   examples: "Contoh pertanyaan:",
   none: "Tidak ditemukan ketentuan yang relevan di dokumen yang tersedia. Coba ubah kata kunci pertanyaan Anda.",
+  noAnswer:
+    "Dokumen yang tersedia tidak menjawab pertanyaan ini secara langsung. Kutipan terkait ditampilkan di bawah.",
+  answerLabel: "Jawaban",
+  aiNote: "Jawaban dibuat otomatis oleh AI dari kutipan di bawah. Periksa sumbernya.",
+  sources: "Sumber",
+  related: "Kutipan terkait",
   relevance: "Relevansi",
+  weak: "Kecocokan rendah",
 };
 
 const exampleQuestions = [
@@ -57,7 +66,7 @@ export default function Chat() {
     setEntries((prev) => [...prev, { question: q, status: "loading" }]);
 
     try {
-      const response = await fetch("/api/search", {
+      const response = await fetch("/api/ask", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ question: q }),
@@ -67,7 +76,13 @@ export default function Chat() {
         update(index, { status: "error", message: data.error ?? "Terjadi kesalahan." });
         return;
       }
-      update(index, { status: "done", results: data.results, minScore: data.minScore });
+      update(index, {
+        status: "done",
+        answer: data.answer,
+        results: data.results,
+        bestScore: data.bestScore,
+        weakScore: data.weakScore,
+      });
     } catch {
       update(index, { status: "error", message: "Tidak dapat terhubung ke server." });
     }
@@ -75,13 +90,9 @@ export default function Chat() {
 
   return (
     <div className="mt-8">
-      <div className="space-y-8" aria-live="polite">
+      <div className="space-y-10" aria-live="polite">
         {entries.map((entry, i) => {
-          const relevant = (entry.results ?? []).filter(
-            (r) => r.score >= (entry.minScore ?? 0),
-          );
-          const best = entry.results?.[0]?.score;
-
+          const results = entry.results ?? [];
           return (
             <section key={i}>
               <p className="rounded-lg bg-blue-600 px-4 py-3 text-white">{entry.question}</p>
@@ -92,43 +103,67 @@ export default function Chat() {
               {entry.status === "error" && (
                 <p className="mt-3 text-sm text-red-600 dark:text-red-400">{entry.message}</p>
               )}
-              {entry.status === "done" && relevant.length === 0 && (
+
+              {entry.status === "done" && results.length === 0 && (
                 <div className="mt-3 text-sm text-zinc-700 dark:text-zinc-300">
                   <p>{t.none}</p>
-                  {best !== undefined && (
+                  {entry.bestScore !== undefined && (
                     <p className="mt-1 text-xs text-zinc-500">
-                      (skor tertinggi: {best.toFixed(3)})
+                      (skor tertinggi: {entry.bestScore.toFixed(3)})
                     </p>
                   )}
                 </div>
               )}
-              {entry.status === "done" && relevant.length > 0 && (
-                <ul className="mt-3 space-y-3">
-                  {relevant.map((r) => (
-                    <li
-                      key={r.id}
-                      className="rounded-xl border border-zinc-200 p-4 dark:border-zinc-800"
-                    >
-                      <div className="flex items-start justify-between gap-4">
-                        <p className="font-semibold">{r.citation}</p>
-                        <p className="shrink-0 text-xs text-zinc-500">
-                          {t.relevance} {r.score.toFixed(2)}
-                        </p>
-                      </div>
-                      {r.heading && (
-                        <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-                          {r.heading}
-                        </p>
-                      )}
-                      <details className="mt-2 text-sm">
-                        <summary className="cursor-pointer text-zinc-700 dark:text-zinc-300">
-                          {preview(r.content)}
-                        </summary>
-                        <p className="mt-3 whitespace-pre-line">{r.content}</p>
-                      </details>
-                    </li>
-                  ))}
-                </ul>
+
+              {entry.status === "done" && results.length > 0 && (
+                <>
+                  <div className="mt-3 rounded-xl border border-blue-200 bg-blue-50 p-4 dark:border-blue-900 dark:bg-blue-950/40">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-blue-700 dark:text-blue-300">
+                      {t.answerLabel}
+                    </p>
+                    <p className="mt-2 whitespace-pre-line">{entry.answer || t.noAnswer}</p>
+                    {entry.answer && (
+                      <p className="mt-3 text-xs text-zinc-500">{t.aiNote}</p>
+                    )}
+                  </div>
+
+                  <h3 className="mt-5 text-sm font-semibold">
+                    {entry.answer ? t.sources : t.related}
+                  </h3>
+                  <ul className="mt-2 space-y-3">
+                    {results.map((r, n) => (
+                      <li
+                        key={r.id}
+                        className="rounded-xl border border-zinc-200 p-4 dark:border-zinc-800"
+                      >
+                        <div className="flex items-start justify-between gap-4">
+                          <p className="font-semibold">
+                            [{n + 1}] {r.citation}
+                          </p>
+                          <p className="shrink-0 text-right text-xs text-zinc-500">
+                            {t.relevance} {r.score.toFixed(2)}
+                            {r.score < (entry.weakScore ?? 0) && (
+                              <span className="ml-2 rounded bg-amber-100 px-1.5 py-0.5 text-amber-800 dark:bg-amber-950 dark:text-amber-200">
+                                {t.weak}
+                              </span>
+                            )}
+                          </p>
+                        </div>
+                        {r.heading && (
+                          <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+                            {r.heading}
+                          </p>
+                        )}
+                        <details className="mt-2 text-sm">
+                          <summary className="cursor-pointer text-zinc-700 dark:text-zinc-300">
+                            {preview(r.content)}
+                          </summary>
+                          <p className="mt-3 whitespace-pre-line">{r.content}</p>
+                        </details>
+                      </li>
+                    ))}
+                  </ul>
+                </>
               )}
             </section>
           );
