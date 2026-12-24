@@ -9,7 +9,6 @@ type Result = {
   pageStart: number | null;
   pageEnd: number | null;
   content: string;
-  score: number;
 };
 
 type Entry = {
@@ -17,8 +16,6 @@ type Entry = {
   status: "loading" | "done" | "error";
   answer?: string | null;
   results?: Result[];
-  bestScore?: number;
-  weakScore?: number;
   message?: string;
 };
 
@@ -34,8 +31,6 @@ const t = {
   aiNote: "Jawaban dibuat otomatis oleh AI dari kutipan di bawah. Periksa sumbernya.",
   sources: "Sumber",
   related: "Kutipan terkait",
-  relevance: "Relevansi",
-  weak: "Kecocokan rendah",
 };
 
 const exampleQuestions = [
@@ -80,8 +75,6 @@ export default function Chat() {
         status: "done",
         answer: data.answer,
         results: data.results,
-        bestScore: data.bestScore,
-        weakScore: data.weakScore,
       });
     } catch {
       update(index, { status: "error", message: "Tidak dapat terhubung ke server." });
@@ -107,11 +100,6 @@ export default function Chat() {
               {entry.status === "done" && results.length === 0 && (
                 <div className="mt-3 text-sm text-zinc-700 dark:text-zinc-300">
                   <p>{t.none}</p>
-                  {entry.bestScore !== undefined && (
-                    <p className="mt-1 text-xs text-zinc-500">
-                      (skor tertinggi: {entry.bestScore.toFixed(3)})
-                    </p>
-                  )}
                 </div>
               )}
 
@@ -136,19 +124,9 @@ export default function Chat() {
                         key={r.id}
                         className="rounded-xl border border-zinc-200 p-4 dark:border-zinc-800"
                       >
-                        <div className="flex items-start justify-between gap-4">
-                          <p className="font-semibold">
-                            [{n + 1}] {r.citation}
-                          </p>
-                          <p className="shrink-0 text-right text-xs text-zinc-500">
-                            {t.relevance} {r.score.toFixed(2)}
-                            {r.score < (entry.weakScore ?? 0) && (
-                              <span className="ml-2 rounded bg-amber-100 px-1.5 py-0.5 text-amber-800 dark:bg-amber-950 dark:text-amber-200">
-                                {t.weak}
-                              </span>
-                            )}
-                          </p>
-                        </div>
+                        <p className="font-semibold">
+                          [{n + 1}] {r.citation}
+                        </p>
                         {r.heading && (
                           <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
                             {r.heading}
