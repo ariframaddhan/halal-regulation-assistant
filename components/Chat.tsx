@@ -71,6 +71,7 @@ export default function Chat({ children }: { children: ReactNode }) {
   const input = useRef<HTMLTextAreaElement>(null);
 
   const entries = history.filter((e) => e.chatId === chatId);
+  const empty = entries.length === 0;
   const busy = history.some((e) => e.status === "loading");
 
   useEffect(() => {
@@ -101,6 +102,7 @@ export default function Chat({ children }: { children: ReactNode }) {
     const entry = addEntry(q, chatId);
     setChatId(entry.chatId);
     setSelectedId(entry.id);
+    setJump({ id: entry.id }); // its answer then appears in view
     setQuestion("");
 
     try {
@@ -139,140 +141,148 @@ export default function Chat({ children }: { children: ReactNode }) {
       />
       <div className="flex min-w-0 flex-1 flex-col">
         <AccountNav user={user} isPending={isPending} isEmployee={tier === "employee"} />
-        <main className="m-auto w-full max-w-3xl min-w-0 px-4 py-10">
-          {children}
-          <div className="mt-8">
-            <div className="space-y-10" aria-live="polite">
-              {entries.map((entry) => {
-                const results = entry.results ?? [];
-                return (
-                  <section key={entry.id} id={`q-${entry.id}`} className="scroll-mt-20">
-                    <p className="rounded-lg bg-blue-600 px-4 py-3 text-white">{entry.question}</p>
+        <main
+          className={`mx-auto flex w-full max-w-3xl min-w-0 flex-1 flex-col px-4 ${empty ? "justify-center" : ""}`}
+        >
+          <div className={empty ? "pt-10" : "pt-6 pb-10"}>
+            {/* The logo and heading make room for the answers; screen readers keep the heading. */}
+            <div className={empty ? "" : "sr-only"}>{children}</div>
+            <div className={empty ? "mt-8" : ""}>
+              <div className="space-y-10" aria-live="polite">
+                {entries.map((entry) => {
+                  const results = entry.results ?? [];
+                  return (
+                    <section key={entry.id} id={`q-${entry.id}`} className="scroll-mt-20 last:min-h-[calc(100dvh-13.5rem)]">
+                      <p className="rounded-lg bg-blue-600 px-4 py-3 text-white">{entry.question}</p>
 
-                    {entry.status === "loading" && (
-                      <p className="mt-3 text-sm text-zinc-500">{t.searching}</p>
-                    )}
-                    {entry.status === "error" && (
-                      <p className="mt-3 text-sm text-red-600 dark:text-red-400">{entry.message}</p>
-                    )}
-                    {entry.needsAccount && (
-                      <p className="mt-3 flex gap-2 text-sm font-medium">
-                        <Link href="/masuk" className="rounded-lg border border-zinc-300 px-3 py-1.5 hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-900">
-                          {t.login}
-                        </Link>
-                        <Link href="/daftar" className="rounded-lg bg-blue-600 px-3 py-1.5 text-white hover:bg-blue-700">
-                          {t.register}
-                        </Link>
-                      </p>
-                    )}
+                      {entry.status === "loading" && (
+                        <p className="mt-3 text-sm text-zinc-500">{t.searching}</p>
+                      )}
+                      {entry.status === "error" && (
+                        <p className="mt-3 text-sm text-red-600 dark:text-red-400">{entry.message}</p>
+                      )}
+                      {entry.needsAccount && (
+                        <p className="mt-3 flex gap-2 text-sm font-medium">
+                          <Link href="/masuk" className="rounded-lg border border-zinc-300 px-3 py-1.5 hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-900">
+                            {t.login}
+                          </Link>
+                          <Link href="/daftar" className="rounded-lg bg-blue-600 px-3 py-1.5 text-white hover:bg-blue-700">
+                            {t.register}
+                          </Link>
+                        </p>
+                      )}
 
-                    {entry.status === "done" && results.length === 0 && (
-                      <div className="mt-3 text-sm text-zinc-700 dark:text-zinc-300">
-                        <p>{t.none}</p>
-                      </div>
-                    )}
-
-                    {entry.status === "done" && results.length > 0 && (
-                      <>
-                        <div className="mt-3 rounded-xl border border-blue-200 bg-blue-50 p-4 dark:border-blue-900 dark:bg-blue-950/40">
-                          <p className="text-xs font-semibold uppercase tracking-wide text-blue-700 dark:text-blue-300">
-                            {t.answerLabel}
-                          </p>
-                          <p className="mt-2 whitespace-pre-line">{formatAnswer(entry.answer || t.noAnswer, results)}</p>
-                          {entry.answer && (
-                            <p className="mt-3 text-xs text-zinc-500">{t.aiNote}</p>
-                          )}
+                      {entry.status === "done" && results.length === 0 && (
+                        <div className="mt-3 text-sm text-zinc-700 dark:text-zinc-300">
+                          <p>{t.none}</p>
                         </div>
+                      )}
 
-                        <h3 className="mt-5 text-sm font-semibold">
-                          {entry.answer ? t.sources : t.related}
-                        </h3>
-                        <ul className="mt-2 space-y-3">
-                          {results.map((r, n) => (
-                            <li
-                              key={r.id}
-                              className="rounded-xl border border-zinc-200 p-4 dark:border-zinc-800"
-                            >
-                              <p className="font-semibold">
-                                <sup className="mr-1">{n + 1}</sup>
-                                {r.citation}
-                              </p>
-                              {r.heading && (
-                                <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-                                  {r.heading}
-                                </p>
-                              )}
-                              <details className="mt-2 text-sm">
-                                <summary className="cursor-pointer text-zinc-700 dark:text-zinc-300">
-                                  {preview(r.content)}
-                                </summary>
-                                <p className="mt-3 whitespace-pre-line">{r.content}</p>
-                              </details>
-                              <a
-                                href={documentUrl(r)}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label={`${t.openDocument}: ${r.citation} (${t.newTab})`}
-                                className="mt-3 inline-block text-sm font-medium text-blue-700 hover:underline dark:text-blue-300"
+                      {entry.status === "done" && results.length > 0 && (
+                        <>
+                          <div className="mt-3 rounded-xl border border-blue-200 bg-blue-50 p-4 dark:border-blue-900 dark:bg-blue-950/40">
+                            <p className="text-xs font-semibold uppercase tracking-wide text-blue-700 dark:text-blue-300">
+                              {t.answerLabel}
+                            </p>
+                            <p className="mt-2 whitespace-pre-line">{formatAnswer(entry.answer || t.noAnswer, results)}</p>
+                            {entry.answer && (
+                              <p className="mt-3 text-xs text-zinc-500">{t.aiNote}</p>
+                            )}
+                          </div>
+
+                          <h3 className="mt-5 text-sm font-semibold">
+                            {entry.answer ? t.sources : t.related}
+                          </h3>
+                          <ul className="mt-2 space-y-3">
+                            {results.map((r, n) => (
+                              <li
+                                key={r.id}
+                                className="rounded-xl border border-zinc-200 p-4 dark:border-zinc-800"
                               >
-                                {t.openDocument}
-                                {r.pageStart ? ` (hlm. ${r.pageStart})` : ""}
-                              </a>
-                            </li>
-                          ))}
-                        </ul>
-                      </>
-                    )}
-                  </section>
-                );
-              })}
+                                <p className="font-semibold">
+                                  <sup className="mr-1">{n + 1}</sup>
+                                  {r.citation}
+                                </p>
+                                {r.heading && (
+                                  <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+                                    {r.heading}
+                                  </p>
+                                )}
+                                <details className="mt-2 text-sm">
+                                  <summary className="cursor-pointer text-zinc-700 dark:text-zinc-300">
+                                    {preview(r.content)}
+                                  </summary>
+                                  <p className="mt-3 whitespace-pre-line">{r.content}</p>
+                                </details>
+                                <a
+                                  href={documentUrl(r)}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  aria-label={`${t.openDocument}: ${r.citation} (${t.newTab})`}
+                                  className="mt-3 inline-block text-sm font-medium text-blue-700 hover:underline dark:text-blue-300"
+                                >
+                                  {t.openDocument}
+                                  {r.pageStart ? ` (hlm. ${r.pageStart})` : ""}
+                                </a>
+                              </li>
+                            ))}
+                          </ul>
+                        </>
+                      )}
+                    </section>
+                  );
+                })}
+              </div>
             </div>
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                ask(question);
-              }}
-              className="relative mt-8"
-            >
-              <textarea
-                ref={input}
-                value={question}
-                onChange={(e) => setQuestion(e.target.value)}
-                onKeyDown={(e) => {
-                  // Enter sends the question, Shift+Enter starts a new line.
-                  if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
-                    e.preventDefault();
-                    ask(question);
-                  }
-                }}
-                rows={4}
-                placeholder={t.placeholder}
-                maxLength={500}
-                aria-label={t.placeholder}
-                className="block w-full resize-none rounded-2xl border border-zinc-300 bg-transparent py-3 pr-16 pl-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:border-zinc-700"
-              />
-              <button
-                type="submit"
-                disabled={busy || question.trim().length < 3}
-                aria-label={busy ? t.searching : t.send}
-                title={busy ? t.searching : t.send}
-                className="absolute right-3 bottom-3 flex size-10 items-center justify-center rounded-full bg-blue-600 text-white hover:bg-blue-700 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:outline-none disabled:opacity-50"
-              >
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={2.5}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="size-5"
-                >
-                  <path d="M12 19V5M5 12l7-7 7 7" />
-                </svg>
-              </button>
-            </form>
           </div>
+
+          {/* Below the heading at first; once there is a question, it stays at the bottom of the
+              window while the answers scroll behind it. */}
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              ask(question);
+            }}
+            className={`pb-4 ${empty ? "relative" : "sticky bottom-0 mt-auto bg-background pt-2"}`}
+          >
+            <textarea
+              ref={input}
+              value={question}
+              onChange={(e) => setQuestion(e.target.value)}
+              onKeyDown={(e) => {
+                // Enter sends the question, Shift+Enter starts a new line.
+                if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+                  e.preventDefault();
+                  ask(question);
+                }
+              }}
+              rows={2}
+              placeholder={t.placeholder}
+              maxLength={500}
+              aria-label={t.placeholder}
+              className="block field-sizing-content max-h-40 min-h-18 w-full resize-none rounded-2xl border border-zinc-300 bg-transparent py-3 pr-16 pl-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:border-zinc-700"
+            />
+            <button
+              type="submit"
+              disabled={busy || question.trim().length < 3}
+              aria-label={busy ? t.searching : t.send}
+              title={busy ? t.searching : t.send}
+              className="absolute right-3 bottom-7 flex size-10 items-center justify-center rounded-full bg-blue-600 text-white hover:bg-blue-700 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:outline-none disabled:opacity-50"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2.5}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="size-5"
+              >
+                <path d="M12 19V5M5 12l7-7 7 7" />
+              </svg>
+            </button>
+          </form>
         </main>
       </div>
     </div>
