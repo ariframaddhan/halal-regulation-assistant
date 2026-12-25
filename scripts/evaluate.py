@@ -21,6 +21,21 @@ CUTOFFS = [0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75]
 glossary = json.loads(Path("data/glossary.json").read_text(encoding="utf-8"))
 ACRONYMS = re.compile(r"\b(" + "|".join(map(re.escape, glossary)) + r")\b", re.IGNORECASE)
 
+# Same rule as lib/search.ts: these documents are searched only if the question matches.
+restricted = {
+    source: re.compile(pattern, re.IGNORECASE)
+    for source, pattern in json.loads(
+        Path("data/restricted_sources.json").read_text(encoding="utf-8")
+    ).items()
+}
+
+# Same rule as lib/search.ts: regulations no longer in force are never searched.
+not_in_force = [
+    source
+    for source, meta in json.loads(Path("data/sources.json").read_text(encoding="utf-8")).items()
+    if meta["status"] in ("Dicabut", "Tidak Berlaku")
+]
+
 
 def expand(question):
     return ACRONYMS.sub(lambda m: f"{m.group(0)} ({glossary[m.group(0).upper()]})", question)
@@ -75,15 +90,18 @@ with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
         if unknown:
             print(f"WARNING: unknown document name(s) {sorted(unknown)} in: {test['question'][:50]}")
         vector = np.array(embedding)
+        excluded = not_in_force + [
+            s for s, p in restricted.items() if not p.search(test["question"])
+        ]
         rows = conn.execute(
             """
             SELECT source, citation, 1 - (embedding <=> %s) AS score
             FROM chunks
-            WHERE kind = 'content'
-            ORDER BY embedding <=> %s
+            WHERE kind = 'content' AND source <> ALL(%s::text[])
+            ORDER BY (embedding <=> %s) + 0  -- exact search, like lib/search.ts
             LIMIT %s
             """,
-            (vector, vector, TOP_K),
+            (vector, excluded, vector, TOP_K),
         ).fetchall()
         test["results"] = [
             {"source": s, "citation": c, "score": float(sc)} for s, c, sc in rows

@@ -13,12 +13,29 @@ from pgvector.psycopg import register_vector
 load_dotenv(".env.local")  # keep your current load_dotenv line(s) here
 
 MODEL = "voyage-4"
-BATCH = 10  # chunks per request, small enough to stay under 10K tokens
-PAUSE = 30  # seconds between requests, about 2 per minute (limit is 3)
+TOKENS_PER_MINUTE = 9500  # Voyage limit is 10K
+MAX_BATCH_TOKENS = 9000  # tables are token-heavy, so batches are sized by tokens, not chunks
+MIN_PAUSE = 21  # seconds between requests (limit is 3 per minute)
 RESET = "--reset" in sys.argv
 
 chunks = json.loads(Path("data/chunks.json").read_text(encoding="utf-8"))
 vo = voyageai.Client()  # reads VOYAGE_API_KEY from the environment
+
+
+def text_of(c):
+    return f"{c['source_title']}\n{c['heading']}\n{c['text']}"
+
+
+def make_batches(items):
+    batches, size = [], 0
+    for c in items:
+        n = vo.count_tokens([text_of(c)], model=MODEL)
+        if not batches or size + n > MAX_BATCH_TOKENS:
+            batches.append([])
+            size = 0
+        batches[-1].append(c)
+        size += n
+    return batches
 
 
 def embed_batch(texts):
@@ -67,10 +84,11 @@ with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
     print(f"{len(chunks)} chunks total, {len(done)} already stored, {len(todo)} to embed")
 
     total_tokens = 0
-    for start in range(0, len(todo), BATCH):
-        batch = todo[start : start + BATCH]
-        texts = [f"{c['source_title']}\n{c['heading']}\n{c['text']}" for c in batch]
-        vectors, tokens = embed_batch(texts)
+    stored = len(done)
+    batches = make_batches(todo)
+    print(f"{len(batches)} requests to send")
+    for number, batch in enumerate(batches, start=1):
+        vectors, tokens = embed_batch([text_of(c) for c in batch])
         total_tokens += tokens
 
         for c, vector in zip(batch, vectors):
@@ -96,11 +114,11 @@ with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
                 ),
             )
         conn.commit()
-        stored = len(done) + start + len(batch)
+        stored += len(batch)
         print(f"  stored {stored}/{len(chunks)} (tokens used so far: {total_tokens})")
 
-        if start + BATCH < len(todo):
-            time.sleep(PAUSE)
+        if number < len(batches):
+            time.sleep(max(MIN_PAUSE, 60 * tokens / TOKENS_PER_MINUTE))
 
     rows = conn.execute("SELECT kind, count(*) FROM chunks GROUP BY kind").fetchall()
     print("Done:", dict(rows))

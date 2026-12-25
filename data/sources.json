@@ -1,54 +1,350 @@
 {
   "keputusan-kepala-bpjph-20-2023": {
-    "title": "Keputusan Kepala BPJPH Nomor 20 Tahun 2023 tentang Perubahan atas keputusan Kepala BPJPH Nomor 57 Tahun 2021 tentang Kriteria Sistem Jaminan Produk Halal",
-    "short": "Keputusan BPJPH 20/2023"
+    "title": "Keputusan Kepala BPJPH Nomor 20 Tahun 2023 tentang Perubahan atas Keputusan Kepala Badan Penyelenggara Jaminan Produk Halal Nomor 57 Tahun 2021 tentang Kriteria Sistem Jaminan Produk Halal",
+    "short": "Keputusan BPJPH 20/2023",
+    "number": "20",
+    "year": 2023,
+    "status": "Berlaku"
   },
-    "keputusan-kepala-bpjph-160-2026": {
+  "keputusan-kepala-bpjph-160-2026": {
     "title": "Keputusan Kepala BPJPH Nomor 160 Tahun 2026 tentang Pedoman Pelaksanaan Sistem Jaminan Produk Halal Pada Penyembelihan Hewan Ruminansia dan Unggas",
-    "short": "Keputusan BPJPH 160/2026"
+    "short": "Keputusan BPJPH 160/2026",
+    "number": "160",
+    "year": 2026,
+    "status": "Berlaku"
   },
   "keputusan-kepala-bpjph-370-2026": {
     "title": "Keputusan Kepala BPJPH Nomor 370 Tahun 2026 tentang Pedoman Pelaksanaan Sistem Jaminan Produk Halal Kosmetik",
-    "short": "Keputusan BPJPH 370/2026"
+    "short": "Keputusan BPJPH 370/2026",
+    "number": "370",
+    "year": 2026,
+    "status": "Berlaku"
   },
-   "keputusan-kepala-bpjph-371-2026": {
-    "title": "Keputusan Kepala BPJPH Nomor 371 Tahun 2026 tentang Pedoman Pelaksanaan Sistem Jaminan Produk Halal Obat",
-    "short": "Keputusan BPJPH 371/2026"
+  "keputusan-kepala-bpjph-371-2026": {
+    "title": "Keputusan Kepala BPJPH Nomor 371 Tahun 2026 tentang Pedoman Pelaksanaan Sistem Jaminan Produk Halal Obat Bahan Alam, Obat Kuasi, dan Suplemen Kesehatan",
+    "short": "Keputusan BPJPH 371/2026",
+    "number": "371",
+    "year": 2026,
+    "status": "Berlaku"
   },
-     "keputusan-kepala-bpjph-372-2026": {
+  "keputusan-kepala-bpjph-372-2026": {
     "title": "Keputusan Kepala BPJPH Nomor 372 Tahun 2026 tentang Pedoman Pelaksanaan Sistem Jaminan Produk Halal Produk Rekayasa Genetik",
-    "short": "Keputusan BPJPH 372/2026"
+    "short": "Keputusan BPJPH 372/2026",
+    "number": "372",
+    "year": 2026,
+    "status": "Berlaku"
   },
-     "keputusan-kepala-bpjph-373-2026": {
-    "title": "Keputusan Kepala BPJPH Nomor 373 Tahun 2026 tentang Pedoman Pelaksanaan Sistem Jaminan Produk Halal Alat Kesehatan dan PKRT",
-    "short": "Keputusan BPJPH 373/2026"
+  "keputusan-kepala-bpjph-373-2026": {
+    "title": "Keputusan Kepala BPJPH Nomor 373 Tahun 2026 tentang Pedoman Pelaksanaan Sistem Jaminan Produk Halal Alat Kesehatan dan Perbekalan Kesehatan Rumah Tangga",
+    "short": "Keputusan BPJPH 373/2026",
+    "number": "373",
+    "year": 2026,
+    "status": "Berlaku"
   },
-     "keputusan-kepala-bpjph-374-2026": {
+  "keputusan-kepala-bpjph-374-2026": {
     "title": "Keputusan Kepala BPJPH Nomor 374 Tahun 2026 tentang Pedoman Pelaksanaan Sistem Jaminan Produk Halal Barang Gunaan",
-    "short": "Keputusan BPJPH 374/2026"
+    "short": "Keputusan BPJPH 374/2026",
+    "number": "374",
+    "year": 2026,
+    "status": "Berlaku"
   },
-     "keputusan-kepala-bpjph-375-2026": {
-    "title": "Keputusan Kepala BPJPH Nomor 375 Tahun 2026 tentang Pedoman Pelaksanaan Sistem Jaminan Produk Halal Penyediaan Makanan dan Minuman",
-    "short": "Keputusan BPJPH 375/2026"
+  "keputusan-kepala-bpjph-375-2026": {
+    "title": "Keputusan Kepala BPJPH Nomor 375 Tahun 2026 tentang Pedoman Pelaksanaan Sistem Jaminan Produk Halal Jasa Penyajian Makanan dan Minuman",
+    "short": "Keputusan BPJPH 375/2026",
+    "number": "375",
+    "year": 2026,
+    "status": "Berlaku"
   },
-     "keputusan-kepala-bpjph-376-2026": {
+  "keputusan-kepala-bpjph-376-2026": {
     "title": "Keputusan Kepala BPJPH Nomor 376 Tahun 2026 tentang Pedoman Pelaksanaan Sistem Jaminan Produk Halal Jasa Penjualan",
-    "short": "Keputusan BPJPH 376/2026"
+    "short": "Keputusan BPJPH 376/2026",
+    "number": "376",
+    "year": 2026,
+    "status": "Berlaku"
   },
-     "keputusan-kepala-bpjph-377-2026": {
-    "title": "Keputusan Kepala BPJPH Nomor 377 Tahun 2026 tentang Pedoman Pelaksanaan Sistem Jaminan Produk Halal TLPH",
-    "short": "Keputusan BPJPH 377/2026"
+  "keputusan-kepala-bpjph-377-2026": {
+    "title": "Keputusan Kepala BPJPH Nomor 377 Tahun 2026 tentang Pedoman Pelaksanaan Sistem Jaminan Produk Halal di Tempat Lainnya untuk Pemotongan Hewan",
+    "short": "Keputusan BPJPH 377/2026",
+    "number": "377",
+    "year": 2026,
+    "status": "Berlaku"
   },
-     "keputusan-kepala-bpjph-381-2026": {
-    "title": "Keputusan Kepala BPJPH Nomor 381 Tahun 2026 tentang Pedoman Pelaksanaan Sistem Jaminan Produk Halal Kimiawi",
-    "short": "Keputusan BPJPH 381/2026"
+  "keputusan-kepala-bpjph-381-2026": {
+    "title": "Keputusan Kepala BPJPH Nomor 381 Tahun 2026 tentang Pedoman Pelaksanaan Sistem Jaminan Produk Halal Produk Kimiawi",
+    "short": "Keputusan BPJPH 381/2026",
+    "number": "381",
+    "year": 2026,
+    "status": "Berlaku"
   },
-     "keputusan-kepala-bpjph-382-2026": {
+  "keputusan-kepala-bpjph-382-2026": {
     "title": "Keputusan Kepala BPJPH Nomor 382 Tahun 2026 tentang Pedoman Pelaksanaan Sistem Jaminan Produk Halal Jasa Pengolahan",
-    "short": "Keputusan BPJPH 382/2026"
+    "short": "Keputusan BPJPH 382/2026",
+    "number": "382",
+    "year": 2026,
+    "status": "Berlaku"
   },
-     "keputusan-kepala-bpjph-406-2026": {
+  "keputusan-kepala-bpjph-406-2026": {
     "title": "Keputusan Kepala BPJPH Nomor 406 Tahun 2026 tentang Pedoman Pelaksanaan Sistem Jaminan Produk Halal Jasa Penyimpanan, Jasa Pengemasan, dan Jasa Pendistribusian",
-    "short": "Keputusan BPJPH 406/2026"
+    "short": "Keputusan BPJPH 406/2026",
+    "number": "406",
+    "year": 2026,
+    "status": "Berlaku"
+  },
+  "peraturan-menteri-agama-8-2021": {
+    "title": "Peraturan Menteri Agama Nomor 8 Tahun 2021 tentang Pengangkatan dan Pemberhentian Pengawas Jaminan Produk Halal",
+    "short": "PMA 8/2021",
+    "number": "8",
+    "year": 2021,
+    "status": "Berlaku"
+  },
+  "peraturan-menteri-agama-12-2021": {
+    "title": "Peraturan Menteri Agama Nomor 12 Tahun 2021 tentang Tim Akreditasi Lembaga Pemeriksa Halal",
+    "short": "PMA 12/2021",
+    "number": "12",
+    "year": 2021,
+    "status": "Berlaku"
+  },
+  "peraturan-menteri-agama-20-2021": {
+    "title": "Peraturan Menteri Agama Nomor 20 Tahun 2021 tentang Sertifikasi Halal bagi Pelaku Usaha Mikro dan Kecil",
+    "short": "PMA 20/2021",
+    "number": "20",
+    "year": 2021,
+    "status": "Berlaku"
+  },
+  "peraturan-menteri-keuangan-57-2021": {
+    "title": "Peraturan Menteri Keuangan Nomor 57/PMK.05/2021 tentang Tarif Layanan Badan Layanan Umum Badan Penyelenggara Jaminan Produk Halal pada Kementerian Agama",
+    "short": "PMK 57/2021",
+    "number": "57",
+    "year": 2021,
+    "status": "Berlaku"
+  },
+  "peraturan-menteri-agama-2-2022": {
+    "title": "Peraturan Menteri Agama Nomor 2 Tahun 2022 tentang Kerja Sama Internasional Jaminan Produk Halal",
+    "short": "PMA 2/2022",
+    "number": "2",
+    "year": 2022,
+    "status": "Berlaku"
+  },
+  "peraturan-menteri-agama-13-2022": {
+    "title": "Peraturan Menteri Agama Nomor 13 Tahun 2022 tentang Pelatihan dan Sertifikasi Kompetensi Auditor Halal dan Penyelia Halal",
+    "short": "PMA 13/2022",
+    "number": "13",
+    "year": 2022,
+    "status": "Berlaku"
+  },
+  "keputusan-kepala-bpjph-145-2022": {
+    "title": "Keputusan Kepala BPJPH Nomor 145 Tahun 2022 tentang Penggunaan Logo Halal dan Label Halal pada Produk yang Telah Memperoleh Sertifikat Halal",
+    "short": "Keputusan BPJPH 145/2022",
+    "number": "145",
+    "year": 2022,
+    "status": "Diubah",
+    "status_note": "Diubah dengan Keputusan BPJPH 88/2023"
+  },
+  "peraturan-presiden-6-2023": {
+    "title": "Peraturan Presiden Nomor 6 Tahun 2023 tentang Sertifikasi Halal Obat, Produk Biologi, dan Alat Kesehatan",
+    "short": "Perpres 6/2023",
+    "number": "6",
+    "year": 2023,
+    "status": "Berlaku"
+  },
+  "peraturan-menteri-panrb-12-2023": {
+    "title": "Peraturan Menteri PANRB Nomor 12 Tahun 2023 tentang Jabatan Fungsional Pengawas Jaminan Produk Halal",
+    "short": "PermenPANRB 12/2023",
+    "number": "12",
+    "year": 2023,
+    "status": "Diubah",
+    "status_note": "Diubah dengan PermenPANRB 7/2025"
+  },
+  "peraturan-bpjph-3-2023": {
+    "title": "Peraturan BPJPH Nomor 3 Tahun 2023 tentang Pedoman Akreditasi dan/atau Penilaian Kesesuaian Lembaga Halal Luar Negeri",
+    "short": "Peraturan BPJPH 3/2023",
+    "number": "3",
+    "year": 2023,
+    "status": "Berlaku"
+  },
+  "keputusan-kepala-bpjph-24-2023": {
+    "title": "Keputusan Kepala BPJPH Nomor 24 Tahun 2023 tentang Kurikulum Pelatihan Penyelia Halal",
+    "short": "Keputusan BPJPH 24/2023",
+    "number": "24",
+    "year": 2023,
+    "status": "Berlaku"
+  },
+  "keputusan-kepala-bpjph-57-2023": {
+    "title": "Keputusan Kepala BPJPH Nomor 57 Tahun 2023 tentang Manual Sistem Jaminan Produk Halal untuk Sertifikasi Halal dengan Pernyataan Halal Pelaku Usaha Mikro dan Kecil (Self Declare)",
+    "short": "Keputusan BPJPH 57/2023",
+    "number": "57",
+    "year": 2023,
+    "status": "Berlaku"
+  },
+  "keputusan-kepala-bpjph-76-2023": {
+    "title": "Keputusan Kepala BPJPH Nomor 76 Tahun 2023 tentang Petunjuk Teknis Pendaftaran Pengembangan Produk yang telah Bersertifikat Halal",
+    "short": "Keputusan BPJPH 76/2023",
+    "number": "76",
+    "year": 2023,
+    "status": "Berlaku"
+  },
+  "keputusan-kepala-bpjph-78-2023": {
+    "title": "Keputusan Kepala BPJPH Nomor 78 Tahun 2023 tentang Pedoman Sertifikasi Halal Makanan dan Minuman dengan Pengolahan",
+    "short": "Keputusan BPJPH 78/2023",
+    "number": "78",
+    "year": 2023,
+    "status": "Berlaku"
+  },
+  "keputusan-kepala-bpjph-90-2023": {
+    "title": "Keputusan Kepala BPJPH Nomor 90 Tahun 2023 tentang Prosedur Pelaksanaan Layanan Registrasi Sertifikat Halal Luar Negeri",
+    "short": "Keputusan BPJPH 90/2023",
+    "number": "90",
+    "year": 2023,
+    "status": "Dicabut",
+    "status_note": "Dicabut dengan Keputusan BPJPH 221/2025"
+  },
+  "peraturan-pemerintah-42-2024": {
+    "title": "Peraturan Pemerintah Nomor 42 Tahun 2024 tentang Penyelenggaraan Bidang Jaminan Produk Halal",
+    "short": "PP 42/2024",
+    "number": "42",
+    "year": 2024,
+    "status": "Diubah",
+    "status_note": "Diubah dengan PP 40/2026"
+  },
+  "peraturan-presiden-153-2024": {
+    "title": "Peraturan Presiden Nomor 153 Tahun 2024 tentang Badan Penyelenggara Jaminan Produk Halal",
+    "short": "Perpres 153/2024",
+    "number": "153",
+    "year": 2024,
+    "status": "Berlaku"
+  },
+  "keputusan-kepala-bpjph-8-2024": {
+    "title": "Keputusan Kepala BPJPH Nomor 8 Tahun 2024 tentang Pedoman Pembinaan Lembaga Pendampingan Proses Produk Halal dan Pendamping Proses Produk Halal",
+    "short": "Keputusan BPJPH 8/2024",
+    "number": "8",
+    "year": 2024,
+    "status": "Berlaku"
+  },
+  "keputusan-kepala-bpjph-80-2024": {
+    "title": "Keputusan Kepala BPJPH Nomor 80 Tahun 2024 tentang Standar Operasional Prosedur Layanan Permohonan Sertifikat Halal dan Pedoman Pelaksanaan Fasilitasi Sertifikasi Halal bagi Pelaku Usaha Mikro dan Kecil",
+    "short": "Keputusan BPJPH 80/2024",
+    "number": "80",
+    "year": 2024,
+    "status": "Berlaku"
+  },
+  "peraturan-bpjph-5-2025": {
+    "title": "Peraturan BPJPH Nomor 5 Tahun 2025 tentang Kriteria Pelaku Usaha Mikro dan Kecil dalam Sertifikasi Halal Melalui Pernyataan Halal dan Tata Cara Pendampingan Proses Produk Halal",
+    "short": "Peraturan BPJPH 5/2025",
+    "number": "5",
+    "year": 2025,
+    "status": "Berlaku"
+  },
+  "peraturan-bpjph-7-2025": {
+    "title": "Peraturan BPJPH Nomor 7 Tahun 2025 tentang Komite Fatwa Produk Halal",
+    "short": "Peraturan BPJPH 7/2025",
+    "number": "7",
+    "year": 2025,
+    "status": "Berlaku"
+  },
+  "keputusan-kepala-bpjph-78-2025": {
+    "title": "Keputusan Kepala BPJPH Nomor 78 Tahun 2025 tentang Pedoman Akreditasi Lembaga Pemeriksa Halal",
+    "short": "Keputusan BPJPH 78/2025",
+    "number": "78",
+    "year": 2025,
+    "status": "Berlaku"
+  },
+  "keputusan-kepala-bpjph-124-2025": {
+    "title": "Keputusan Kepala BPJPH Nomor 124 Tahun 2025 tentang Kode Etik Asesor, Penilai dan Sekretariat Tim Akreditasi Lembaga Pemeriksa Halal dan Lembaga Halal Luar Negeri",
+    "short": "Keputusan BPJPH 124/2025",
+    "number": "124",
+    "year": 2025,
+    "status": "Berlaku"
+  },
+  "keputusan-kepala-bpjph-135-2025": {
+    "title": "Keputusan Kepala BPJPH Nomor 135 Tahun 2025 tentang Pedoman Pengelolaan Laboratorium Pengujian Kehalalan",
+    "short": "Keputusan BPJPH 135/2025",
+    "number": "135",
+    "year": 2025,
+    "status": "Berlaku"
+  },
+  "keputusan-kepala-bpjph-146-2025": {
+    "title": "Keputusan Kepala BPJPH Nomor 146 Tahun 2025 tentang Petunjuk Teknis Layanan Sertifikasi Halal bagi Pelaku Usaha Mikro dan Kecil yang Didasarkan atas Pernyataan Halal Pelaku Usaha Mikro dan Kecil",
+    "short": "Keputusan BPJPH 146/2025",
+    "number": "146",
+    "year": 2025,
+    "status": "Berlaku"
+  },
+  "keputusan-kepala-bpjph-170-2025": {
+    "title": "Keputusan Kepala BPJPH Nomor 170 Tahun 2025 tentang Pedoman Pengawasan Jaminan Produk Halal",
+    "short": "Keputusan BPJPH 170/2025",
+    "number": "170",
+    "year": 2025,
+    "status": "Berlaku"
+  },
+  "keputusan-kepala-bpjph-217-2025": {
+    "title": "Keputusan Kepala BPJPH Nomor 217 Tahun 2025 tentang Pedoman Pengelolaan Pengaduan dan Informasi pada Badan Penyelenggara Jaminan Produk Halal",
+    "short": "Keputusan BPJPH 217/2025",
+    "number": "217",
+    "year": 2025,
+    "status": "Berlaku"
+  },
+  "keputusan-kepala-bpjph-221-2025": {
+    "title": "Keputusan Kepala BPJPH Nomor 221 Tahun 2025 tentang Prosedur Pelaksanaan Registrasi Sertifikat Halal Luar Negeri",
+    "short": "Keputusan BPJPH 221/2025",
+    "number": "221",
+    "year": 2025,
+    "status": "Berlaku"
+  },
+  "keputusan-kepala-bpjph-243-2025": {
+    "title": "Keputusan Kepala BPJPH Nomor 243 Tahun 2025 tentang Standar Pelayanan pada Badan Penyelenggara Jaminan Produk Halal",
+    "short": "Keputusan BPJPH 243/2025",
+    "number": "243",
+    "year": 2025,
+    "status": "Berlaku"
+  },
+  "keputusan-kepala-bpjph-246-2025": {
+    "title": "Keputusan Kepala BPJPH Nomor 246 Tahun 2025 tentang Kompensasi Layanan pada Badan Penyelenggara Jaminan Produk Halal",
+    "short": "Keputusan BPJPH 246/2025",
+    "number": "246",
+    "year": 2025,
+    "status": "Berlaku"
+  },
+  "peraturan-bpjph-3-2026": {
+    "title": "Peraturan BPJPH Nomor 3 Tahun 2026 tentang Bentuk dan Tata Cara Pencantuman Keterangan Tidak Halal",
+    "short": "Peraturan BPJPH 3/2026",
+    "number": "3",
+    "year": 2026,
+    "status": "Berlaku"
+  },
+  "peraturan-bpjph-6-2026": {
+    "title": "Peraturan BPJPH Nomor 6 Tahun 2026 tentang Standar Layanan Informasi Publik di Lingkungan Badan Penyelenggara Jaminan Produk Halal",
+    "short": "Peraturan BPJPH 6/2026",
+    "number": "6",
+    "year": 2026,
+    "status": "Berlaku"
+  },
+  "keputusan-kepala-bpjph-56-2026": {
+    "title": "Keputusan Kepala BPJPH Nomor 56 Tahun 2026 tentang Pedoman Pelaksanaan Pelatihan Pengawas Jaminan Produk Halal",
+    "short": "Keputusan BPJPH 56/2026",
+    "number": "56",
+    "year": 2026,
+    "status": "Berlaku"
+  },
+  "keputusan-kepala-bpjph-164-2026": {
+    "title": "Keputusan Kepala BPJPH Nomor 164 Tahun 2026 tentang Tata Cara Pembayaran Layanan Sertifikasi Halal dengan Pernyataan Pelaku Usaha dan Sertifikasi Halal Reguler",
+    "short": "Keputusan BPJPH 164/2026",
+    "number": "164",
+    "year": 2026,
+    "status": "Berlaku"
+  },
+  "keputusan-kepala-bpjph-301-2026": {
+    "title": "Keputusan Kepala BPJPH Nomor 301 Tahun 2026 tentang Produk dan Bahan yang Dikecualikan dari Kewajiban Bersertifikat Halal",
+    "short": "Keputusan BPJPH 301/2026",
+    "number": "301",
+    "year": 2026,
+    "status": "Diubah",
+    "status_note": "Diubah dengan Keputusan BPJPH 378/2026"
+  },
+  "keputusan-kepala-bpjph-387-2026": {
+    "title": "Keputusan Kepala BPJPH Nomor 387 Tahun 2026 tentang Jenis Produk yang Wajib Bersertifikat Halal",
+    "short": "Keputusan BPJPH 387/2026",
+    "number": "387",
+    "year": 2026,
+    "status": "Berlaku"
   }
 }

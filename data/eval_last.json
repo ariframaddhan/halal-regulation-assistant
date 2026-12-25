@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-15T20:43:26",
+  "date": "2026-12-25T08:46:24",
   "model": "voyage-4",
   "tests": [
     {
@@ -15,7 +15,7 @@
         {
           "source": "keputusan-kepala-bpjph-372-2026",
           "citation": "Keputusan BPJPH 372/2026, hlm. 14",
-          "score": 0.6362230560912625
+          "score": 0.6355107047849485
         },
         {
           "source": "keputusan-kepala-bpjph-373-2026",
@@ -25,20 +25,20 @@
         {
           "source": "keputusan-kepala-bpjph-20-2023",
           "citation": "Keputusan BPJPH 20/2023, hlm. 14",
-          "score": 0.6101160150558932
+          "score": 0.6094334358314623
+        },
+        {
+          "source": "keputusan-kepala-bpjph-78-2023",
+          "citation": "Keputusan BPJPH 78/2023, hlm. 11",
+          "score": 0.605351805686955
         },
         {
           "source": "keputusan-kepala-bpjph-381-2026",
           "citation": "Keputusan BPJPH 381/2026, hlm. 17",
           "score": 0.600227457278151
-        },
-        {
-          "source": "keputusan-kepala-bpjph-376-2026",
-          "citation": "Keputusan BPJPH 376/2026, hlm. 7",
-          "score": 0.5926419143294157
         }
       ],
-      "top_score": 0.6362230560912625,
+      "top_score": 0.6355107047849485,
       "rank": 2
     },
     {
@@ -69,12 +69,12 @@
         {
           "source": "keputusan-kepala-bpjph-381-2026",
           "citation": "Keputusan BPJPH 381/2026, hlm. 11",
-          "score": 0.6658334333698074
+          "score": 0.6654651162860017
         },
         {
           "source": "keputusan-kepala-bpjph-372-2026",
           "citation": "Keputusan BPJPH 372/2026, hlm. 14",
-          "score": 0.6644071932567119
+          "score": 0.6639934577938007
         }
       ],
       "top_score": 0.7159345790089293,
@@ -93,30 +93,30 @@
         {
           "source": "keputusan-kepala-bpjph-372-2026",
           "citation": "Keputusan BPJPH 372/2026, hlm. 15",
-          "score": 0.6999279081778471
+          "score": 0.6999278873183696
         },
         {
           "source": "keputusan-kepala-bpjph-20-2023",
           "citation": "Keputusan BPJPH 20/2023, hlm. 15",
-          "score": 0.6891463028366939
+          "score": 0.689258378103876
         },
         {
           "source": "keputusan-kepala-bpjph-374-2026",
           "citation": "Keputusan BPJPH 374/2026, hlm. 12",
-          "score": 0.6795178640319902
+          "score": 0.6795178437807794
         },
         {
           "source": "keputusan-kepala-bpjph-381-2026",
           "citation": "Keputusan BPJPH 381/2026, hlm. 17",
-          "score": 0.6785823511232347
+          "score": 0.6780627177991115
         },
         {
           "source": "keputusan-kepala-bpjph-370-2026",
           "citation": "Keputusan BPJPH 370/2026, hlm. 14",
-          "score": 0.6743434064677367
+          "score": 0.6743433863707368
         }
       ],
-      "top_score": 0.6999279081778471,
+      "top_score": 0.6999278873183696,
       "rank": 1
     },
     {
@@ -132,30 +132,30 @@
         {
           "source": "keputusan-kepala-bpjph-372-2026",
           "citation": "Keputusan BPJPH 372/2026, hlm. 14",
-          "score": 0.5982033727411519
+          "score": 0.5974227786064148
         },
         {
           "source": "keputusan-kepala-bpjph-382-2026",
           "citation": "Keputusan BPJPH 382/2026, hlm. 10",
-          "score": 0.5860437154769897
-        },
-        {
-          "source": "keputusan-kepala-bpjph-20-2023",
-          "citation": "Keputusan BPJPH 20/2023, hlm. 15",
-          "score": 0.5840024278166104
+          "score": 0.586245333328566
         },
         {
           "source": "keputusan-kepala-bpjph-382-2026",
           "citation": "Keputusan BPJPH 382/2026, hlm. 9",
-          "score": 0.5830879211425781
+          "score": 0.5841250767782387
+        },
+        {
+          "source": "keputusan-kepala-bpjph-20-2023",
+          "citation": "Keputusan BPJPH 20/2023, hlm. 15",
+          "score": 0.5836820354272159
         },
         {
           "source": "keputusan-kepala-bpjph-372-2026",
           "citation": "Keputusan BPJPH 372/2026, hlm. 15",
-          "score": 0.5727629236210267
+          "score": 0.5726588539081473
         }
       ],
-      "top_score": 0.5982033727411519,
+      "top_score": 0.5974227786064148,
       "rank": 1
     },
     {
@@ -171,30 +171,30 @@
         {
           "source": "keputusan-kepala-bpjph-374-2026",
           "citation": "Keputusan BPJPH 374/2026, hlm. 11",
-          "score": 0.6766946920777609
+          "score": 0.6759433561479113
         },
         {
           "source": "keputusan-kepala-bpjph-381-2026",
           "citation": "Keputusan BPJPH 381/2026, hlm. 15",
-          "score": 0.6620125170361292
+          "score": 0.6617388922494323
         },
         {
           "source": "keputusan-kepala-bpjph-373-2026",
           "citation": "Keputusan BPJPH 373/2026, hlm. 13",
-          "score": 0.6578390974614864
+          "score": 0.6577842219682184
         },
         {
           "source": "keputusan-kepala-bpjph-370-2026",
           "citation": "Keputusan BPJPH 370/2026, hlm. 11",
-          "score": 0.6461004596442421
+          "score": 0.6458193852251588
         },
         {
           "source": "keputusan-kepala-bpjph-377-2026",
           "citation": "Keputusan BPJPH 377/2026, hlm. 16",
-          "score": 0.6452978445678379
+          "score": 0.6456628615454282
         }
       ],
-      "top_score": 0.6766946920777609,
+      "top_score": 0.6759433561479113,
       "rank": 1
     },
     {
@@ -210,30 +210,30 @@
         {
           "source": "keputusan-kepala-bpjph-370-2026",
           "citation": "Keputusan BPJPH 370/2026, hlm. 11",
-          "score": 0.6265331434964895
+          "score": 0.6265331470846989
         },
         {
           "source": "keputusan-kepala-bpjph-381-2026",
           "citation": "Keputusan BPJPH 381/2026, hlm. 15",
-          "score": 0.6232959550552387
+          "score": 0.6232959589328754
+        },
+        {
+          "source": "keputusan-kepala-bpjph-57-2023",
+          "citation": "Keputusan BPJPH 57/2023, hlm. 11",
+          "score": 0.6018585030141332
         },
         {
           "source": "keputusan-kepala-bpjph-371-2026",
           "citation": "Keputusan BPJPH 371/2026, hlm. 14",
-          "score": 0.6073459461755112
+          "score": 0.5989386260825935
         },
         {
-          "source": "keputusan-kepala-bpjph-406-2026",
-          "citation": "Keputusan BPJPH 406/2026, hlm. 38",
-          "score": 0.5940644257145604
-        },
-        {
-          "source": "keputusan-kepala-bpjph-20-2023",
-          "citation": "Keputusan BPJPH 20/2023, hlm. 6",
-          "score": 0.5893846398959292
+          "source": "keputusan-kepala-bpjph-57-2023",
+          "citation": "Keputusan BPJPH 57/2023, hlm. 12",
+          "score": 0.5943036852569552
         }
       ],
-      "top_score": 0.6265331434964895,
+      "top_score": 0.6265331470846989,
       "rank": 1
     },
     {
@@ -247,7 +247,7 @@
         {
           "source": "keputusan-kepala-bpjph-377-2026",
           "citation": "Keputusan BPJPH 377/2026, hlm. 12",
-          "score": 0.47269669932933567
+          "score": 0.4726966695270053
         },
         {
           "source": "keputusan-kepala-bpjph-160-2026",
@@ -257,20 +257,20 @@
         {
           "source": "keputusan-kepala-bpjph-160-2026",
           "citation": "Keputusan BPJPH 160/2026, hlm. 10",
-          "score": 0.4343486608890478
+          "score": 0.434827231857172
+        },
+        {
+          "source": "peraturan-bpjph-3-2026",
+          "citation": "Peraturan BPJPH 3/2026, hlm. 4",
+          "score": 0.40922989359260953
         },
         {
           "source": "keputusan-kepala-bpjph-160-2026",
           "citation": "Keputusan BPJPH 160/2026, hlm. 15",
-          "score": 0.3901259157399395
-        },
-        {
-          "source": "keputusan-kepala-bpjph-377-2026",
-          "citation": "Keputusan BPJPH 377/2026, hlm. 11",
-          "score": 0.3869020073180326
+          "score": 0.3901258859376091
         }
       ],
-      "top_score": 0.47269669932933567,
+      "top_score": 0.4726966695270053,
       "rank": 1
     },
     {
@@ -289,12 +289,12 @@
         {
           "source": "keputusan-kepala-bpjph-160-2026",
           "citation": "Keputusan BPJPH 160/2026, hlm. 10",
-          "score": 0.3978319764137297
+          "score": 0.3996210693748401
         },
         {
           "source": "keputusan-kepala-bpjph-377-2026",
           "citation": "Keputusan BPJPH 377/2026, hlm. 12",
-          "score": 0.38137388936437444
+          "score": 0.38184401392936973
         },
         {
           "source": "keputusan-kepala-bpjph-160-2026",
@@ -334,14 +334,14 @@
           "score": 0.37146813784444754
         },
         {
-          "source": "keputusan-kepala-bpjph-160-2026",
-          "citation": "Keputusan BPJPH 160/2026, hlm. 10",
-          "score": 0.36387900329357437
+          "source": "peraturan-bpjph-3-2026",
+          "citation": "Peraturan BPJPH 3/2026, hlm. 4",
+          "score": 0.36847372430876457
         },
         {
-          "source": "keputusan-kepala-bpjph-371-2026",
-          "citation": "Keputusan BPJPH 371/2026, hlm. 12",
-          "score": 0.3462637869276879
+          "source": "keputusan-kepala-bpjph-160-2026",
+          "citation": "Keputusan BPJPH 160/2026, hlm. 10",
+          "score": 0.3632626858290465
         }
       ],
       "top_score": 0.415323833784603,
@@ -368,7 +368,7 @@
         {
           "source": "keputusan-kepala-bpjph-377-2026",
           "citation": "Keputusan BPJPH 377/2026, hlm. 10",
-          "score": 0.6689781941201502
+          "score": 0.6689781345155126
         },
         {
           "source": "keputusan-kepala-bpjph-377-2026",
@@ -405,17 +405,17 @@
         {
           "source": "keputusan-kepala-bpjph-160-2026",
           "citation": "Keputusan BPJPH 160/2026, hlm. 10",
-          "score": 0.20537208286690256
+          "score": 0.20506839797512355
         },
         {
           "source": "keputusan-kepala-bpjph-377-2026",
           "citation": "Keputusan BPJPH 377/2026, hlm. 12",
-          "score": 0.2030792292262057
+          "score": 0.204446989032806
         },
         {
           "source": "keputusan-kepala-bpjph-374-2026",
           "citation": "Keputusan BPJPH 374/2026, hlm. 5",
-          "score": 0.19333405454957842
+          "score": 0.1899067461490631
         }
       ],
       "top_score": 0.22596762257717928,
@@ -435,24 +435,24 @@
           "score": 0.37145570686723617
         },
         {
+          "source": "peraturan-menteri-agama-13-2022",
+          "citation": "PMA 13/2022, hlm. 2",
+          "score": 0.3545900371915086
+        },
+        {
+          "source": "peraturan-menteri-panrb-12-2023",
+          "citation": "PermenPANRB 12/2023, hlm. 15",
+          "score": 0.34096493232668257
+        },
+        {
+          "source": "peraturan-menteri-agama-2-2022",
+          "citation": "PMA 2/2022, hlm. 16",
+          "score": 0.3355202772903283
+        },
+        {
           "source": "keputusan-kepala-bpjph-373-2026",
           "citation": "Keputusan BPJPH 373/2026, hlm. 6",
-          "score": 0.3327836195955509
-        },
-        {
-          "source": "keputusan-kepala-bpjph-377-2026",
-          "citation": "Keputusan BPJPH 377/2026, hlm. 6",
-          "score": 0.325926901234347
-        },
-        {
-          "source": "keputusan-kepala-bpjph-373-2026",
-          "citation": "Keputusan BPJPH 373/2026, hlm. 6",
-          "score": 0.3174886325015267
-        },
-        {
-          "source": "keputusan-kepala-bpjph-372-2026",
-          "citation": "Keputusan BPJPH 372/2026, hlm. 6",
-          "score": 0.3139375857151999
+          "score": 0.3337189753390579
         }
       ],
       "top_score": 0.37145570686723617,
@@ -469,33 +469,33 @@
       "question": "Apa saja tanggung jawab pelaku usaha dalam menerapkan SJPH?",
       "results": [
         {
-          "source": "keputusan-kepala-bpjph-376-2026",
-          "citation": "Keputusan BPJPH 376/2026, hlm. 8",
-          "score": 0.6877089328939371
-        },
-        {
           "source": "keputusan-kepala-bpjph-377-2026",
           "citation": "Keputusan BPJPH 377/2026, hlm. 15",
-          "score": 0.6866315380774095
+          "score": 0.6866315790038372
         },
         {
           "source": "keputusan-kepala-bpjph-374-2026",
           "citation": "Keputusan BPJPH 374/2026, hlm. 8",
-          "score": 0.686476171016698
+          "score": 0.6863543578175105
+        },
+        {
+          "source": "keputusan-kepala-bpjph-376-2026",
+          "citation": "Keputusan BPJPH 376/2026, hlm. 8",
+          "score": 0.6863327435453394
         },
         {
           "source": "keputusan-kepala-bpjph-373-2026",
           "citation": "Keputusan BPJPH 373/2026, hlm. 9",
-          "score": 0.685482164784742
+          "score": 0.6854822056426617
         },
         {
           "source": "keputusan-kepala-bpjph-20-2023",
           "citation": "Keputusan BPJPH 20/2023, hlm. 6",
-          "score": 0.6853186829928618
+          "score": 0.6839752166315635
         }
       ],
-      "top_score": 0.6877089328939371,
-      "rank": 1
+      "top_score": 0.6866315790038372,
+      "rank": 2
     },
     {
       "label": "in",
@@ -510,30 +510,30 @@
         {
           "source": "keputusan-kepala-bpjph-382-2026",
           "citation": "Keputusan BPJPH 382/2026, hlm. 8",
-          "score": 0.6554257293774385
+          "score": 0.6550580447981422
         },
         {
           "source": "keputusan-kepala-bpjph-377-2026",
           "citation": "Keputusan BPJPH 377/2026, hlm. 15",
-          "score": 0.5774760405762134
-        },
-        {
-          "source": "keputusan-kepala-bpjph-375-2026",
-          "citation": "Keputusan BPJPH 375/2026, hlm. 8",
-          "score": 0.5762871332083133
+          "score": 0.5774761266268477
         },
         {
           "source": "keputusan-kepala-bpjph-372-2026",
           "citation": "Keputusan BPJPH 372/2026, hlm. 10",
-          "score": 0.5756322741508647
+          "score": 0.5756323003221029
+        },
+        {
+          "source": "keputusan-kepala-bpjph-375-2026",
+          "citation": "Keputusan BPJPH 375/2026, hlm. 8",
+          "score": 0.5755222529795482
         },
         {
           "source": "keputusan-kepala-bpjph-370-2026",
           "citation": "Keputusan BPJPH 370/2026, hlm. 8",
-          "score": 0.5649075767453059
+          "score": 0.5649076013184432
         }
       ],
-      "top_score": 0.6554257293774385,
+      "top_score": 0.6550580447981422,
       "rank": 1
     },
     {
@@ -561,12 +561,12 @@
         {
           "source": "keputusan-kepala-bpjph-377-2026",
           "citation": "Keputusan BPJPH 377/2026, hlm. 20",
-          "score": 0.7356472357967693
+          "score": 0.7346160314405015
         },
         {
           "source": "keputusan-kepala-bpjph-406-2026",
           "citation": "Keputusan BPJPH 406/2026, hlm. 34",
-          "score": 0.7322697421232102
+          "score": 0.7330419162301249
         },
         {
           "source": "keputusan-kepala-bpjph-376-2026",
@@ -587,33 +587,33 @@
       "question": "Apakah bangkai ikan dan belalang halal?",
       "results": [
         {
-          "source": "keputusan-kepala-bpjph-371-2026",
-          "citation": "Keputusan BPJPH 371/2026, hlm. 12",
-          "score": 0.4995518028468977
+          "source": "peraturan-bpjph-3-2026",
+          "citation": "Peraturan BPJPH 3/2026, hlm. 4",
+          "score": 0.5559114415803964
         },
         {
-          "source": "keputusan-kepala-bpjph-381-2026",
-          "citation": "Keputusan BPJPH 381/2026, hlm. 13",
-          "score": 0.4984224139703768
+          "source": "keputusan-kepala-bpjph-301-2026",
+          "citation": "Keputusan BPJPH 301/2026, hlm. 25",
+          "score": 0.5393137175049292
         },
         {
-          "source": "keputusan-kepala-bpjph-20-2023",
-          "citation": "Keputusan BPJPH 20/2023, hlm. 7",
-          "score": 0.47083028977097885
+          "source": "keputusan-kepala-bpjph-301-2026",
+          "citation": "Keputusan BPJPH 301/2026, hlm. 31",
+          "score": 0.527983094218417
         },
         {
-          "source": "keputusan-kepala-bpjph-371-2026",
-          "citation": "Keputusan BPJPH 371/2026, hlm. 12",
-          "score": 0.44833171059678345
+          "source": "keputusan-kepala-bpjph-387-2026",
+          "citation": "Keputusan BPJPH 387/2026, hlm. 275",
+          "score": 0.5157653247048115
         },
         {
-          "source": "keputusan-kepala-bpjph-20-2023",
-          "citation": "Keputusan BPJPH 20/2023, hlm. 8",
-          "score": 0.4331941604614258
+          "source": "keputusan-kepala-bpjph-146-2025",
+          "citation": "Keputusan BPJPH 146/2025, hlm. 98",
+          "score": 0.5079930717949237
         }
       ],
-      "top_score": 0.4995518028468977,
-      "rank": 1
+      "top_score": 0.5559114415803964,
+      "rank": 8
     },
     {
       "label": "in",
@@ -625,33 +625,33 @@
       "question": "hewan air apa saja yang halal",
       "results": [
         {
-          "source": "keputusan-kepala-bpjph-381-2026",
-          "citation": "Keputusan BPJPH 381/2026, hlm. 13",
-          "score": 0.513243932103979
+          "source": "keputusan-kepala-bpjph-301-2026",
+          "citation": "Keputusan BPJPH 301/2026, hlm. 25",
+          "score": 0.642215285829384
         },
         {
-          "source": "keputusan-kepala-bpjph-371-2026",
-          "citation": "Keputusan BPJPH 371/2026, hlm. 12",
-          "score": 0.5126962844808921
+          "source": "keputusan-kepala-bpjph-301-2026",
+          "citation": "Keputusan BPJPH 301/2026, hlm. 31",
+          "score": 0.6115284512813823
         },
         {
-          "source": "keputusan-kepala-bpjph-20-2023",
-          "citation": "Keputusan BPJPH 20/2023, hlm. 7",
-          "score": 0.5046742123981743
+          "source": "keputusan-kepala-bpjph-387-2026",
+          "citation": "Keputusan BPJPH 387/2026, hlm. 275",
+          "score": 0.6079843664122763
         },
         {
-          "source": "keputusan-kepala-bpjph-20-2023",
-          "citation": "Keputusan BPJPH 20/2023, hlm. 8",
-          "score": 0.49202601445265004
+          "source": "keputusan-kepala-bpjph-146-2025",
+          "citation": "Keputusan BPJPH 146/2025, hlm. 105",
+          "score": 0.5609619784642277
         },
         {
-          "source": "keputusan-kepala-bpjph-374-2026",
-          "citation": "Keputusan BPJPH 374/2026, hlm. 6",
-          "score": 0.4805891335888579
+          "source": "keputusan-kepala-bpjph-387-2026",
+          "citation": "Keputusan BPJPH 387/2026, hlm. 303",
+          "score": 0.5538778433508588
         }
       ],
-      "top_score": 0.513243932103979,
-      "rank": 1
+      "top_score": 0.642215285829384,
+      "rank": null
     },
     {
       "label": "in",
@@ -666,7 +666,7 @@
         {
           "source": "keputusan-kepala-bpjph-406-2026",
           "citation": "Keputusan BPJPH 406/2026, hlm. 11",
-          "score": 0.7054882259812425
+          "score": 0.7060757700250024
         },
         {
           "source": "keputusan-kepala-bpjph-376-2026",
@@ -676,20 +676,20 @@
         {
           "source": "keputusan-kepala-bpjph-20-2023",
           "citation": "Keputusan BPJPH 20/2023, hlm. 11",
-          "score": 0.6866238117218018
+          "score": 0.6862890720367432
         },
         {
           "source": "keputusan-kepala-bpjph-376-2026",
           "citation": "Keputusan BPJPH 376/2026, hlm. 10",
-          "score": 0.6852441430091858
+          "score": 0.6854828800404933
         },
         {
-          "source": "keputusan-kepala-bpjph-376-2026",
-          "citation": "Keputusan BPJPH 376/2026, hlm. 11",
-          "score": 0.6724385023117065
+          "source": "peraturan-pemerintah-42-2024",
+          "citation": "PP 42/2024, hlm. 9",
+          "score": 0.6765724227769638
         }
       ],
-      "top_score": 0.7054882259812425,
+      "top_score": 0.7060757700250024,
       "rank": 2
     },
     {
@@ -705,30 +705,30 @@
         {
           "source": "keputusan-kepala-bpjph-374-2026",
           "citation": "Keputusan BPJPH 374/2026, hlm. 11",
-          "score": 0.6643901463252567
+          "score": 0.6638563668513872
         },
         {
           "source": "keputusan-kepala-bpjph-373-2026",
           "citation": "Keputusan BPJPH 373/2026, hlm. 13",
-          "score": 0.6362185234157034
+          "score": 0.6358456773574013
         },
         {
           "source": "keputusan-kepala-bpjph-20-2023",
           "citation": "Keputusan BPJPH 20/2023, hlm. 14",
-          "score": 0.6269857100550755
+          "score": 0.62698572874071
         },
         {
           "source": "keputusan-kepala-bpjph-381-2026",
           "citation": "Keputusan BPJPH 381/2026, hlm. 16",
-          "score": 0.6187578992925221
+          "score": 0.6187579177329486
         },
         {
           "source": "keputusan-kepala-bpjph-406-2026",
           "citation": "Keputusan BPJPH 406/2026, hlm. 36",
-          "score": 0.6176034764292989
+          "score": 0.617603494835321
         }
       ],
-      "top_score": 0.6643901463252567,
+      "top_score": 0.6638563668513872,
       "rank": 1
     },
     {
@@ -744,30 +744,30 @@
         {
           "source": "keputusan-kepala-bpjph-374-2026",
           "citation": "Keputusan BPJPH 374/2026, hlm. 11",
-          "score": 0.5092706832072399
+          "score": 0.5073298669454339
         },
         {
           "source": "keputusan-kepala-bpjph-406-2026",
           "citation": "Keputusan BPJPH 406/2026, hlm. 36",
-          "score": 0.4999761283411912
+          "score": 0.4999761879429938
+        },
+        {
+          "source": "keputusan-kepala-bpjph-57-2023",
+          "citation": "Keputusan BPJPH 57/2023, hlm. 11",
+          "score": 0.48586061512593215
         },
         {
           "source": "keputusan-kepala-bpjph-406-2026",
           "citation": "Keputusan BPJPH 406/2026, hlm. 35",
-          "score": 0.47946375608444547
+          "score": 0.47946381324098275
         },
         {
           "source": "keputusan-kepala-bpjph-376-2026",
           "citation": "Keputusan BPJPH 376/2026, hlm. 10",
-          "score": 0.4579023470995012
-        },
-        {
-          "source": "keputusan-kepala-bpjph-370-2026",
-          "citation": "Keputusan BPJPH 370/2026, hlm. 12",
-          "score": 0.43205735492364505
+          "score": 0.45790237188339566
         }
       ],
-      "top_score": 0.5092706832072399,
+      "top_score": 0.5073298669454339,
       "rank": 1
     },
     {
@@ -783,30 +783,30 @@
         {
           "source": "keputusan-kepala-bpjph-374-2026",
           "citation": "Keputusan BPJPH 374/2026, hlm. 10",
-          "score": 0.5910255556687392
+          "score": 0.5910255069151833
+        },
+        {
+          "source": "peraturan-bpjph-3-2026",
+          "citation": "Peraturan BPJPH 3/2026, hlm. 7",
+          "score": 0.5866168244620352
         },
         {
           "source": "keputusan-kepala-bpjph-372-2026",
           "citation": "Keputusan BPJPH 372/2026, hlm. 14",
-          "score": 0.5823150277137797
-        },
-        {
-          "source": "keputusan-kepala-bpjph-20-2023",
-          "citation": "Keputusan BPJPH 20/2023, hlm. 12",
-          "score": 0.5762077569961589
+          "score": 0.5823150375264928
         },
         {
           "source": "keputusan-kepala-bpjph-382-2026",
           "citation": "Keputusan BPJPH 382/2026, hlm. 9",
-          "score": 0.5756376638628455
+          "score": 0.5756537408415963
         },
         {
-          "source": "keputusan-kepala-bpjph-373-2026",
-          "citation": "Keputusan BPJPH 373/2026, hlm. 13",
-          "score": 0.5677458047866861
+          "source": "keputusan-kepala-bpjph-20-2023",
+          "citation": "Keputusan BPJPH 20/2023, hlm. 12",
+          "score": 0.5746300734248826
         }
       ],
-      "top_score": 0.5910255556687392,
+      "top_score": 0.5910255069151833,
       "rank": 1
     },
     {
@@ -827,7 +827,7 @@
         {
           "source": "keputusan-kepala-bpjph-374-2026",
           "citation": "Keputusan BPJPH 374/2026, hlm. 11",
-          "score": 0.5612592028070487
+          "score": 0.5615086555481117
         },
         {
           "source": "keputusan-kepala-bpjph-381-2026",
@@ -859,30 +859,30 @@
         {
           "source": "keputusan-kepala-bpjph-374-2026",
           "citation": "Keputusan BPJPH 374/2026, hlm. 9",
-          "score": 0.6849740572235077
+          "score": 0.6850381648449505
         },
         {
           "source": "keputusan-kepala-bpjph-373-2026",
           "citation": "Keputusan BPJPH 373/2026, hlm. 10",
-          "score": 0.6137212420203534
+          "score": 0.6146935087807808
         },
         {
           "source": "keputusan-kepala-bpjph-370-2026",
           "citation": "Keputusan BPJPH 370/2026, hlm. 9",
-          "score": 0.6133460632952512
+          "score": 0.6133086411217115
         },
         {
           "source": "keputusan-kepala-bpjph-381-2026",
           "citation": "Keputusan BPJPH 381/2026, hlm. 13",
-          "score": 0.5810051656967599
+          "score": 0.5809889685518257
         },
         {
           "source": "keputusan-kepala-bpjph-371-2026",
           "citation": "Keputusan BPJPH 371/2026, hlm. 12",
-          "score": 0.5798984861252887
+          "score": 0.5798042667028838
         }
       ],
-      "top_score": 0.6849740572235077,
+      "top_score": 0.6850381648449505,
       "rank": 1
     },
     {
@@ -897,30 +897,30 @@
         {
           "source": "keputusan-kepala-bpjph-406-2026",
           "citation": "Keputusan BPJPH 406/2026, hlm. 5",
-          "score": 0.6169105584350086
+          "score": 0.6169105768203779
         },
         {
           "source": "keputusan-kepala-bpjph-375-2026",
           "citation": "Keputusan BPJPH 375/2026, hlm. 4",
-          "score": 0.6083723358775145
+          "score": 0.6083723540084248
         },
         {
           "source": "keputusan-kepala-bpjph-382-2026",
           "citation": "Keputusan BPJPH 382/2026, hlm. 4",
-          "score": 0.6060145551549363
+          "score": 0.6060145732155794
+        },
+        {
+          "source": "keputusan-kepala-bpjph-374-2026",
+          "citation": "Keputusan BPJPH 374/2026, hlm. 4",
+          "score": 0.5989674686770133
         },
         {
           "source": "keputusan-kepala-bpjph-160-2026",
           "citation": "Keputusan BPJPH 160/2026, hlm. 5",
-          "score": 0.591280740759353
-        },
-        {
-          "source": "keputusan-kepala-bpjph-20-2023",
-          "citation": "Keputusan BPJPH 20/2023, hlm. 5",
-          "score": 0.5888466344888977
+          "score": 0.5912807583808941
         }
       ],
-      "top_score": 0.6169105584350086,
+      "top_score": 0.6169105768203779,
       "rank": 3
     },
     {
@@ -933,7 +933,7 @@
         {
           "source": "keputusan-kepala-bpjph-20-2023",
           "citation": "Keputusan BPJPH 20/2023, hlm. 4",
-          "score": 0.4258272774764086
+          "score": 0.42689348539392624
         },
         {
           "source": "keputusan-kepala-bpjph-381-2026",
@@ -941,22 +941,22 @@
           "score": 0.4008703948623712
         },
         {
+          "source": "keputusan-kepala-bpjph-381-2026",
+          "citation": "Keputusan BPJPH 381/2026, hlm. 5",
+          "score": 0.393927663564682
+        },
+        {
           "source": "keputusan-kepala-bpjph-20-2023",
           "citation": "Keputusan BPJPH 20/2023, hlm. 7",
-          "score": 0.38661840558052063
+          "score": 0.38661837577819824
         },
         {
-          "source": "keputusan-kepala-bpjph-381-2026",
-          "citation": "Keputusan BPJPH 381/2026, hlm. 12",
-          "score": 0.37441511445225917
-        },
-        {
-          "source": "keputusan-kepala-bpjph-381-2026",
-          "citation": "Keputusan BPJPH 381/2026, hlm. 6",
-          "score": 0.373470164926639
+          "source": "keputusan-kepala-bpjph-374-2026",
+          "citation": "Keputusan BPJPH 374/2026, hlm. 5",
+          "score": 0.38270315527915955
         }
       ],
-      "top_score": 0.4258272774764086,
+      "top_score": 0.42689348539392624,
       "rank": 1
     },
     {
@@ -972,6 +972,11 @@
           "score": 0.7098388037229733
         },
         {
+          "source": "keputusan-kepala-bpjph-78-2023",
+          "citation": "Keputusan BPJPH 78/2023, hlm. 5",
+          "score": 0.702709233437873
+        },
+        {
           "source": "keputusan-kepala-bpjph-382-2026",
           "citation": "Keputusan BPJPH 382/2026, hlm. 5",
           "score": 0.7016610618445726
@@ -985,15 +990,10 @@
           "source": "keputusan-kepala-bpjph-160-2026",
           "citation": "Keputusan BPJPH 160/2026, hlm. 6",
           "score": 0.6955281625918954
-        },
-        {
-          "source": "keputusan-kepala-bpjph-406-2026",
-          "citation": "Keputusan BPJPH 406/2026, hlm. 6",
-          "score": 0.6954088341215052
         }
       ],
       "top_score": 0.7098388037229733,
-      "rank": 9
+      "rank": null
     },
     {
       "label": "in",
@@ -1005,12 +1005,12 @@
         {
           "source": "keputusan-kepala-bpjph-381-2026",
           "citation": "Keputusan BPJPH 381/2026, hlm. 8",
-          "score": 0.4866301240447477
+          "score": 0.48749917373036644
         },
         {
           "source": "keputusan-kepala-bpjph-371-2026",
           "citation": "Keputusan BPJPH 371/2026, hlm. 6",
-          "score": 0.4704380017780275
+          "score": 0.4739786324450127
         },
         {
           "source": "keputusan-kepala-bpjph-370-2026",
@@ -1020,15 +1020,15 @@
         {
           "source": "keputusan-kepala-bpjph-371-2026",
           "citation": "Keputusan BPJPH 371/2026, hlm. 5",
-          "score": 0.4485776301807507
+          "score": 0.4487648277738787
         },
         {
-          "source": "keputusan-kepala-bpjph-381-2026",
-          "citation": "Keputusan BPJPH 381/2026, hlm. 5",
-          "score": 0.4305297566723274
+          "source": "keputusan-kepala-bpjph-146-2025",
+          "citation": "Keputusan BPJPH 146/2025, hlm. 49",
+          "score": 0.43648206809058143
         }
       ],
-      "top_score": 0.4866301240447477,
+      "top_score": 0.48749917373036644,
       "rank": 1
     },
     {
@@ -1041,30 +1041,30 @@
         {
           "source": "keputusan-kepala-bpjph-374-2026",
           "citation": "Keputusan BPJPH 374/2026, hlm. 14",
-          "score": 0.7359909257883398
+          "score": 0.7359908819198608
         },
         {
           "source": "keputusan-kepala-bpjph-382-2026",
           "citation": "Keputusan BPJPH 382/2026, hlm. 13",
-          "score": 0.712324006099941
+          "score": 0.7123240232467651
         },
         {
           "source": "keputusan-kepala-bpjph-406-2026",
           "citation": "Keputusan BPJPH 406/2026, hlm. 34",
-          "score": 0.7107988172293528
+          "score": 0.7098463427837354
         },
         {
           "source": "keputusan-kepala-bpjph-376-2026",
           "citation": "Keputusan BPJPH 376/2026, hlm. 17",
-          "score": 0.7058131274096406
+          "score": 0.7058131449445364
         },
         {
           "source": "keputusan-kepala-bpjph-373-2026",
           "citation": "Keputusan BPJPH 373/2026, hlm. 16",
-          "score": 0.7053573131561329
+          "score": 0.7053573307182008
         }
       ],
-      "top_score": 0.7359909257883398,
+      "top_score": 0.7359908819198608,
       "rank": 1
     },
     {
@@ -1077,30 +1077,30 @@
         {
           "source": "keputusan-kepala-bpjph-371-2026",
           "citation": "Keputusan BPJPH 371/2026, hlm. 19",
-          "score": 0.6610082387924194
+          "score": 0.660986780104668
         },
         {
           "source": "keputusan-kepala-bpjph-371-2026",
           "citation": "Keputusan BPJPH 371/2026, hlm. 17",
-          "score": 0.6183794097643588
+          "score": 0.618395319890149
         },
         {
           "source": "keputusan-kepala-bpjph-373-2026",
           "citation": "Keputusan BPJPH 373/2026, hlm. 16",
-          "score": 0.61557670738836
+          "score": 0.6158595223259531
         },
         {
           "source": "keputusan-kepala-bpjph-371-2026",
           "citation": "Keputusan BPJPH 371/2026, hlm. 6",
-          "score": 0.6146409052182367
+          "score": 0.6145149512633546
         },
         {
           "source": "keputusan-kepala-bpjph-374-2026",
           "citation": "Keputusan BPJPH 374/2026, hlm. 14",
-          "score": 0.6061773896217346
+          "score": 0.6064717065939476
         }
       ],
-      "top_score": 0.6610082387924194,
+      "top_score": 0.660986780104668,
       "rank": 1
     },
     {
@@ -1113,30 +1113,30 @@
         {
           "source": "keputusan-kepala-bpjph-371-2026",
           "citation": "Keputusan BPJPH 371/2026, hlm. 4",
-          "score": 0.7403209960269348
+          "score": 0.7403152739813774
         },
         {
           "source": "keputusan-kepala-bpjph-371-2026",
           "citation": "Keputusan BPJPH 371/2026, hlm. 8",
-          "score": 0.7227035760879568
+          "score": 0.7226224922352316
         },
         {
           "source": "keputusan-kepala-bpjph-371-2026",
           "citation": "Keputusan BPJPH 371/2026, hlm. 4",
-          "score": 0.7204711007791115
+          "score": 0.7196403051065866
         },
         {
           "source": "keputusan-kepala-bpjph-371-2026",
           "citation": "Keputusan BPJPH 371/2026, hlm. 20",
-          "score": 0.7061439752578785
+          "score": 0.7062452435493519
         },
         {
           "source": "keputusan-kepala-bpjph-371-2026",
           "citation": "Keputusan BPJPH 371/2026, hlm. 2",
-          "score": 0.6700161296119624
+          "score": 0.6701060134109262
         }
       ],
-      "top_score": 0.7403209960269348,
+      "top_score": 0.7403152739813774,
       "rank": 1
     },
     {
@@ -1149,30 +1149,30 @@
         {
           "source": "keputusan-kepala-bpjph-371-2026",
           "citation": "Keputusan BPJPH 371/2026, hlm. 5",
-          "score": 0.7512854189446938
+          "score": 0.7512853741645866
         },
         {
           "source": "keputusan-kepala-bpjph-371-2026",
           "citation": "Keputusan BPJPH 371/2026, hlm. 4",
-          "score": 0.7392528342310045
+          "score": 0.7392528497727436
         },
         {
           "source": "keputusan-kepala-bpjph-371-2026",
           "citation": "Keputusan BPJPH 371/2026, hlm. 8",
-          "score": 0.7300737017524914
+          "score": 0.7297615465308621
         },
         {
           "source": "keputusan-kepala-bpjph-371-2026",
           "citation": "Keputusan BPJPH 371/2026, hlm. 4",
-          "score": 0.7288764988036802
+          "score": 0.7285141510657098
         },
         {
           "source": "keputusan-kepala-bpjph-371-2026",
           "citation": "Keputusan BPJPH 371/2026, hlm. 20",
-          "score": 0.7236983878073207
+          "score": 0.7236983446715289
         }
       ],
-      "top_score": 0.7512854189446938,
+      "top_score": 0.7512853741645866,
       "rank": 1
     },
     {
@@ -1185,12 +1185,12 @@
         {
           "source": "keputusan-kepala-bpjph-371-2026",
           "citation": "Keputusan BPJPH 371/2026, hlm. 11",
-          "score": 0.6558705177384411
+          "score": 0.6558704581337998
         },
         {
           "source": "keputusan-kepala-bpjph-371-2026",
           "citation": "Keputusan BPJPH 371/2026, hlm. 10",
-          "score": 0.6100533372195575
+          "score": 0.6091867452375151
         },
         {
           "source": "keputusan-kepala-bpjph-371-2026",
@@ -1200,15 +1200,15 @@
         {
           "source": "keputusan-kepala-bpjph-371-2026",
           "citation": "Keputusan BPJPH 371/2026, hlm. 5",
-          "score": 0.5581807563520379
+          "score": 0.5579647685310472
         },
         {
           "source": "keputusan-kepala-bpjph-371-2026",
           "citation": "Keputusan BPJPH 371/2026, hlm. 4",
-          "score": 0.5550136896976058
+          "score": 0.5549225476430417
         }
       ],
-      "top_score": 0.6558705177384411,
+      "top_score": 0.6558704581337998,
       "rank": 1
     },
     {
@@ -1221,30 +1221,30 @@
         {
           "source": "keputusan-kepala-bpjph-382-2026",
           "citation": "Keputusan BPJPH 382/2026, hlm. 8",
-          "score": 0.6293118441925235
+          "score": 0.6282604745548959
+        },
+        {
+          "source": "keputusan-kepala-bpjph-78-2023",
+          "citation": "Keputusan BPJPH 78/2023, hlm. 9",
+          "score": 0.6025068759918384
         },
         {
           "source": "keputusan-kepala-bpjph-375-2026",
           "citation": "Keputusan BPJPH 375/2026, hlm. 8",
-          "score": 0.5991426527755686
+          "score": 0.5979977133276847
         },
         {
           "source": "keputusan-kepala-bpjph-160-2026",
           "citation": "Keputusan BPJPH 160/2026, hlm. 14",
-          "score": 0.5866518267004603
+          "score": 0.5866517321286563
         },
         {
           "source": "keputusan-kepala-bpjph-377-2026",
           "citation": "Keputusan BPJPH 377/2026, hlm. 15",
-          "score": 0.5834236889916032
-        },
-        {
-          "source": "keputusan-kepala-bpjph-376-2026",
-          "citation": "Keputusan BPJPH 376/2026, hlm. 8",
-          "score": 0.5817807566058195
+          "score": 0.5834281941141892
         }
       ],
-      "top_score": 0.6293118441925235,
+      "top_score": 0.6282604745548959,
       "rank": 1
     },
     {
@@ -1257,30 +1257,30 @@
         {
           "source": "keputusan-kepala-bpjph-382-2026",
           "citation": "Keputusan BPJPH 382/2026, hlm. 8",
-          "score": 0.6611363493718905
+          "score": 0.660437683450067
         },
         {
           "source": "keputusan-kepala-bpjph-375-2026",
           "citation": "Keputusan BPJPH 375/2026, hlm. 8",
-          "score": 0.5751399316018782
+          "score": 0.5763470954791703
         },
         {
           "source": "keputusan-kepala-bpjph-375-2026",
           "citation": "Keputusan BPJPH 375/2026, hlm. 14",
-          "score": 0.5520528554916382
-        },
-        {
-          "source": "keputusan-kepala-bpjph-376-2026",
-          "citation": "Keputusan BPJPH 376/2026, hlm. 8",
-          "score": 0.5501282215118408
+          "score": 0.5520528492864589
         },
         {
           "source": "keputusan-kepala-bpjph-375-2026",
           "citation": "Keputusan BPJPH 375/2026, hlm. 8",
-          "score": 0.548464298248291
+          "score": 0.5484642328662633
+        },
+        {
+          "source": "keputusan-kepala-bpjph-376-2026",
+          "citation": "Keputusan BPJPH 376/2026, hlm. 8",
+          "score": 0.5480278403742496
         }
       ],
-      "top_score": 0.6611363493718905,
+      "top_score": 0.660437683450067,
       "rank": 1
     },
     {
@@ -1293,30 +1293,30 @@
         {
           "source": "keputusan-kepala-bpjph-372-2026",
           "citation": "Keputusan BPJPH 372/2026, hlm. 6",
-          "score": 0.4775189899658858
+          "score": 0.4775189757347107
         },
         {
           "source": "keputusan-kepala-bpjph-372-2026",
           "citation": "Keputusan BPJPH 372/2026, hlm. 11",
-          "score": 0.46738509736612754
+          "score": 0.46738508343696594
         },
         {
           "source": "keputusan-kepala-bpjph-372-2026",
           "citation": "Keputusan BPJPH 372/2026, hlm. 11",
-          "score": 0.46432335568438066
+          "score": 0.46432340145111084
         },
         {
           "source": "keputusan-kepala-bpjph-372-2026",
           "citation": "Keputusan BPJPH 372/2026, hlm. 8",
-          "score": 0.4487087860318659
+          "score": 0.4480339720259303
         },
         {
-          "source": "keputusan-kepala-bpjph-372-2026",
-          "citation": "Keputusan BPJPH 372/2026, hlm. 8",
-          "score": 0.41058130295816986
+          "source": "peraturan-bpjph-3-2026",
+          "citation": "Peraturan BPJPH 3/2026, hlm. 5",
+          "score": 0.42353744121230785
         }
       ],
-      "top_score": 0.4775189899658858,
+      "top_score": 0.4775189757347107,
       "rank": 1
     },
     {
@@ -1329,30 +1329,30 @@
         {
           "source": "keputusan-kepala-bpjph-372-2026",
           "citation": "Keputusan BPJPH 372/2026, hlm. 11",
-          "score": 0.5253967673059462
+          "score": 0.5253967359898538
         },
         {
           "source": "keputusan-kepala-bpjph-372-2026",
           "citation": "Keputusan BPJPH 372/2026, hlm. 11",
-          "score": 0.5176767727943424
+          "score": 0.5176767419383977
+        },
+        {
+          "source": "keputusan-kepala-bpjph-372-2026",
+          "citation": "Keputusan BPJPH 372/2026, hlm. 8",
+          "score": 0.43684748740620816
         },
         {
           "source": "keputusan-kepala-bpjph-381-2026",
           "citation": "Keputusan BPJPH 381/2026, hlm. 14",
-          "score": 0.4400071501731997
+          "score": 0.43616968393326117
         },
         {
           "source": "keputusan-kepala-bpjph-372-2026",
           "citation": "Keputusan BPJPH 372/2026, hlm. 8",
-          "score": 0.4376119896903057
-        },
-        {
-          "source": "keputusan-kepala-bpjph-372-2026",
-          "citation": "Keputusan BPJPH 372/2026, hlm. 8",
-          "score": 0.41889100299966664
+          "score": 0.41889103763646185
         }
       ],
-      "top_score": 0.5253967673059462,
+      "top_score": 0.5253967359898538,
       "rank": 1
     },
     {
@@ -1365,12 +1365,12 @@
         {
           "source": "keputusan-kepala-bpjph-406-2026",
           "citation": "Keputusan BPJPH 406/2026, hlm. 12",
-          "score": 0.5807345509529114
+          "score": 0.5801453590393066
         },
         {
           "source": "keputusan-kepala-bpjph-406-2026",
           "citation": "Keputusan BPJPH 406/2026, hlm. 21",
-          "score": 0.546452392320551
+          "score": 0.5456240773200989
         },
         {
           "source": "keputusan-kepala-bpjph-406-2026",
@@ -1388,7 +1388,7 @@
           "score": 0.4909907872075321
         }
       ],
-      "top_score": 0.5807345509529114,
+      "top_score": 0.5801453590393066,
       "rank": 1
     },
     {
@@ -1401,30 +1401,30 @@
         {
           "source": "keputusan-kepala-bpjph-406-2026",
           "citation": "Keputusan BPJPH 406/2026, hlm. 21",
-          "score": 0.6476451141516992
+          "score": 0.6481568813323975
         },
         {
           "source": "keputusan-kepala-bpjph-406-2026",
           "citation": "Keputusan BPJPH 406/2026, hlm. 19",
-          "score": 0.6239864006034386
-        },
-        {
-          "source": "keputusan-kepala-bpjph-406-2026",
-          "citation": "Keputusan BPJPH 406/2026, hlm. 29",
-          "score": 0.5701008695303885
+          "score": 0.6244975104628521
         },
         {
           "source": "keputusan-kepala-bpjph-406-2026",
           "citation": "Keputusan BPJPH 406/2026, hlm. 13",
-          "score": 0.5696710261408435
+          "score": 0.5700581073760986
+        },
+        {
+          "source": "keputusan-kepala-bpjph-406-2026",
+          "citation": "Keputusan BPJPH 406/2026, hlm. 29",
+          "score": 0.5690803527832031
         },
         {
           "source": "keputusan-kepala-bpjph-406-2026",
           "citation": "Keputusan BPJPH 406/2026, hlm. 20",
-          "score": 0.5483586730529498
+          "score": 0.547570960151284
         }
       ],
-      "top_score": 0.6476451141516992,
+      "top_score": 0.6481568813323975,
       "rank": 1
     },
     {
@@ -1442,25 +1442,97 @@
         {
           "source": "keputusan-kepala-bpjph-406-2026",
           "citation": "Keputusan BPJPH 406/2026, hlm. 43",
-          "score": 0.4362654983997345
+          "score": 0.4378798939061236
+        },
+        {
+          "source": "peraturan-pemerintah-42-2024",
+          "citation": "PP 42/2024, hlm. 81",
+          "score": 0.3386700749397278
+        },
+        {
+          "source": "keputusan-kepala-bpjph-135-2025",
+          "citation": "Keputusan BPJPH 135/2025, hlm. 12",
+          "score": 0.3019885240800073
         },
         {
           "source": "keputusan-kepala-bpjph-406-2026",
           "citation": "Keputusan BPJPH 406/2026, hlm. 19",
-          "score": 0.29989888071411186
-        },
-        {
-          "source": "keputusan-kepala-bpjph-373-2026",
-          "citation": "Keputusan BPJPH 373/2026, hlm. 7",
-          "score": 0.2889223780906911
-        },
-        {
-          "source": "keputusan-kepala-bpjph-406-2026",
-          "citation": "Keputusan BPJPH 406/2026, hlm. 30",
-          "score": 0.28742561190433846
+          "score": 0.2998988509117877
         }
       ],
       "top_score": 0.5012160242328667,
+      "rank": 1
+    },
+    {
+      "label": "in",
+      "expected": [
+        "peraturan-bpjph-3-2023"
+      ],
+      "question": "Apa hak dan kewajiban LHLN yang telah diakreditasi?",
+      "results": [
+        {
+          "source": "peraturan-bpjph-3-2023",
+          "citation": "Peraturan BPJPH 3/2023, hlm. 20",
+          "score": 0.7112073554047821
+        },
+        {
+          "source": "keputusan-kepala-bpjph-78-2025",
+          "citation": "Keputusan BPJPH 78/2025, hlm. 27",
+          "score": 0.6434908872084177
+        },
+        {
+          "source": "peraturan-bpjph-3-2023",
+          "citation": "Peraturan BPJPH 3/2023, hlm. 6",
+          "score": 0.6038825635770082
+        },
+        {
+          "source": "peraturan-bpjph-3-2023",
+          "citation": "Peraturan BPJPH 3/2023, hlm. 2",
+          "score": 0.5988363919908416
+        },
+        {
+          "source": "peraturan-bpjph-3-2023",
+          "citation": "Peraturan BPJPH 3/2023, hlm. 3",
+          "score": 0.5876559369359072
+        }
+      ],
+      "top_score": 0.7112073554047821,
+      "rank": 1
+    },
+    {
+      "label": "in",
+      "expected": [
+        "peraturan-bpjph-3-2023"
+      ],
+      "question": "Bagaimana penilaian kesesuaian lembaga halal luar negeri dilakukan?",
+      "results": [
+        {
+          "source": "peraturan-bpjph-3-2023",
+          "citation": "Peraturan BPJPH 3/2023, hlm. 8",
+          "score": 0.6036286061448829
+        },
+        {
+          "source": "peraturan-bpjph-3-2023",
+          "citation": "Peraturan BPJPH 3/2023, hlm. 14",
+          "score": 0.5989671945571899
+        },
+        {
+          "source": "peraturan-bpjph-3-2023",
+          "citation": "Peraturan BPJPH 3/2023, hlm. 3",
+          "score": 0.589377725757497
+        },
+        {
+          "source": "peraturan-bpjph-3-2023",
+          "citation": "Peraturan BPJPH 3/2023, hlm. 44",
+          "score": 0.5880701541900635
+        },
+        {
+          "source": "peraturan-bpjph-3-2023",
+          "citation": "Peraturan BPJPH 3/2023, hlm. 6",
+          "score": 0.5712075233459473
+        }
+      ],
+      "top_score": 0.6036286061448829,
       "rank": 1
     },
     {
@@ -1469,32 +1541,32 @@
       "question": "Berapa bea masuk untuk impor laptop?",
       "results": [
         {
-          "source": "keputusan-kepala-bpjph-381-2026",
-          "citation": "Keputusan BPJPH 381/2026, hlm. 4",
-          "score": 0.32586989844620895
+          "source": "peraturan-menteri-keuangan-57-2021",
+          "citation": "PMK 57/2021, hlm. 6",
+          "score": 0.39216936920054324
         },
         {
-          "source": "keputusan-kepala-bpjph-406-2026",
-          "citation": "Keputusan BPJPH 406/2026, hlm. 43",
-          "score": 0.302546542731134
+          "source": "keputusan-kepala-bpjph-243-2025",
+          "citation": "Keputusan BPJPH 243/2025, hlm. 64",
+          "score": 0.3853820745533102
         },
         {
-          "source": "keputusan-kepala-bpjph-406-2026",
-          "citation": "Keputusan BPJPH 406/2026, hlm. 45",
-          "score": 0.3025002479553245
+          "source": "peraturan-pemerintah-42-2024",
+          "citation": "PP 42/2024, hlm. 57",
+          "score": 0.36842954943004025
         },
         {
-          "source": "keputusan-kepala-bpjph-374-2026",
-          "citation": "Keputusan BPJPH 374/2026, hlm. 2",
-          "score": 0.29937936071280524
+          "source": "keputusan-kepala-bpjph-221-2025",
+          "citation": "Keputusan BPJPH 221/2025, hlm. 4",
+          "score": 0.36723007354377823
         },
         {
-          "source": "keputusan-kepala-bpjph-374-2026",
-          "citation": "Keputusan BPJPH 374/2026, hlm. 7",
-          "score": 0.2943136937244304
+          "source": "keputusan-kepala-bpjph-243-2025",
+          "citation": "Keputusan BPJPH 243/2025, hlm. 24",
+          "score": 0.35558004908799545
         }
       ],
-      "top_score": 0.32586989844620895,
+      "top_score": 0.39216936920054324,
       "rank": null
     },
     {
@@ -1503,32 +1575,32 @@
       "question": "Bagaimana cara mengurus NIB untuk usaha baru?",
       "results": [
         {
-          "source": "keputusan-kepala-bpjph-160-2026",
-          "citation": "Keputusan BPJPH 160/2026, hlm. 7",
-          "score": 0.3779682437238264
+          "source": "keputusan-kepala-bpjph-221-2025",
+          "citation": "Keputusan BPJPH 221/2025, hlm. 4",
+          "score": 0.45066026147244886
         },
         {
-          "source": "keputusan-kepala-bpjph-372-2026",
-          "citation": "Keputusan BPJPH 372/2026, hlm. 13",
-          "score": 0.3601935315189858
+          "source": "keputusan-kepala-bpjph-221-2025",
+          "citation": "Keputusan BPJPH 221/2025, hlm. 4",
+          "score": 0.43766803292417134
         },
         {
-          "source": "keputusan-kepala-bpjph-377-2026",
-          "citation": "Keputusan BPJPH 377/2026, hlm. 10",
-          "score": 0.3522487248929641
+          "source": "keputusan-kepala-bpjph-221-2025",
+          "citation": "Keputusan BPJPH 221/2025, hlm. 9",
+          "score": 0.4193324273625787
         },
         {
-          "source": "keputusan-kepala-bpjph-373-2026",
-          "citation": "Keputusan BPJPH 373/2026, hlm. 13",
-          "score": 0.3477893782665845
+          "source": "keputusan-kepala-bpjph-80-2024",
+          "citation": "Keputusan BPJPH 80/2024, hlm. 15",
+          "score": 0.4106534176675436
         },
         {
-          "source": "keputusan-kepala-bpjph-370-2026",
-          "citation": "Keputusan BPJPH 370/2026, hlm. 9",
-          "score": 0.3420353531837488
+          "source": "keputusan-kepala-bpjph-221-2025",
+          "citation": "Keputusan BPJPH 221/2025, hlm. 10",
+          "score": 0.40477423653679545
         }
       ],
-      "top_score": 0.3779682437238264,
+      "top_score": 0.45066026147244886,
       "rank": null
     },
     {
@@ -1542,24 +1614,24 @@
           "score": 0.4054985288082684
         },
         {
+          "source": "peraturan-menteri-keuangan-57-2021",
+          "citation": "PMK 57/2021, hlm. 6",
+          "score": 0.3966985704482461
+        },
+        {
+          "source": "peraturan-bpjph-6-2026",
+          "citation": "Peraturan BPJPH 6/2026, hlm. 3",
+          "score": 0.3962155704241339
+        },
+        {
           "source": "keputusan-kepala-bpjph-376-2026",
           "citation": "Keputusan BPJPH 376/2026, hlm. 6",
           "score": 0.3782976044239048
         },
         {
-          "source": "keputusan-kepala-bpjph-376-2026",
-          "citation": "Keputusan BPJPH 376/2026, hlm. 4",
-          "score": 0.34958031918826715
-        },
-        {
-          "source": "keputusan-kepala-bpjph-374-2026",
-          "citation": "Keputusan BPJPH 374/2026, hlm. 5",
-          "score": 0.3243291273313247
-        },
-        {
-          "source": "keputusan-kepala-bpjph-406-2026",
-          "citation": "Keputusan BPJPH 406/2026, hlm. 45",
-          "score": 0.3230745090886664
+          "source": "peraturan-pemerintah-42-2024",
+          "citation": "PP 42/2024, hlm. 65",
+          "score": 0.368939794961227
         }
       ],
       "top_score": 0.4054985288082684,
@@ -1571,32 +1643,32 @@
       "question": "Bagaimana cara membuat paspor baru?",
       "results": [
         {
-          "source": "keputusan-kepala-bpjph-370-2026",
-          "citation": "Keputusan BPJPH 370/2026, hlm. 9",
-          "score": 0.32027040724015365
+          "source": "keputusan-kepala-bpjph-243-2025",
+          "citation": "Keputusan BPJPH 243/2025, hlm. 107",
+          "score": 0.40742805710853014
         },
         {
-          "source": "keputusan-kepala-bpjph-373-2026",
-          "citation": "Keputusan BPJPH 373/2026, hlm. 13",
-          "score": 0.29693068192736727
+          "source": "keputusan-kepala-bpjph-221-2025",
+          "citation": "Keputusan BPJPH 221/2025, hlm. 6",
+          "score": 0.3988072095168608
         },
         {
-          "source": "keputusan-kepala-bpjph-370-2026",
-          "citation": "Keputusan BPJPH 370/2026, hlm. 11",
-          "score": 0.29535656827896073
+          "source": "keputusan-kepala-bpjph-243-2025",
+          "citation": "Keputusan BPJPH 243/2025, hlm. 65",
+          "score": 0.3802899164220631
         },
         {
-          "source": "keputusan-kepala-bpjph-372-2026",
-          "citation": "Keputusan BPJPH 372/2026, hlm. 13",
-          "score": 0.2938171554476896
+          "source": "keputusan-kepala-bpjph-221-2025",
+          "citation": "Keputusan BPJPH 221/2025, hlm. 4",
+          "score": 0.37882955011217867
         },
         {
-          "source": "keputusan-kepala-bpjph-370-2026",
-          "citation": "Keputusan BPJPH 370/2026, hlm. 11",
-          "score": 0.27443128588852295
+          "source": "keputusan-kepala-bpjph-243-2025",
+          "citation": "Keputusan BPJPH 243/2025, hlm. 40",
+          "score": 0.37696136167530714
         }
       ],
-      "top_score": 0.32027040724015365,
+      "top_score": 0.40742805710853014,
       "rank": null
     },
     {
@@ -1605,32 +1677,32 @@
       "question": "Apa syarat mendirikan PT?",
       "results": [
         {
-          "source": "keputusan-kepala-bpjph-406-2026",
-          "citation": "Keputusan BPJPH 406/2026, hlm. 42",
-          "score": 0.43281327388247204
+          "source": "keputusan-kepala-bpjph-78-2025",
+          "citation": "Keputusan BPJPH 78/2025, hlm. 13",
+          "score": 0.5049480789961721
         },
         {
-          "source": "keputusan-kepala-bpjph-406-2026",
-          "citation": "Keputusan BPJPH 406/2026, hlm. 41",
-          "score": 0.427907019853595
+          "source": "peraturan-pemerintah-42-2024",
+          "citation": "PP 42/2024, hlm. 12",
+          "score": 0.4907988022805688
         },
         {
-          "source": "keputusan-kepala-bpjph-20-2023",
-          "citation": "Keputusan BPJPH 20/2023, hlm. 6",
-          "score": 0.4142327862284291
+          "source": "keputusan-kepala-bpjph-78-2025",
+          "citation": "Keputusan BPJPH 78/2025, hlm. 44",
+          "score": 0.48578749639429364
         },
         {
-          "source": "keputusan-kepala-bpjph-377-2026",
-          "citation": "Keputusan BPJPH 377/2026, hlm. 10",
-          "score": 0.40475429807526575
+          "source": "keputusan-kepala-bpjph-243-2025",
+          "citation": "Keputusan BPJPH 243/2025, hlm. 69",
+          "score": 0.47837585339690214
         },
         {
-          "source": "keputusan-kepala-bpjph-377-2026",
-          "citation": "Keputusan BPJPH 377/2026, hlm. 21",
-          "score": 0.40210623716041605
+          "source": "peraturan-bpjph-5-2025",
+          "citation": "Peraturan BPJPH 5/2025, hlm. 7",
+          "score": 0.4696475881548181
         }
       ],
-      "top_score": 0.43281327388247204,
+      "top_score": 0.5049480789961721,
       "rank": null
     },
     {
@@ -1639,32 +1711,32 @@
       "question": "Berapa biaya sertifikasi halal untuk UMK?",
       "results": [
         {
-          "source": "keputusan-kepala-bpjph-20-2023",
-          "citation": "Keputusan BPJPH 20/2023, hlm. 5",
-          "score": 0.4855372147742423
+          "source": "keputusan-kepala-bpjph-80-2024",
+          "citation": "Keputusan BPJPH 80/2024, hlm. 14",
+          "score": 0.6734516219227648
         },
         {
-          "source": "keputusan-kepala-bpjph-375-2026",
-          "citation": "Keputusan BPJPH 375/2026, hlm. 2",
-          "score": 0.47493023946257784
+          "source": "keputusan-kepala-bpjph-80-2024",
+          "citation": "Keputusan BPJPH 80/2024, hlm. 15",
+          "score": 0.6732369661331224
         },
         {
-          "source": "keputusan-kepala-bpjph-376-2026",
-          "citation": "Keputusan BPJPH 376/2026, hlm. 8",
-          "score": 0.470837770154344
+          "source": "keputusan-kepala-bpjph-243-2025",
+          "citation": "Keputusan BPJPH 243/2025, hlm. 37",
+          "score": 0.6626392200755143
         },
         {
-          "source": "keputusan-kepala-bpjph-375-2026",
-          "citation": "Keputusan BPJPH 375/2026, hlm. 9",
-          "score": 0.46894297188860423
+          "source": "keputusan-kepala-bpjph-243-2025",
+          "citation": "Keputusan BPJPH 243/2025, hlm. 33",
+          "score": 0.6569474526581112
         },
         {
-          "source": "keputusan-kepala-bpjph-375-2026",
-          "citation": "Keputusan BPJPH 375/2026, hlm. 4",
-          "score": 0.4660619537756532
+          "source": "keputusan-kepala-bpjph-243-2025",
+          "citation": "Keputusan BPJPH 243/2025, hlm. 28",
+          "score": 0.6376915954167613
         }
       ],
-      "top_score": 0.4855372147742423,
+      "top_score": 0.6734516219227648,
       "rank": null
     },
     {
@@ -1673,32 +1745,32 @@
       "question": "Bagaimana cara memperpanjang sertifikat halal yang sudah habis masa berlakunya?",
       "results": [
         {
-          "source": "keputusan-kepala-bpjph-373-2026",
-          "citation": "Keputusan BPJPH 373/2026, hlm. 10",
-          "score": 0.4975658056218428
+          "source": "peraturan-pemerintah-42-2024",
+          "citation": "PP 42/2024, hlm. 31",
+          "score": 0.613178390657258
         },
         {
-          "source": "keputusan-kepala-bpjph-374-2026",
-          "citation": "Keputusan BPJPH 374/2026, hlm. 10",
-          "score": 0.4958084523677826
+          "source": "peraturan-pemerintah-42-2024",
+          "citation": "PP 42/2024, hlm. 59",
+          "score": 0.6015451371209306
         },
         {
-          "source": "keputusan-kepala-bpjph-406-2026",
-          "citation": "Keputusan BPJPH 406/2026, hlm. 9",
-          "score": 0.4836345603248223
+          "source": "keputusan-kepala-bpjph-78-2025",
+          "citation": "Keputusan BPJPH 78/2025, hlm. 25",
+          "score": 0.5962893481599518
         },
         {
-          "source": "keputusan-kepala-bpjph-377-2026",
-          "citation": "Keputusan BPJPH 377/2026, hlm. 18",
-          "score": 0.48336511652054137
+          "source": "keputusan-kepala-bpjph-78-2025",
+          "citation": "Keputusan BPJPH 78/2025, hlm. 25",
+          "score": 0.5945251165188886
         },
         {
-          "source": "keputusan-kepala-bpjph-20-2023",
-          "citation": "Keputusan BPJPH 20/2023, hlm. 15",
-          "score": 0.48314271716559576
+          "source": "keputusan-kepala-bpjph-221-2025",
+          "citation": "Keputusan BPJPH 221/2025, hlm. 5",
+          "score": 0.5890142427699866
         }
       ],
-      "top_score": 0.4975658056218428,
+      "top_score": 0.613178390657258,
       "rank": null
     },
     {
@@ -1709,30 +1781,30 @@
         {
           "source": "keputusan-kepala-bpjph-381-2026",
           "citation": "Keputusan BPJPH 381/2026, hlm. 17",
-          "score": 0.6849457433787431
+          "score": 0.6849457637917191
         },
         {
           "source": "keputusan-kepala-bpjph-20-2023",
           "citation": "Keputusan BPJPH 20/2023, hlm. 14",
-          "score": 0.6827223882625427
+          "score": 0.6822595406925417
         },
         {
           "source": "keputusan-kepala-bpjph-372-2026",
           "citation": "Keputusan BPJPH 372/2026, hlm. 15",
-          "score": 0.6649445889840656
+          "score": 0.6649446088009606
         },
         {
-          "source": "keputusan-kepala-bpjph-371-2026",
-          "citation": "Keputusan BPJPH 371/2026, hlm. 16",
-          "score": 0.6411642409411887
+          "source": "keputusan-kepala-bpjph-145-2022",
+          "citation": "Keputusan BPJPH 145/2022, hlm. 10",
+          "score": 0.6481405286872713
         },
         {
-          "source": "keputusan-kepala-bpjph-406-2026",
-          "citation": "Keputusan BPJPH 406/2026, hlm. 22",
-          "score": 0.6293297001519713
+          "source": "keputusan-kepala-bpjph-145-2022",
+          "citation": "Keputusan BPJPH 145/2022, hlm. 7",
+          "score": 0.6456484545823273
         }
       ],
-      "top_score": 0.6849457433787431,
+      "top_score": 0.6849457637917191,
       "rank": null
     },
     {
@@ -1741,32 +1813,32 @@
       "question": "Apakah sertifikat halal dari luar negeri diakui di Indonesia?",
       "results": [
         {
-          "source": "keputusan-kepala-bpjph-374-2026",
-          "citation": "Keputusan BPJPH 374/2026, hlm. 10",
-          "score": 0.5085073275130042
+          "source": "peraturan-pemerintah-42-2024",
+          "citation": "PP 42/2024, hlm. 54",
+          "score": 0.670205712951262
         },
         {
-          "source": "keputusan-kepala-bpjph-373-2026",
-          "citation": "Keputusan BPJPH 373/2026, hlm. 10",
-          "score": 0.507794874017056
+          "source": "peraturan-pemerintah-42-2024",
+          "citation": "PP 42/2024, hlm. 56",
+          "score": 0.6238050384172965
         },
         {
-          "source": "keputusan-kepala-bpjph-382-2026",
-          "citation": "Keputusan BPJPH 382/2026, hlm. 4",
-          "score": 0.5017637764177917
+          "source": "peraturan-pemerintah-42-2024",
+          "citation": "PP 42/2024, hlm. 55",
+          "score": 0.6029746891841374
         },
         {
-          "source": "keputusan-kepala-bpjph-160-2026",
-          "citation": "Keputusan BPJPH 160/2026, hlm. 7",
-          "score": 0.49115534100401204
+          "source": "peraturan-pemerintah-42-2024",
+          "citation": "PP 42/2024, hlm. 55",
+          "score": 0.5914432028396656
         },
         {
-          "source": "keputusan-kepala-bpjph-370-2026",
-          "citation": "Keputusan BPJPH 370/2026, hlm. 13",
-          "score": 0.4902455047138842
+          "source": "keputusan-kepala-bpjph-221-2025",
+          "citation": "Keputusan BPJPH 221/2025, hlm. 2",
+          "score": 0.5906723113871559
         }
       ],
-      "top_score": 0.5085073275130042,
+      "top_score": 0.670205712951262,
       "rank": null
     },
     {
@@ -1775,32 +1847,32 @@
       "question": "Bagaimana cara mengajukan permohonan sertifikasi halal melalui SIHALAL?",
       "results": [
         {
-          "source": "keputusan-kepala-bpjph-374-2026",
-          "citation": "Keputusan BPJPH 374/2026, hlm. 12",
-          "score": 0.5429461002349892
+          "source": "keputusan-kepala-bpjph-243-2025",
+          "citation": "Keputusan BPJPH 243/2025, hlm. 47",
+          "score": 0.6871190294169223
         },
         {
-          "source": "keputusan-kepala-bpjph-376-2026",
-          "citation": "Keputusan BPJPH 376/2026, hlm. 14",
-          "score": 0.5344729978474533
+          "source": "keputusan-kepala-bpjph-80-2024",
+          "citation": "Keputusan BPJPH 80/2024, hlm. 8",
+          "score": 0.679813702117591
         },
         {
-          "source": "keputusan-kepala-bpjph-382-2026",
-          "citation": "Keputusan BPJPH 382/2026, hlm. 4",
-          "score": 0.53205362535482
+          "source": "keputusan-kepala-bpjph-80-2024",
+          "citation": "Keputusan BPJPH 80/2024, hlm. 4",
+          "score": 0.6742813198901796
         },
         {
-          "source": "keputusan-kepala-bpjph-382-2026",
-          "citation": "Keputusan BPJPH 382/2026, hlm. 7",
-          "score": 0.5286102856862355
+          "source": "keputusan-kepala-bpjph-243-2025",
+          "citation": "Keputusan BPJPH 243/2025, hlm. 41",
+          "score": 0.6720808939885667
         },
         {
-          "source": "keputusan-kepala-bpjph-375-2026",
-          "citation": "Keputusan BPJPH 375/2026, hlm. 9",
-          "score": 0.5274025201797523
+          "source": "keputusan-kepala-bpjph-243-2025",
+          "citation": "Keputusan BPJPH 243/2025, hlm. 61",
+          "score": 0.6682617266022237
         }
       ],
-      "top_score": 0.5429461002349892,
+      "top_score": 0.6871190294169223,
       "rank": null
     },
     {
@@ -1809,32 +1881,32 @@
       "question": "Berapa lama proses penerbitan sertifikat halal?",
       "results": [
         {
-          "source": "keputusan-kepala-bpjph-377-2026",
-          "citation": "Keputusan BPJPH 377/2026, hlm. 18",
-          "score": 0.5157547593116907
+          "source": "keputusan-kepala-bpjph-243-2025",
+          "citation": "Keputusan BPJPH 243/2025, hlm. 49",
+          "score": 0.6798848116363532
         },
         {
-          "source": "keputusan-kepala-bpjph-376-2026",
-          "citation": "Keputusan BPJPH 376/2026, hlm. 9",
-          "score": 0.5119643197102202
+          "source": "keputusan-kepala-bpjph-243-2025",
+          "citation": "Keputusan BPJPH 243/2025, hlm. 57",
+          "score": 0.6770969244357306
         },
         {
-          "source": "keputusan-kepala-bpjph-377-2026",
-          "citation": "Keputusan BPJPH 377/2026, hlm. 5",
-          "score": 0.5064888143698497
+          "source": "keputusan-kepala-bpjph-243-2025",
+          "citation": "Keputusan BPJPH 243/2025, hlm. 43",
+          "score": 0.6764587970326945
         },
         {
-          "source": "keputusan-kepala-bpjph-160-2026",
-          "citation": "Keputusan BPJPH 160/2026, hlm. 4",
-          "score": 0.4998426437753096
+          "source": "keputusan-kepala-bpjph-243-2025",
+          "citation": "Keputusan BPJPH 243/2025, hlm. 62",
+          "score": 0.6720121307380289
         },
         {
-          "source": "keputusan-kepala-bpjph-406-2026",
-          "citation": "Keputusan BPJPH 406/2026, hlm. 31",
-          "score": 0.49896082288261123
+          "source": "keputusan-kepala-bpjph-243-2025",
+          "citation": "Keputusan BPJPH 243/2025, hlm. 57",
+          "score": 0.6702620983123779
         }
       ],
-      "top_score": 0.5157547593116907,
+      "top_score": 0.6798848116363532,
       "rank": null
     },
     {
@@ -1843,32 +1915,32 @@
       "question": "Apa syarat menjadi auditor halal di LPH?",
       "results": [
         {
-          "source": "keputusan-kepala-bpjph-377-2026",
-          "citation": "Keputusan BPJPH 377/2026, hlm. 10",
-          "score": 0.5806715834541073
+          "source": "peraturan-pemerintah-42-2024",
+          "citation": "PP 42/2024, hlm. 17",
+          "score": 0.7448282698103912
         },
         {
-          "source": "keputusan-kepala-bpjph-160-2026",
-          "citation": "Keputusan BPJPH 160/2026, hlm. 8",
-          "score": 0.5375315386792581
+          "source": "keputusan-kepala-bpjph-78-2025",
+          "citation": "Keputusan BPJPH 78/2025, hlm. 7",
+          "score": 0.7114553239507905
         },
         {
-          "source": "keputusan-kepala-bpjph-374-2026",
-          "citation": "Keputusan BPJPH 374/2026, hlm. 8",
-          "score": 0.5274764770993423
+          "source": "keputusan-kepala-bpjph-243-2025",
+          "citation": "Keputusan BPJPH 243/2025, hlm. 83",
+          "score": 0.6990035355685047
         },
         {
-          "source": "keputusan-kepala-bpjph-377-2026",
-          "citation": "Keputusan BPJPH 377/2026, hlm. 18",
-          "score": 0.5223729196746548
+          "source": "keputusan-kepala-bpjph-243-2025",
+          "citation": "Keputusan BPJPH 243/2025, hlm. 93",
+          "score": 0.6909179871727248
         },
         {
-          "source": "keputusan-kepala-bpjph-377-2026",
-          "citation": "Keputusan BPJPH 377/2026, hlm. 15",
-          "score": 0.5222960554869179
+          "source": "keputusan-kepala-bpjph-78-2025",
+          "citation": "Keputusan BPJPH 78/2025, hlm. 9",
+          "score": 0.6813067171621244
         }
       ],
-      "top_score": 0.5806715834541073,
+      "top_score": 0.7448282698103912,
       "rank": null
     },
     {
@@ -1877,32 +1949,32 @@
       "question": "Apa sanksi bagi pelaku usaha yang tidak memiliki sertifikat halal?",
       "results": [
         {
-          "source": "keputusan-kepala-bpjph-375-2026",
-          "citation": "Keputusan BPJPH 375/2026, hlm. 15",
-          "score": 0.5752583399261125
+          "source": "peraturan-pemerintah-42-2024",
+          "citation": "PP 42/2024, hlm. 66",
+          "score": 0.6601784634377451
         },
         {
-          "source": "keputusan-kepala-bpjph-20-2023",
-          "citation": "Keputusan BPJPH 20/2023, hlm. 15",
-          "score": 0.5743928976538039
+          "source": "peraturan-pemerintah-42-2024",
+          "citation": "PP 42/2024, hlm. 66",
+          "score": 0.6580807378195883
         },
         {
-          "source": "keputusan-kepala-bpjph-375-2026",
-          "citation": "Keputusan BPJPH 375/2026, hlm. 13",
-          "score": 0.5626686736740303
+          "source": "peraturan-pemerintah-42-2024",
+          "citation": "PP 42/2024, hlm. 70",
+          "score": 0.6242506355940582
         },
         {
-          "source": "keputusan-kepala-bpjph-375-2026",
-          "citation": "Keputusan BPJPH 375/2026, hlm. 14",
-          "score": 0.5587274362173792
+          "source": "peraturan-pemerintah-42-2024",
+          "citation": "PP 42/2024, hlm. 69",
+          "score": 0.6150825482508526
         },
         {
-          "source": "keputusan-kepala-bpjph-381-2026",
-          "citation": "Keputusan BPJPH 381/2026, hlm. 17",
-          "score": 0.5586728550190223
+          "source": "keputusan-kepala-bpjph-221-2025",
+          "citation": "Keputusan BPJPH 221/2025, hlm. 7",
+          "score": 0.6148179173469718
         }
       ],
-      "top_score": 0.5752583399261125,
+      "top_score": 0.6601784634377451,
       "rank": null
     },
     {
@@ -1911,32 +1983,32 @@
       "question": "Bagaimana tata cara pernyataan halal mandiri untuk usaha mikro?",
       "results": [
         {
-          "source": "keputusan-kepala-bpjph-375-2026",
-          "citation": "Keputusan BPJPH 375/2026, hlm. 9",
-          "score": 0.5345507104828764
+          "source": "peraturan-menteri-agama-20-2021",
+          "citation": "PMA 20/2021, hlm. 3",
+          "score": 0.6537517297641993
         },
         {
-          "source": "keputusan-kepala-bpjph-406-2026",
-          "citation": "Keputusan BPJPH 406/2026, hlm. 42",
-          "score": 0.5256439760711179
+          "source": "keputusan-kepala-bpjph-78-2023",
+          "citation": "Keputusan BPJPH 78/2023, hlm. 13",
+          "score": 0.6453459051457598
         },
         {
-          "source": "keputusan-kepala-bpjph-406-2026",
-          "citation": "Keputusan BPJPH 406/2026, hlm. 41",
-          "score": 0.5186176167682665
+          "source": "keputusan-kepala-bpjph-146-2025",
+          "citation": "Keputusan BPJPH 146/2025, hlm. 4",
+          "score": 0.638762547711668
         },
         {
-          "source": "keputusan-kepala-bpjph-377-2026",
-          "citation": "Keputusan BPJPH 377/2026, hlm. 18",
-          "score": 0.5017969759996219
+          "source": "peraturan-menteri-agama-20-2021",
+          "citation": "PMA 20/2021, hlm. 13",
+          "score": 0.635929064265378
         },
         {
-          "source": "keputusan-kepala-bpjph-382-2026",
-          "citation": "Keputusan BPJPH 382/2026, hlm. 11",
-          "score": 0.5000160336513568
+          "source": "keputusan-kepala-bpjph-243-2025",
+          "citation": "Keputusan BPJPH 243/2025, hlm. 55",
+          "score": 0.6353900215262198
         }
       ],
-      "top_score": 0.5345507104828764,
+      "top_score": 0.6537517297641993,
       "rank": null
     },
     {
@@ -1945,32 +2017,32 @@
       "question": "Apa itu fatwa halal MUI dan bagaimana sidangnya?",
       "results": [
         {
-          "source": "keputusan-kepala-bpjph-20-2023",
-          "citation": "Keputusan BPJPH 20/2023, hlm. 5",
-          "score": 0.5141708101579417
+          "source": "peraturan-pemerintah-42-2024",
+          "citation": "PP 42/2024, hlm. 2",
+          "score": 0.5678934712473479
         },
         {
-          "source": "keputusan-kepala-bpjph-374-2026",
-          "citation": "Keputusan BPJPH 374/2026, hlm. 4",
-          "score": 0.46627736694621524
+          "source": "peraturan-pemerintah-42-2024",
+          "citation": "PP 42/2024, hlm. 33",
+          "score": 0.5515108314435198
         },
         {
-          "source": "keputusan-kepala-bpjph-406-2026",
-          "citation": "Keputusan BPJPH 406/2026, hlm. 2",
-          "score": 0.4634169681767296
+          "source": "peraturan-bpjph-7-2025",
+          "citation": "Peraturan BPJPH 7/2025, hlm. 8",
+          "score": 0.5471640285449217
         },
         {
-          "source": "keputusan-kepala-bpjph-372-2026",
-          "citation": "Keputusan BPJPH 372/2026, hlm. 4",
-          "score": 0.449950760608824
+          "source": "peraturan-bpjph-7-2025",
+          "citation": "Peraturan BPJPH 7/2025, hlm. 3",
+          "score": 0.5414381847194113
         },
         {
-          "source": "keputusan-kepala-bpjph-374-2026",
-          "citation": "Keputusan BPJPH 374/2026, hlm. 5",
-          "score": 0.44631870570910126
+          "source": "peraturan-pemerintah-42-2024",
+          "citation": "PP 42/2024, hlm. 35",
+          "score": 0.5382488965988197
         }
       ],
-      "top_score": 0.5141708101579417,
+      "top_score": 0.5678934712473479,
       "rank": null
     }
   ]

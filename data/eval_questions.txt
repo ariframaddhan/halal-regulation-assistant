@@ -45,6 +45,10 @@ in | keputusan-kepala-bpjph-406-2026 | Apa persyaratan area karantina untuk bara
 in | keputusan-kepala-bpjph-406-2026 | proses pengemasan harus pertimbangkan kontaminasi apa saja
 in | keputusan-kepala-bpjph-406-2026 | Bagaimana tingkat risiko kontaminasi dan skala kemungkinannya?
 
+# --- Foreign halal bodies: the only questions that may use Peraturan BPJPH 3/2023 ---
+in | peraturan-bpjph-3-2023 | Apa hak dan kewajiban LHLN yang telah diakreditasi?
+in | peraturan-bpjph-3-2023 | Bagaimana penilaian kesesuaian lembaga halal luar negeri dilakukan?
+
 # --- Clearly unrelated ---
 out | - | Berapa bea masuk untuk impor laptop?
 out | - | Bagaimana cara mengurus NIB untuk usaha baru?

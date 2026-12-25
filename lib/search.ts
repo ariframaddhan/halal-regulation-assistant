@@ -1,5 +1,7 @@
 import { neon, type NeonQueryFunction } from "@neondatabase/serverless";
 import glossary from "@/data/glossary.json";
+import restrictedSources from "@/data/restricted_sources.json";
+import sources from "@/data/sources.json";
 
 export type SearchResult = {
   id: string;
@@ -37,6 +39,23 @@ function expandAcronyms(question: string): string {
     ACRONYMS,
     (match) => `${match} (${GLOSSARY[match.toUpperCase()]})`,
   );
+}
+
+// Documents that only apply in a special context (source -> pattern the question must match).
+// Peraturan BPJPH 3/2023 is about foreign halal bodies (LHLN) and must not answer domestic questions.
+const RESTRICTED = Object.entries(restrictedSources).map(
+  ([source, pattern]) => [source, new RegExp(pattern, "i")] as const,
+);
+
+// Regulations no longer in force never appear. Amended ones ("Diubah") still do: the rest of
+// their text is in force.
+const NOT_IN_FORCE = Object.entries(sources)
+  .filter(([, { status }]) => status === "Dicabut" || status === "Tidak Berlaku")
+  .map(([source]) => source);
+
+function excludedSources(question: string): string[] {
+  const outOfContext = RESTRICTED.filter(([, pattern]) => !pattern.test(question));
+  return [...NOT_IN_FORCE, ...outOfContext.map(([source]) => source)];
 }
 
 // Question and filler words that say nothing about the topic. Add more as you see them in the logs.
@@ -85,13 +104,14 @@ async function embedQuery(question: string): Promise<number[]> {
 }
 
 // Keep only the question words that are rare in the documents.
-async function findRareTerms(sql: Sql, terms: string[]): Promise<string[]> {
+async function findRareTerms(sql: Sql, terms: string[], excluded: string[]): Promise<string[]> {
   const counts = await Promise.all(
     terms.map(async (term) => {
       const rows = await sql`
         SELECT count(*)::int AS df
         FROM chunks
-        WHERE kind = 'content' AND tsv @@ plainto_tsquery('simple', ${term})
+        WHERE kind = 'content' AND source <> ALL(${excluded}::text[])
+          AND tsv @@ plainto_tsquery('simple', ${term})
       `;
       return Number(rows[0].df);
     }),
@@ -121,22 +141,27 @@ export async function searchChunks(
   if (!databaseUrl) throw new Error("DATABASE_URL is not set");
   const sql = neon(databaseUrl);
 
+  const excluded = excludedSources(question);
+
   // Embedding the question and checking word rarity can happen at the same time.
   const [embedding, rareTerms] = await Promise.all([
     embedQuery(expandAcronyms(question)),
-    findRareTerms(sql, extractTerms(question)),
+    findRareTerms(sql, extractTerms(question), excluded),
   ]);
   const vector = `[${embedding.join(",")}]`;
   const tsQuery = rareTerms.join(" | ");
 
   const noRows: Row[] = [];
+  // "+ 0" keeps Postgres from using the approximate HNSW index, which missed the best passage
+  // for some short questions and applies the WHERE filters only after picking its candidates.
+  // An exact scan is fast enough for a few thousand passages.
   const [byMeaning, byKeyword] = await Promise.all([
     sql`
       SELECT id, source, citation, heading, page_start, page_end, content,
              1 - (embedding <=> ${vector}::vector) AS score
       FROM chunks
-      WHERE kind = 'content'
-      ORDER BY embedding <=> ${vector}::vector
+      WHERE kind = 'content' AND source <> ALL(${excluded}::text[])
+      ORDER BY (embedding <=> ${vector}::vector) + 0
       LIMIT ${CANDIDATES}
     `,
     rareTerms.length > 0
@@ -144,7 +169,7 @@ export async function searchChunks(
           SELECT id, source, citation, heading, page_start, page_end, content,
                  1 - (embedding <=> ${vector}::vector) AS score
           FROM chunks, to_tsquery('simple', ${tsQuery}) AS q
-          WHERE kind = 'content' AND tsv @@ q
+          WHERE kind = 'content' AND source <> ALL(${excluded}::text[]) AND tsv @@ q
           ORDER BY ts_rank(tsv, q) DESC
           LIMIT ${CANDIDATES}
         `
@@ -174,6 +199,7 @@ export async function searchChunks(
   console.log(
     JSON.stringify({
       event: "search",
+      excluded,
       rareTerms,
       keywordHits: byKeyword.length,
       bestMeaningScore: byMeaning[0] ? Number(byMeaning[0].score) : null,

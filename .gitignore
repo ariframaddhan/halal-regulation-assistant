@@ -43,3 +43,6 @@ next-env.d.ts
 #virtual environment
 .venv/
 .neon
+
+# PDFs staged by scripts/import_sheet.py
+/data/incoming/
