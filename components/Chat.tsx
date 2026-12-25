@@ -19,7 +19,6 @@ const t = {
   placeholder: "Tulis pertanyaan tentang sertifikasi halal...",
   send: "Tanya",
   searching: "Mencari dan menyusun jawaban...",
-  examples: "Contoh pertanyaan:",
   none: "Tidak ditemukan ketentuan yang relevan di dokumen yang tersedia. Coba ubah kata kunci pertanyaan Anda.",
   noAnswer:
     "Dokumen yang tersedia tidak menjawab pertanyaan ini secara langsung. Kutipan terkait ditampilkan di bawah.",
@@ -33,10 +32,6 @@ const t = {
   register: "Daftar",
 };
 
-const exampleQuestions = [
-  "Apa Sanksi bagi pelaku usaha yang tidak memiliki sertifikat halal?",
-  "Apa saja persyaratan untuk mendapatkan sertifikat halal?",
-];
 
 // The model marks key facts as **text**; show those in bold instead of printing the asterisks.
 function formatAnswer(text: string, results: Result[]) {
@@ -232,26 +227,6 @@ export default function Chat({ children }: { children: ReactNode }) {
                 );
               })}
             </div>
-
-            {entries.length === 0 && (
-              <div className="text-center text-sm text-zinc-600 dark:text-zinc-400">
-                <p>{t.examples}</p>
-                <ul className="mt-2 flex flex-wrap justify-center gap-2">
-                  {exampleQuestions.map((q) => (
-                    <li key={q}>
-                      <button
-                        type="button"
-                        onClick={() => ask(q)}
-                        className="rounded-full border border-zinc-300 px-3 py-1 text-left hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-900"
-                      >
-                        {q}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
             <form
               onSubmit={(e) => {
                 e.preventDefault();
