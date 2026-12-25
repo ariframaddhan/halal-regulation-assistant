@@ -1,0 +1,55 @@
+# type | question
+# Extra questions for scripts/eval_search.py, which also uses every question in eval_questions.txt.
+# Types: general, named (names a regulation), category (names a product or service category).
+# There are no expected documents here: passages are graded one by one in data/relevance.json.
+
+general | Berapa batas usia untuk diangkat menjadi pengawas JPH ahli madya?
+general | Siapa yang boleh diangkat menjadi pengawas jaminan produk halal?
+general | Berapa jumlah minimal juru sembelih halal di RPH?
+general | tarif sertifikasi halal untuk usaha besar dan pelaku usaha luar negeri
+general | Apakah pelatihan penyelia halal untuk UMK dikenakan biaya?
+general | Berapa lama tim banding memeriksa permohonan banding akreditasi LPH?
+general | Apa syarat lembaga menjadi LP3H?
+general | Kapan pendamping PPH boleh pindah ke LP3H lain?
+general | Apa sanksi bagi pendamping PPH yang melanggar?
+general | warna logo halal indonesia yang benar apa
+general | Apakah logogram dan logotype logo halal boleh dipisah?
+general | Bagaimana cara mencantumkan keterangan tidak halal pada produk?
+general | Kapan alat kesehatan kelas risiko D wajib bersertifikat halal?
+general | Siapa saja anggota Komite Fatwa Produk Halal dan berapa jumlahnya?
+general | nambah varian produk baru yg sudah punya sertifikat halal gimana caranya
+general | Bagaimana cara registrasi sertifikat halal luar negeri?
+general | Bagaimana cara menyampaikan pengaduan ke BPJPH?
+general | Kompensasi apa yang diterima pengguna jika layanan BPJPH tidak sesuai standar?
+general | Berapa lama permintaan informasi publik harus dijawab?
+general | Bahan kimia apa saja yang dikecualikan dari kewajiban bersertifikat halal?
+general | apakah teh wajib sertifikat halal
+general | Berapa jam pelajaran kurikulum pelatihan penyelia halal reguler?
+general | Apa saja isi laporan hasil pengawasan JPH?
+general | Apa tugas dan fungsi BPJPH?
+named | Apa isi PMA 20 tahun 2021 tentang kriteria produk yang bisa self declare?
+named | Menurut PP 42/2024, siapa yang melakukan pengawasan JPH dan terhadap apa saja?
+named | Peraturan BPJPH Nomor 7 Tahun 2025 mengatur apa tentang masa kerja Komite Fatwa?
+named | Apa saja sanksi dalam Peraturan BPJPH 5/2025?
+named | Keputusan Kepala BPJPH Nomor 78 Tahun 2025 persyaratan legalitas LPH
+named | Dalam Keputusan BPJPH 78 Tahun 2023, apa yang dimaksud dengan restoran?
+named | PMK 57/2021 tarif layanan akreditasi LPH
+named | Perpres 6 Tahun 2023 tentang keterangan tidak halal pada obat
+named | Apa yang diubah oleh PP 40 Tahun 2026?
+named | Apa saja syarat alat penyembelihan menurut Keputusan BPJPH 160 Tahun 2026?
+named | Bagaimana pelatihan sumber daya manusia menurut Keputusan BPJPH 20/2023?
+named | Keputusan BPJPH 406 Tahun 2026 mengatur penanganan barang yang tidak memenuhi kriteria halal bagaimana?
+named | Kapan Keputusan BPJPH Nomor 370 Tahun 2026 mulai berlaku?
+category | Apa saja kriteria bahan untuk kosmetik halal?
+category | Bagaimana penyucian alat produksi kosmetik yang terkena najis?
+category | Apakah alkohol boleh digunakan dalam alat kesehatan dan PKRT?
+category | Bagaimana pelatihan SDM halal di jasa penyajian makanan dan minuman?
+category | Bagaimana toko atau jasa penjualan memisahkan barang halal dan tidak halal?
+category | audit internal SJPH untuk barang gunaan
+category | Apa tugas penyelia halal pada produk kimiawi?
+category | Bagaimana prosedur ketertelusuran di jasa pendistribusian?
+category | Siapa tim manajemen halal di jasa pengolahan?
+category | Bagaimana kaji ulang manajemen untuk produk rekayasa genetik?
+category | apa bahan yang dilarang untuk suplemen kesehatan
+category | Bagaimana penanganan produk kosmetik yang tidak memenuhi kriteria halal?
+category | Apa kewajiban restoran atau katering soal fasilitas produksi halal?

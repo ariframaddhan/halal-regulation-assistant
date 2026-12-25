@@ -50,3 +50,6 @@ __pycache__/
 /data/incoming/
 # OCR models downloaded by scripts/ocr.py
 /data/tessdata/
+
+# Cached embeddings and rerank scores of scripts/eval_search.py
+.eval_cache/
