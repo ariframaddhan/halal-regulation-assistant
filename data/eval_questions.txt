@@ -53,6 +53,10 @@ in | peraturan-bpjph-3-2023 | Bagaimana penilaian kesesuaian lembaga halal luar 
 in | peraturan-pemerintah-40-2026 | Sampai kapan penahapan kewajiban bersertifikat halal bagi pelaku usaha mikro dan kecil?
 in | peraturan-pemerintah-40-2026 | Kapan produk makanan dari luar negeri wajib bersertifikat halal?
 
+# --- Administrative sanctions ---
+in | peraturan-bpjph-2-2026 | Apa sanksi administratif bagi pelaku usaha yang melanggar kewajiban jaminan produk halal?
+in | peraturan-bpjph-2-2026 | Bagaimana cara mengajukan keberatan atas pengenaan sanksi administratif?
+
 # --- Clearly unrelated ---
 out | - | Berapa bea masuk untuk impor laptop?
 out | - | Bagaimana cara mengurus NIB untuk usaha baru?

@@ -1,15 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState, type ReactNode } from "react";
+import Citation, { documentUrl, preview, type CitedPassage } from "@/components/Citation";
 
-type Result = {
+type Result = CitedPassage & {
   id: string;
-  source: string;
-  citation: string;
   heading: string | null;
-  pageStart: number | null;
   pageEnd: number | null;
-  content: string;
 };
 
 type Entry = {
@@ -37,19 +34,33 @@ const t = {
 };
 
 const exampleQuestions = [
-  "Apa kewajiban pelatihan bagi Penyelia Halal?",
-  "Bagaimana monitoring dan evaluasi pedoman SJPH dilakukan?",
+  "Apa Sanksi bagi pelaku usaha yang tidak memiliki sertifikat halal?",
+  "Apa saja persyaratan untuk mendapatkan sertifikat halal?",
 ];
 
-function preview(text: string) {
-  const flat = text.replace(/\s+/g, " ");
-  return flat.length > 220 ? `${flat.slice(0, 220)}...` : flat;
+// The model marks key facts as **text**; show those in bold instead of printing the asterisks.
+function formatAnswer(text: string, results: Result[]) {
+  // split() with a capture group puts the marked parts at the odd positions.
+  return text.split(/\*\*(.+?)\*\*/g).map((part, i) => {
+    const content = withCitations(part, results);
+    return i % 2 === 1 ? <strong key={i}>{content}</strong> : <Fragment key={i}>{content}</Fragment>;
+  });
 }
 
-function documentUrl(r: Result) {
-  // PDF viewers jump to the page given in the #page fragment.
-  const page = r.pageStart ? `#page=${r.pageStart}` : "";
-  return `/dokumen/${encodeURIComponent(r.source)}.pdf${page}`;
+// "[1][2]" and "[1, 2]" refer to positions in the results; show them as superscript links.
+function withCitations(text: string, results: Result[]) {
+  return text.split(/ ?((?:\[\d+(?:, ?\d+)*\])+)/g).map((part, i) => {
+    if (i % 2 === 0) return part;
+    const numbers = part.match(/\d+/g)!.map(Number);
+    // Leave a number without a matching source as the model wrote it.
+    if (numbers.some((n) => !results[n - 1])) return ` ${part}`;
+    return numbers.map((n, k): ReactNode => (
+      <span key={`${i}-${k}`}>
+        {k > 0 && <sup>,</sup>}
+        <Citation number={n} passage={results[n - 1]} />
+      </span>
+    ));
+  });
 }
 
 export default function Chat() {
@@ -118,7 +129,7 @@ export default function Chat() {
                     <p className="text-xs font-semibold uppercase tracking-wide text-blue-700 dark:text-blue-300">
                       {t.answerLabel}
                     </p>
-                    <p className="mt-2 whitespace-pre-line">{entry.answer || t.noAnswer}</p>
+                    <p className="mt-2 whitespace-pre-line">{formatAnswer(entry.answer || t.noAnswer, results)}</p>
                     {entry.answer && (
                       <p className="mt-3 text-xs text-zinc-500">{t.aiNote}</p>
                     )}
@@ -134,7 +145,8 @@ export default function Chat() {
                         className="rounded-xl border border-zinc-200 p-4 dark:border-zinc-800"
                       >
                         <p className="font-semibold">
-                          [{n + 1}] {r.citation}
+                          <sup className="mr-1">{n + 1}</sup>
+                          {r.citation}
                         </p>
                         {r.heading && (
                           <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
@@ -168,9 +180,9 @@ export default function Chat() {
       </div>
 
       {entries.length === 0 && (
-        <div className="text-sm text-zinc-600 dark:text-zinc-400">
+        <div className="text-center text-sm text-zinc-600 dark:text-zinc-400">
           <p>{t.examples}</p>
-          <ul className="mt-2 flex flex-wrap gap-2">
+          <ul className="mt-2 flex flex-wrap justify-center gap-2">
             {exampleQuestions.map((q) => (
               <li key={q}>
                 <button
@@ -191,22 +203,43 @@ export default function Chat() {
           e.preventDefault();
           ask(question);
         }}
-        className="mt-8 flex gap-2"
+        className="relative mt-8"
       >
-        <input
+        <textarea
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
+          onKeyDown={(e) => {
+            // Enter sends the question, Shift+Enter starts a new line.
+            if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+              e.preventDefault();
+              ask(question);
+            }
+          }}
+          rows={4}
           placeholder={t.placeholder}
           maxLength={500}
           aria-label={t.placeholder}
-          className="min-w-0 flex-1 rounded-lg border border-zinc-300 bg-transparent px-4 py-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:border-zinc-700"
+          className="block w-full resize-none rounded-2xl border border-zinc-300 bg-transparent py-3 pr-16 pl-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:border-zinc-700"
         />
         <button
           type="submit"
           disabled={busy || question.trim().length < 3}
-          className="rounded-lg bg-blue-600 px-5 py-3 font-medium text-white hover:bg-blue-700 disabled:opacity-50"
+          aria-label={busy ? t.searching : t.send}
+          title={busy ? t.searching : t.send}
+          className="absolute right-3 bottom-3 flex size-10 items-center justify-center rounded-full bg-blue-600 text-white hover:bg-blue-700 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:outline-none disabled:opacity-50"
         >
-          {busy ? t.searching : t.send}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2.5}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="size-5"
+          >
+            <path d="M12 19V5M5 12l7-7 7 7" />
+          </svg>
         </button>
       </form>
     </div>

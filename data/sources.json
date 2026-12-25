@@ -291,13 +291,6 @@
     "year": 2025,
     "status": "Berlaku"
   },
-  "keputusan-kepala-bpjph-243-2025": {
-    "title": "Keputusan Kepala BPJPH Nomor 243 Tahun 2025 tentang Standar Pelayanan pada Badan Penyelenggara Jaminan Produk Halal",
-    "short": "Keputusan BPJPH 243/2025",
-    "number": "243",
-    "year": 2025,
-    "status": "Berlaku"
-  },
   "keputusan-kepala-bpjph-246-2025": {
     "title": "Keputusan Kepala BPJPH Nomor 246 Tahun 2025 tentang Kompensasi Layanan pada Badan Penyelenggara Jaminan Produk Halal",
     "short": "Keputusan BPJPH 246/2025",
@@ -352,6 +345,13 @@
     "title": "Peraturan Pemerintah Nomor 40 Tahun 2026 tentang Perubahan atas Peraturan Pemerintah Nomor 42 Tahun 2024 tentang Penyelenggaraan Bidang Jaminan Produk Halal",
     "short": "PP 40/2026",
     "number": "40",
+    "year": 2026,
+    "status": "Berlaku"
+  },
+  "peraturan-bpjph-2-2026": {
+    "title": "Peraturan BPJPH Nomor 2 Tahun 2026 tentang Pengenaan Sanksi Administratif Pelanggaran Penyelenggaraan Jaminan Produk Halal",
+    "short": "Peraturan BPJPH 2/2026",
+    "number": "2",
     "year": 2026,
     "status": "Berlaku"
   }

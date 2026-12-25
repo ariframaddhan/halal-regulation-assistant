@@ -6,6 +6,8 @@ import sources from "@/data/sources.json";
 export type SearchResult = {
   id: string;
   source: string; // PDF filename stem, served at /dokumen/{source}.pdf
+  title: string;
+  statusNote: string | null; // e.g. "Diubah dengan PP 40/2026"
   citation: string;
   heading: string | null;
   pageStart: number | null;
@@ -130,10 +132,15 @@ async function findRareTerms(sql: Sql, terms: string[], excluded: string[]): Pro
   return terms.filter((_, i) => counts[i] >= 1 && counts[i] <= MAX_DOC_FREQ);
 }
 
+const SOURCES: Record<string, { title: string; status_note?: string }> = sources;
+
 function toResult(row: Row, keyword: boolean): SearchResult {
+  const meta = SOURCES[row.source as string];
   return {
     id: row.id as string,
     source: row.source as string,
+    title: meta?.title ?? (row.citation as string),
+    statusNote: meta?.status_note ?? null,
     citation: row.citation as string,
     heading: (row.heading as string) || null,
     pageStart: row.page_start as number | null,

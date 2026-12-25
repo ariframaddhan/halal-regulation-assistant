@@ -28,6 +28,8 @@ Python scripts use the `.venv` virtualenv (there is no requirements file) and **
 .venv/Scripts/python scripts/check_chunks.py   # sanity check: tiny chunks, random samples
 .venv/Scripts/python scripts/embed.py          # chunks.json -> Postgres `chunks` table (--reset truncates it first)
 
+.venv/Scripts/python scripts/thumbnails.py     # public/dokumen/*.pdf -> public/pratinjau/*.jpg, for the citation preview cards
+
 # Scanned PDFs (no text): put the PDF in data/incoming/<stem>.pdf, then
 .venv/Scripts/python scripts/ocr.py <stem>            # -> data/incoming/<stem>.txt, a draft to check against the PDF
 .venv/Scripts/python scripts/ocr.py --apply <stem> --title "..."   # adds it to the site's files; then chunk.py, embed.py
