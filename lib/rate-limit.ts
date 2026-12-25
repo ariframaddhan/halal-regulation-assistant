@@ -2,16 +2,24 @@ import { createHash } from "node:crypto";
 import { neon, type NeonQueryFunction } from "@neondatabase/serverless";
 
 type Limit = { name: string; windowSeconds: number; max: number };
-type Scope = "search" | "ask";
+type Scope = "search" | "ask" | "guest";
 
-// Edit these numbers to taste.
-const LIMITS: Record<Scope, { perVisitor: Limit[]; globalPerDay: number }> = {
+// Edit these numbers to taste. "guest" is asking without an account, "ask" is asking with one.
+// BPJPH employees are not limited: /api/ask doesn't check them at all.
+// Scopes with the same globalKey share one daily total.
+const LIMITS: Record<Scope, { perVisitor: Limit[]; globalPerDay: number; globalKey: string }> = {
   search: {
     perVisitor: [
       { name: "minute", windowSeconds: 60, max: 5 },
       { name: "day", windowSeconds: 86400, max: 60 },
     ],
     globalPerDay: 1000,
+    globalKey: "search",
+  },
+  guest: {
+    perVisitor: [{ name: "day", windowSeconds: 86400, max: 1 }],
+    globalPerDay: 300,
+    globalKey: "ask",
   },
   ask: {
     perVisitor: [
@@ -19,6 +27,7 @@ const LIMITS: Record<Scope, { perVisitor: Limit[]; globalPerDay: number }> = {
       { name: "day", windowSeconds: 86400, max: 20 },
     ],
     globalPerDay: 300,
+    globalKey: "ask",
   },
 };
 
@@ -57,29 +66,56 @@ function secondsLeft(windowSeconds: number) {
   return Math.ceil(windowSeconds - ((Date.now() / 1000) % windowSeconds));
 }
 
+// The moment the limit resets, in Jakarta time whatever the server's time zone,
+// e.g. "26 Desember 2026 pukul 07.00 WIB".
+export function formatResetTime(retryAfter: number): string {
+  const formatted = new Intl.DateTimeFormat("id-ID", {
+    dateStyle: "long",
+    timeStyle: "short",
+    timeZone: "Asia/Jakarta",
+  }).format(new Date(Date.now() + retryAfter * 1000));
+  return `${formatted} WIB`;
+}
+
+// Accounts are counted by user, everyone else by IP address.
+function visitorKey(request: Request, scope: Scope, userId?: string) {
+  return userId ? `user:${scope}:${userId}` : `ip:${scope}:${hashIp(getIp(request))}`;
+}
+
+/** Gives a guest their question back when the site failed to answer it. */
+export async function refundGuest(request: Request) {
+  const sql = neon(process.env.DATABASE_URL!);
+  await sql`
+    UPDATE rate_limits SET count = greatest(count - 1, 0)
+    WHERE key = ${`${visitorKey(request, "guest")}:day`}
+      AND window_start = to_timestamp(floor(extract(epoch from now()) / 86400) * 86400)
+  `;
+}
+
 export async function checkRateLimit(
   request: Request,
   scope: Scope = "search",
-): Promise<{ ok: true } | { ok: false; retryAfter: number }> {
+  userId?: string,
+): Promise<{ ok: true } | { ok: false; retryAfter: number; global?: true }> {
   const databaseUrl = process.env.DATABASE_URL;
   if (!databaseUrl) throw new Error("DATABASE_URL is not set");
 
   const sql = neon(databaseUrl);
-  const visitor = hashIp(getIp(request));
+  const visitor = visitorKey(request, scope, userId);
   const config = LIMITS[scope];
 
   for (const limit of config.perVisitor) {
     const allowed = await hit(
       sql,
-      `ip:${scope}:${visitor}:${limit.name}`,
+      `${visitor}:${limit.name}`,
       limit.windowSeconds,
       limit.max,
     );
     if (!allowed) return { ok: false, retryAfter: secondsLeft(limit.windowSeconds) };
   }
 
-  if (!(await hit(sql, `global:${scope}:day`, 86400, config.globalPerDay))) {
-    return { ok: false, retryAfter: secondsLeft(86400) };
+  if (!(await hit(sql, `global:${config.globalKey}:day`, 86400, config.globalPerDay))) {
+    return { ok: false, retryAfter: secondsLeft(86400), global: true };
   }
 
   // Occasionally delete old rows so the table stays small.

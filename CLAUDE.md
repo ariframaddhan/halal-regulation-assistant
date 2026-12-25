@@ -34,6 +34,10 @@ Python scripts use the `.venv` virtualenv (there is no requirements file) and **
 .venv/Scripts/python scripts/ocr.py <stem>            # -> data/incoming/<stem>.txt, a draft to check against the PDF
 .venv/Scripts/python scripts/ocr.py --apply <stem> --title "..."   # adds it to the site's files; then chunk.py, embed.py
 
+# Accounts (Neon Auth must be enabled on the branch first)
+node --env-file=.env.local scripts/accounts.mjs setup             # creates `employees` and `question_history`
+node --env-file=.env.local scripts/accounts.mjs add <email>       # BPJPH employee, no question limit; also remove, list
+
 # Retrieval checks
 .venv/Scripts/python scripts/search.py "pertanyaan"   # one ad hoc query
 .venv/Scripts/python scripts/evaluate.py              # data/eval_questions.txt -> report + data/eval_last.json
@@ -43,17 +47,19 @@ Python scripts use the `.venv` virtualenv (there is no requirements file) and **
 
 ## Environment
 
-`.env.local` needs `DATABASE_URL` (Neon Postgres with pgvector), `VOYAGE_API_KEY` and `ANTHROPIC_API_KEY`. Optional: `ANSWER_MODEL` (overrides the default in `lib/answer.ts`), `VOYAGE_BASE_URL`, `RATE_LIMIT_SALT`.
+`.env.local` needs `DATABASE_URL` (Neon Postgres with pgvector), `VOYAGE_API_KEY`, `ANTHROPIC_API_KEY`, `NEON_AUTH_BASE_URL` and `NEON_AUTH_COOKIE_SECRET` (32+ random characters; `next build` fails without it). Optional: `ANSWER_MODEL` (overrides the default in `lib/answer.ts`), `VOYAGE_BASE_URL`, `RATE_LIMIT_SALT`.
 
 ## Architecture
 
-**Request flow:** `components/Chat.tsx` → `POST /api/ask` → `checkRateLimit` → `searchChunks` → `generateAnswer`. `/api/search` is the same flow without the generation step; the UI doesn't use it, but `score_questions.py` does.
+**Request flow:** `components/Chat.tsx` → `POST /api/ask` → `getVisitor` → `checkRateLimit` → `searchChunks` → `generateAnswer`. `/api/search` is the same flow without the generation step; the UI doesn't use it, but `score_questions.py` does.
 
 **Search (`lib/search.ts`)** is hybrid. Vector similarity (Voyage embeddings, acronyms expanded from `data/glossary.json`) and Postgres full-text search are merged with reciprocal rank fusion. Full-text search uses only question words that are rare in the corpus. `score` is always cosine similarity, not the fused rank, so results are not sorted by `score`.
 
 **"Not found" is decided twice in `/api/ask`:** passages below `MIN_SCORE` without a rare-keyword match are dropped, and if none remain the model is never called. Otherwise the model can reply with the `NOT_FOUND` sentinel defined in `lib/answer.ts`. Both cases return `answer: null, results: []`. Citation numbers `[n]` in answers refer to positions in the returned `results` array, so its order must match what was sent to the model.
 
-**Rate limiting (`lib/rate-limit.ts`)** keeps per-visitor (hashed IP) and global daily counters in Postgres, with separate limits for the `search` and `ask` scopes.
+**Rate limiting (`lib/rate-limit.ts`)** keeps per-visitor (hashed IP) and global daily counters in Postgres, with separate limits for the `search`, `ask` (logged in, counted per user) and `guest` (1 question a day per IP) scopes. Employees skip the check.
+
+**Accounts** use managed Neon Auth (`lib/auth/`, users in the `neon_auth` schema). `getVisitor` in `lib/account.ts` decides the tier: guest, user, or employee (verified email listed in `employees`). `/api/ask` saves answers of logged-in visitors to `question_history`; guests keep theirs in localStorage (`lib/history.ts`). The browser auth client throws on refused requests instead of returning `error`; see `call` in `components/AuthForm.tsx`.
 
 ## Things to know before changing code
 
