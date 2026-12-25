@@ -28,6 +28,10 @@ Python scripts use the `.venv` virtualenv (there is no requirements file) and **
 .venv/Scripts/python scripts/check_chunks.py   # sanity check: tiny chunks, random samples
 .venv/Scripts/python scripts/embed.py          # chunks.json -> Postgres `chunks` table (--reset truncates it first)
 
+# Scanned PDFs (no text): put the PDF in data/incoming/<stem>.pdf, then
+.venv/Scripts/python scripts/ocr.py <stem>            # -> data/incoming/<stem>.txt, a draft to check against the PDF
+.venv/Scripts/python scripts/ocr.py --apply <stem> --title "..."   # adds it to the site's files; then chunk.py, embed.py
+
 # Retrieval checks
 .venv/Scripts/python scripts/search.py "pertanyaan"   # one ad hoc query
 .venv/Scripts/python scripts/evaluate.py              # data/eval_questions.txt -> report + data/eval_last.json
@@ -53,6 +57,8 @@ Python scripts use the `.venv` virtualenv (there is no requirements file) and **
 
 - **Some of the database schema is not in the repo.** `embed.py` creates `chunks` without the `tsv` column that `lib/search.ts` queries, and nothing creates the `rate_limits` table (it needs a unique constraint on `(key, window_start)`). A fresh database needs both added by hand. `embed.py` doesn't write `tsv`, so it has to be populated by the database.
 - **Adding a document:** PDFs go in `public/dokumen/`, which the site serves publicly at `/dokumen/<stem>.pdf` (source cards link there), so only add documents cleared for public download. The PDF's filename stem must be a key in `data/sources.json` (`title`, `short`, `number`, `year`, `status` = `Berlaku`/`Diubah`/`Dicabut`/`Tidak Berlaku`, and `status_note` naming the regulation that changed it); `chunk.py` only processes documents listed there. The stem also becomes the chunk ID prefix and the document name used in `data/eval_questions.txt`.
+- **Text of scanned PDFs is reviewed by hand.** `data/text/<stem>.txt` for a scan comes from `ocr.py` and may hold manual corrections, so `extract.py` keeps it. Always check dates and numbers against the PDF: `ocr.py` lists only those its two models read differently.
+- **Amending regulations:** set the old document's `status` to `Diubah` with a `status_note`, plus `amended_by` (the stem of the amending document) once that one is indexed. `lib/search.ts` then adds the matching passages of the amendment to any result from the old document, so `searchChunks` can return more than `limit`. `lib/answer.ts` passes the note to the model, which must then prefer the amending regulation.
 - **`embed.py` skips chunk IDs already stored.** IDs are sequential per document, so after changing chunking or text, run it with `--reset` or old content stays in the database. It is deliberately slow because of Voyage rate limits.
 - **The embedding model must match everywhere:** `voyage-4` is hardcoded in `lib/search.ts`, `embed.py`, `evaluate.py` and `search.py`, and the column is `vector(1024)`. Documents are embedded with `input_type="document"`, questions with `"query"`.
 - **`evaluate.py` measures vector search only,** not the keyword half or the fusion. Use its cut-off table to tune `MIN_SCORE`, but check fusion changes through the running app.

@@ -49,6 +49,10 @@ in | keputusan-kepala-bpjph-406-2026 | Bagaimana tingkat risiko kontaminasi dan 
 in | peraturan-bpjph-3-2023 | Apa hak dan kewajiban LHLN yang telah diakreditasi?
 in | peraturan-bpjph-3-2023 | Bagaimana penilaian kesesuaian lembaga halal luar negeri dilakukan?
 
+# --- Scanned document added with ocr.py ---
+in | peraturan-pemerintah-40-2026 | Sampai kapan penahapan kewajiban bersertifikat halal bagi pelaku usaha mikro dan kecil?
+in | peraturan-pemerintah-40-2026 | Kapan produk makanan dari luar negeri wajib bersertifikat halal?
+
 # --- Clearly unrelated ---
 out | - | Berapa bea masuk untuk impor laptop?
 out | - | Bagaimana cara mengurus NIB untuk usaha baru?

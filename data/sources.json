@@ -204,7 +204,8 @@
     "number": "42",
     "year": 2024,
     "status": "Diubah",
-    "status_note": "Diubah dengan PP 40/2026"
+    "status_note": "Diubah dengan PP 40/2026",
+    "amended_by": "peraturan-pemerintah-40-2026"
   },
   "peraturan-presiden-153-2024": {
     "title": "Peraturan Presiden Nomor 153 Tahun 2024 tentang Badan Penyelenggara Jaminan Produk Halal",
@@ -344,6 +345,13 @@
     "title": "Keputusan Kepala BPJPH Nomor 387 Tahun 2026 tentang Jenis Produk yang Wajib Bersertifikat Halal",
     "short": "Keputusan BPJPH 387/2026",
     "number": "387",
+    "year": 2026,
+    "status": "Berlaku"
+  },
+  "peraturan-pemerintah-40-2026": {
+    "title": "Peraturan Pemerintah Nomor 40 Tahun 2026 tentang Perubahan atas Peraturan Pemerintah Nomor 42 Tahun 2024 tentang Penyelenggaraan Bidang Jaminan Produk Halal",
+    "short": "PP 40/2026",
+    "number": "40",
     "year": 2026,
     "status": "Berlaku"
   }

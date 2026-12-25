@@ -53,6 +53,17 @@ const NOT_IN_FORCE = Object.entries(sources)
   .filter(([, { status }]) => status === "Dicabut" || status === "Tidak Berlaku")
   .map(([source]) => source);
 
+// Amended regulation -> the regulation that amends it, when that one is indexed too.
+const AMENDED_BY = new Map(
+  Object.entries(sources).flatMap(([source, meta]) =>
+    "amended_by" in meta ? [[source, meta.amended_by] as const] : [],
+  ),
+);
+// The old and new version of an article score almost the same (within 0.06 in tests), while an
+// amendment that is not about the question scored about 0.2 lower than the old regulation.
+const AMENDMENT_MARGIN = 0.1;
+const AMENDMENT_LIMIT = 2; // passages added per amendment
+
 function excludedSources(question: string): string[] {
   const outOfContext = RESTRICTED.filter(([, pattern]) => !pattern.test(question));
   return [...NOT_IN_FORCE, ...outOfContext.map(([source]) => source)];
@@ -206,8 +217,33 @@ export async function searchChunks(
     }),
   );
 
-  return [...fused.values()]
+  const results = [...fused.values()]
     .sort((a, b) => b.rrf - a.rrf)
     .slice(0, limit)
     .map((item) => item.result);
+
+  // An old article must not be shown without the version that replaced it, so results from an
+  // amended regulation bring the matching passages of its amendment (beyond `limit`).
+  const amendments = new Map<string, number>(); // amendment -> lowest score to accept
+  for (const { source, score } of results) {
+    const amendment = AMENDED_BY.get(source);
+    if (!amendment || excluded.includes(amendment)) continue;
+    const minimum = score - AMENDMENT_MARGIN;
+    amendments.set(amendment, Math.max(minimum, amendments.get(amendment) ?? 0));
+  }
+  const added = await Promise.all(
+    [...amendments].map(async ([source, minimum]) => {
+      const rows = await sql`
+        SELECT id, source, citation, heading, page_start, page_end, content,
+               1 - (embedding <=> ${vector}::vector) AS score
+        FROM chunks
+        WHERE kind = 'content' AND source = ${source}
+        ORDER BY (embedding <=> ${vector}::vector) + 0
+        LIMIT ${AMENDMENT_LIMIT}
+      `;
+      return rows.map((row) => toResult(row, false)).filter((r) => r.score >= minimum);
+    }),
+  );
+  const shown = new Set(results.map((r) => r.id));
+  return [...results, ...added.flat().filter((r) => !shown.has(r.id))];
 }

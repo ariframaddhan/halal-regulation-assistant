@@ -180,7 +180,11 @@ def unwrap(text):
 
 def kind_of(text):
     # Lists of other regulations ("Mengingat ...") don't state rules themselves.
-    if text.count("Lembaran Negara") + text.count("Berita Negara") >= 2:
+    mentions = text.count("Lembaran Negara") + text.count("Berita Negara")
+    # One citation can mention both "Lembaran Negara" and "Tambahan Lembaran Negara". Outside
+    # the preamble that is an ordinary article that happens to cite a regulation.
+    citations = mentions - text.count("Tambahan Lembaran Negara")
+    if citations >= 2 or (mentions >= 2 and "Menimbang" in text):
         return "legal_basis"
     return "content"
 
