@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import { LANGUAGE_KEY, THEME_KEY } from "@/lib/preferences-script";
+import { LANGUAGE_KEY, SWITCHED_KEY, THEME_KEY } from "@/lib/preferences-script";
 
 // The visitor's language and theme, saved in this browser. Without a saved theme the site
 // follows the device (see globals.css); without a saved language it is in Indonesian.
@@ -8,6 +8,7 @@ export type Language = "id" | "en";
 type Theme = "light" | "dark";
 
 let language: Language | undefined; // read from storage on first use
+let switchedAt: number | undefined;
 let theme: Theme | null | undefined; // null: follow the device
 const listeners = new Set<() => void>();
 
@@ -30,6 +31,11 @@ function save(key: string, value: string) {
 function getLanguage(): Language {
   language ??= load(LANGUAGE_KEY) === "en" ? "en" : "id";
   return language;
+}
+
+function getSwitchedAt(): number {
+  switchedAt ??= Number(load(SWITCHED_KEY)) || 0;
+  return switchedAt;
 }
 
 function getTheme(): Theme | null {
@@ -58,6 +64,7 @@ function changed() {
 function onStorage({ key }: StorageEvent) {
   if (key !== null && key !== LANGUAGE_KEY && key !== THEME_KEY) return;
   language = undefined;
+  switchedAt = undefined;
   theme = undefined;
   changed();
 }
@@ -75,8 +82,15 @@ export function useLanguage(): Language {
   return useSyncExternalStore(subscribe, getLanguage, () => "id");
 }
 
+/** When the visitor last changed the language, in milliseconds; 0 if never. */
+export function useSwitchedAt(): number {
+  return useSyncExternalStore(subscribe, getSwitchedAt, () => 0);
+}
+
 export function setLanguage(next: Language) {
   language = next;
+  switchedAt = Date.now();
+  save(SWITCHED_KEY, String(switchedAt)); // before the language, which other tabs react to
   save(LANGUAGE_KEY, next);
   changed();
 }

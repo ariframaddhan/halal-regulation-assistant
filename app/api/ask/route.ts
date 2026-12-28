@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { getVisitor, saveHistory } from "@/lib/account";
 import { generateAnswer } from "@/lib/answer";
 import type { Language } from "@/lib/preferences";
+import { questionLanguage } from "@/lib/language";
 import { checkRateLimit, formatResetTime, refundGuest } from "@/lib/rate-limit";
 import { MIN_SCORE, RateLimitError, searchChunks, WEAK_SCORE } from "@/lib/search";
 import { translateQuestion } from "@/lib/translate";
@@ -56,6 +57,10 @@ export async function POST(request: Request) {
     );
   }
 
+  // The answer is in the language of the question. `language` is the site's: it is used for the
+  // error messages, and for a question like "SJPH" that could be in either.
+  const answerLanguage = questionLanguage(question) ?? language;
+
   let guestCharged = false;
   try {
     const visitor = await getVisitor();
@@ -93,7 +98,7 @@ export async function POST(request: Request) {
     };
 
     // The documents are in Indonesian, and so is the best question to search them with.
-    const query = language === "en" ? await translateQuestion(question) : question;
+    const query = answerLanguage === "en" ? await translateQuestion(question) : question;
     const found = await searchChunks(query, PASSAGES_FOR_ANSWER);
     const bestScore = Math.max(0, ...found.map((r) => r.score));
     const results = found.filter((r) => r.score >= MIN_SCORE || r.keyword);
@@ -105,7 +110,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ ...base, answer: null, results: [] });
     }
 
-    const generated = await generateAnswer(question, results, language);
+    const generated = await generateAnswer(question, results, answerLanguage);
     console.log(
       JSON.stringify({
         event: "answer",

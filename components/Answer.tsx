@@ -4,7 +4,7 @@ import { Fragment, type ReactNode } from "react";
 import Citation, { citationText, documentUrl, preview } from "@/components/Citation";
 import type { Entry, Result } from "@/lib/history";
 import { useLanguage } from "@/lib/preferences";
-import { useTranslation } from "@/lib/translations";
+import { useAnswerLanguage, useTranslation } from "@/lib/translations";
 
 const texts = {
   id: {
@@ -18,7 +18,7 @@ const texts = {
     newTab: "tab baru",
     page: "hlm.",
     translating: "Menerjemahkan...",
-    translated: "",
+    translated: "Diterjemahkan oleh AI. Hanya teks asli berbahasa Indonesia yang resmi.",
     translationFailed: "Sebagian teks tidak dapat diterjemahkan dan ditampilkan dalam bahasa aslinya.",
     original: "Teks asli",
   },
@@ -32,7 +32,7 @@ const texts = {
     openDocument: "Open document (in Indonesian)",
     newTab: "new tab",
     page: "p.",
-    translating: "Translating the passages into English...",
+    translating: "Translating...",
     translated: "Translated by AI. Only the original Indonesian text is official.",
     translationFailed: "Some text could not be translated and is shown in its original language.",
     original: "Original Indonesian text",
@@ -64,18 +64,21 @@ function withCitations(text: string, results: Result[]) {
   });
 }
 
-/** A finished answer and the passages it came from, in the visitor's language. */
+/** A finished answer and the passages it came from, in the language of the question. */
 export default function Answer({ entry }: { entry: Entry }) {
   const language = useLanguage();
   const t = texts[language];
-  const translation = useTranslation(entry, language);
+  const answerLanguage = useAnswerLanguage(entry);
+  const translation = useTranslation(entry, answerLanguage);
   const originals = entry.results ?? [];
   const results = originals.map((r) => ({ ...r, ...translation.passages[r.id] }));
   const note = translation.translating
     ? t.translating
     : translation.failed
       ? t.translationFailed
-      : t.translated;
+      : answerLanguage === "en"
+        ? t.translated
+        : "";
 
   return (
     <>
@@ -83,7 +86,7 @@ export default function Answer({ entry }: { entry: Entry }) {
         <p className="text-xs font-semibold uppercase tracking-wide text-brand-600 dark:text-brand-300">
           {t.answerLabel}
         </p>
-        <p className="mt-2 whitespace-pre-line">
+        <p className="mt-2 whitespace-pre-line" lang={answerLanguage}>
           {formatAnswer(translation.answer || entry.answer || t.noAnswer, results)}
         </p>
         {entry.answer && <p className="mt-3 text-xs text-zinc-500">{t.aiNote}</p>}

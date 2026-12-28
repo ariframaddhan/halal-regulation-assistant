@@ -13,6 +13,7 @@ import {
   useHistory,
   type Entry,
 } from "@/lib/history";
+import { questionLanguage } from "@/lib/language";
 import { useLanguage } from "@/lib/preferences";
 
 const texts = {
@@ -157,7 +158,7 @@ export default function Chat({ children }: { children: ReactNode }) {
 
                       {entry.status === "done" && results.length === 0 && (
                         <div className="mt-3 text-sm text-zinc-700 dark:text-zinc-300">
-                          <p>{t.none}</p>
+                          <p>{texts[questionLanguage(entry.question) ?? language].none}</p>
                         </div>
                       )}
 

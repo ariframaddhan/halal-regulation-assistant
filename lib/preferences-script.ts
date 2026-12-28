@@ -1,6 +1,7 @@
 // Kept apart from lib/preferences.ts, because the root layout (a server component) needs these.
 
 export const LANGUAGE_KEY = "bahasa";
+export const SWITCHED_KEY = "bahasa-diganti"; // when the language was last changed
 export const THEME_KEY = "tema";
 
 /** Runs in <head>, so a saved theme and language are on <html> before anything is painted. */

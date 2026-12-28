@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import type { Entry } from "@/lib/history";
 import { languageOf } from "@/lib/language";
-import type { Language } from "@/lib/preferences";
+import { useLanguage, useSwitchedAt, type Language } from "@/lib/preferences";
 
 type PassageText = { title: string; heading: string | null; content: string };
 type Translation = { answer: string | null; passages: Record<string, PassageText> };
@@ -20,9 +20,17 @@ async function request(body: object): Promise<Translation> {
 }
 
 /**
- * The parts of a finished answer that are not in the visitor's language, translated. The
- * passages are always Indonesian; the answer is in the language used when it was asked.
+ * The language to show an answer and its passages in: that of the answer, which follows the
+ * question. Changing the site's language also changes the answers that were already there.
  */
+export function useAnswerLanguage(entry: Entry): Language {
+  const language = useLanguage();
+  const switchedAt = useSwitchedAt();
+  if (!entry.answer || entry.askedAt < switchedAt) return language;
+  return languageOf(entry.answer);
+}
+
+/** The parts of a finished answer that are not in `language`, translated. */
 export function useTranslation(entry: Entry, language: Language) {
   const answer = entry.answer && languageOf(entry.answer) !== language ? entry.answer : null;
   const ids = language === "en" ? (entry.results ?? []).map((r) => r.id) : [];
