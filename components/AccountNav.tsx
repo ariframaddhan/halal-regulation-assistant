@@ -2,19 +2,31 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import PreferenceButtons from "@/components/PreferenceButtons";
 import { authClient } from "@/lib/auth/client";
+import { useLanguage } from "@/lib/preferences";
 
-const t = {
-  label: "Akun",
-  login: "Masuk",
-  register: "Daftar",
-  logout: "Keluar",
-  employee: "Pegawai BPJPH",
-  logoutFailed: "Gagal keluar. Silakan coba lagi.",
+const texts = {
+  id: {
+    label: "Akun",
+    login: "Masuk",
+    register: "Daftar",
+    logout: "Keluar",
+    employee: "Pegawai BPJPH",
+    logoutFailed: "Gagal keluar. Silakan coba lagi.",
+  },
+  en: {
+    label: "Account",
+    login: "Log in",
+    register: "Sign up",
+    logout: "Log out",
+    employee: "BPJPH employee",
+    logoutFailed: "Could not log out. Please try again.",
+  },
 };
 
 const button =
-  "rounded-lg px-3 py-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+  "rounded-lg px-3 py-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 const outlined = `${button} border border-zinc-300 hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-900`;
 
 type Props = {
@@ -23,8 +35,9 @@ type Props = {
   isEmployee: boolean;
 };
 
-/** The bar at the top right: log in and register, or who is logged in. */
+/** The bar at the top right: log in and register or who is logged in, then language and theme. */
 export default function AccountNav({ user, isPending, isEmployee }: Props) {
+  const t = texts[useLanguage()];
   const [leaving, setLeaving] = useState(false);
 
   async function logout() {
@@ -53,7 +66,7 @@ export default function AccountNav({ user, isPending, isEmployee }: Props) {
             <Link href="/masuk" className={outlined}>
               {t.login}
             </Link>
-            <Link href="/daftar" className={`${button} bg-blue-600 text-white hover:bg-blue-700`}>
+            <Link href="/daftar" className={`${button} bg-brand-600 text-white hover:bg-brand-700`}>
               {t.register}
             </Link>
           </>
@@ -61,7 +74,7 @@ export default function AccountNav({ user, isPending, isEmployee }: Props) {
         {user && (
           <>
             {isEmployee && (
-              <span className="shrink-0 rounded-full bg-blue-50 px-2.5 py-1 text-xs text-blue-700 dark:bg-blue-950 dark:text-blue-300">
+              <span className="hidden shrink-0 rounded-full bg-brand-50 px-2.5 py-1 text-xs text-brand-600 dark:bg-brand-950 sm:inline dark:text-brand-300">
                 {t.employee}
               </span>
             )}
@@ -73,6 +86,7 @@ export default function AccountNav({ user, isPending, isEmployee }: Props) {
             </button>
           </>
         )}
+        <PreferenceButtons />
       </nav>
     </header>
   );

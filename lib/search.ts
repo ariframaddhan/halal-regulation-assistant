@@ -77,6 +77,11 @@ const STOPWORDS = new Set([
   "mengapa", "kenapa", "yang", "dan", "atau", "untuk", "dengan", "dari", "pada",
   "dalam", "adalah", "itu", "ini", "saya", "bisa", "boleh", "diperbolehkan",
   "harus", "wajib", "tentang", "oleh", "akan", "ada", "tidak", "apa saja",
+  // English is rare in the documents, so without these every English question matches by keyword.
+  "the", "and", "for", "are", "was", "with", "what", "who", "how", "when", "where", "which",
+  "why", "can", "does", "did", "has", "have", "must", "should", "will", "that", "this", "these",
+  "from", "any", "all", "not", "about", "there", "their", "they", "you", "your", "long", "much",
+  "many", "need", "get", "best", "world", "into", "under", "between", "also", "may", "its",
 ]);
 
 function extractTerms(question: string): string[] {

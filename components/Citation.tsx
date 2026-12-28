@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { useLanguage } from "@/lib/preferences";
 
 export type CitedPassage = {
   source: string;
@@ -10,6 +11,11 @@ export type CitedPassage = {
   citation: string;
   pageStart: number | null;
   content: string;
+};
+
+const texts = {
+  id: { source: "Sumber", newTab: "tab baru" },
+  en: { source: "Source", newTab: "new tab" },
 };
 
 const CARD_WIDTH = 320;
@@ -28,6 +34,8 @@ export function documentUrl(passage: CitedPassage) {
 
 /** A superscript number that opens the cited page and previews the document on hover or focus. */
 export default function Citation({ number, passage }: { number: number; passage: CitedPassage }) {
+  const language = useLanguage();
+  const t = texts[language];
   // Horizontal shift that keeps the card inside the window; null while the card is closed.
   const [shift, setShift] = useState<number | null>(null);
   const [imageFailed, setImageFailed] = useState(false);
@@ -45,8 +53,8 @@ export default function Citation({ number, passage }: { number: number; passage:
         href={documentUrl(passage)}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`Sumber ${number}: ${passage.citation} (tab baru)`}
-        className="relative px-0.5 font-semibold text-blue-700 hover:underline dark:text-blue-300"
+        aria-label={`${t.source} ${number}: ${passage.citation} (${t.newTab})`}
+        className="relative px-0.5 font-semibold text-brand-600 hover:underline dark:text-brand-300"
         onMouseEnter={(e) => open(e.currentTarget)}
         onMouseLeave={() => setShift(null)}
         onFocus={(e) => open(e.currentTarget)}
@@ -83,7 +91,9 @@ export default function Citation({ number, passage }: { number: number; passage:
                 </span>
                 {passage.statusNote && (
                   <span className="mt-1 block font-medium text-amber-700 dark:text-amber-400">
-                    {passage.statusNote}
+                    {language === "en"
+                      ? passage.statusNote.replace(/^Diubah dengan/, "Amended by")
+                      : passage.statusNote}
                   </span>
                 )}
                 <span className="mt-1 line-clamp-3">{preview(passage.content, 160)}</span>

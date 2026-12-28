@@ -3,24 +3,41 @@
 import { useEffect, useState } from "react";
 import SiteLogo from "@/components/SiteLogo";
 import { clearHistory, removeEntry, type Entry } from "@/lib/history";
+import { useLanguage } from "@/lib/preferences";
 
-const t = {
-  label: "Riwayat pertanyaan",
-  open: "Buka riwayat pertanyaan",
-  close: "Tutup riwayat pertanyaan",
-  newQuestion: "Pertanyaan baru",
-  recent: "Pertanyaan terbaru",
-  empty: "Belum ada pertanyaan.",
-  remove: "Hapus pertanyaan",
-  clear: "Hapus semua",
-  confirmClear: "Hapus semua riwayat pertanyaan?",
-  deleteFailed: "Riwayat gagal dihapus. Silakan coba lagi.",
-  guestNote: "Riwayat hanya tersimpan di browser ini.",
-  accountNote: "Riwayat tersimpan di akun Anda.",
+const texts = {
+  id: {
+    label: "Riwayat pertanyaan",
+    open: "Buka riwayat pertanyaan",
+    close: "Tutup riwayat pertanyaan",
+    newQuestion: "Pertanyaan baru",
+    recent: "Pertanyaan terbaru",
+    empty: "Belum ada pertanyaan.",
+    remove: "Hapus pertanyaan",
+    clear: "Hapus semua",
+    confirmClear: "Hapus semua riwayat pertanyaan?",
+    deleteFailed: "Riwayat gagal dihapus. Silakan coba lagi.",
+    guestNote: "Riwayat hanya tersimpan di browser ini.",
+    accountNote: "Riwayat tersimpan di akun Anda.",
+  },
+  en: {
+    label: "Question history",
+    open: "Open question history",
+    close: "Close question history",
+    newQuestion: "New question",
+    recent: "Recent questions",
+    empty: "No questions yet.",
+    remove: "Delete question",
+    clear: "Delete all",
+    confirmClear: "Delete all your question history?",
+    deleteFailed: "Could not delete the history. Please try again.",
+    guestNote: "History is only saved in this browser.",
+    accountNote: "History is saved in your account.",
+  },
 };
 
 const focusRing =
-  "focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600";
+  "focus:outline-none focus-visible:ring-2 focus-visible:ring-focus";
 
 function Icon({ path }: { path: string }) {
   return (
@@ -39,10 +56,6 @@ function Icon({ path }: { path: string }) {
   );
 }
 
-async function orWarn(deleted: Promise<boolean>) {
-  if (!(await deleted)) window.alert(t.deleteFailed);
-}
-
 type Props = {
   entries: Entry[];
   loggedIn: boolean;
@@ -53,7 +66,12 @@ type Props = {
 
 /** Recent questions: a fixed column on wide screens, a drawer behind a menu button on phones. */
 export default function Sidebar({ entries, loggedIn, selectedId, onSelect, onNew }: Props) {
+  const t = texts[useLanguage()];
   const [open, setOpen] = useState(false);
+
+  async function orWarn(deleted: Promise<boolean>) {
+    if (!(await deleted)) window.alert(t.deleteFailed);
+  }
 
   useEffect(() => {
     if (!open) return;

@@ -7,7 +7,7 @@ export default function SiteLogo({ onClick }: { onClick?: () => void }) {
     <Link
       href="/"
       onClick={onClick}
-      className="flex items-center gap-3 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+      className="flex items-center gap-3 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
     >
       {/* Purple on light backgrounds, white on dark ones. The site name follows, so no alt text. */}
       <Image

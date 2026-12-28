@@ -2,6 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { NextResponse } from "next/server";
 import { getVisitor, saveHistory } from "@/lib/account";
 import { generateAnswer } from "@/lib/answer";
+import type { Language } from "@/lib/preferences";
 import { checkRateLimit, formatResetTime, refundGuest } from "@/lib/rate-limit";
 import { MIN_SCORE, RateLimitError, searchChunks, WEAK_SCORE } from "@/lib/search";
 
@@ -10,22 +11,46 @@ export const maxDuration = 30;
 const PASSAGES_FOR_ANSWER = 6;
 const ID = /^[\w-]{1,40}$/; // ids made by the browser, see lib/history.ts
 
+const messages = {
+  id: {
+    invalid: "Permintaan tidak valid.",
+    length: "Pertanyaan harus 3 sampai 500 karakter.",
+    guestLimit: (time: string) =>
+      `Tanpa akun, Anda hanya dapat mengajukan 1 pertanyaan per hari. Masuk atau daftar untuk bertanya lagi, atau kembali pada ${time}.`,
+    limit: (time: string) => `Terlalu banyak pertanyaan. Coba lagi pada ${time}.`,
+    busy: "Layanan sedang sibuk. Coba lagi dalam satu menit.",
+    failed: "Terjadi kesalahan. Silakan coba lagi.",
+  },
+  en: {
+    invalid: "Invalid request.",
+    length: "The question must be 3 to 500 characters long.",
+    guestLimit: (time: string) =>
+      `Without an account you can ask 1 question a day. Log in or sign up to ask more, or come back on ${time}.`,
+    limit: (time: string) => `Too many questions. Try again on ${time}.`,
+    busy: "The service is busy. Try again in a minute.",
+    failed: "Something went wrong. Please try again.",
+  },
+};
+
 export async function POST(request: Request) {
   let question = "";
   let id = "";
   let chatId = "";
+  let language: Language = "id";
   try {
     const body = await request.json();
     question = String(body.question ?? "").trim();
     id = String(body.id ?? "");
     chatId = String(body.chatId ?? "");
+    if (body.language === "en") language = "en";
   } catch {
-    return NextResponse.json({ error: "Permintaan tidak valid." }, { status: 400 });
+    return NextResponse.json({ error: messages[language].invalid }, { status: 400 });
   }
 
+  const t = messages[language];
   if (question.length < 3 || question.length > 500) {
     return NextResponse.json(
-      { error: "Pertanyaan harus 3 sampai 500 karakter." },
+      { error: t.length },
       { status: 400 },
     );
   }
@@ -41,7 +66,7 @@ export async function POST(request: Request) {
     if (!limit.ok && visitor.tier === "guest" && !limit.global) {
       return NextResponse.json(
         {
-          error: `Tanpa akun, Anda hanya dapat mengajukan 1 pertanyaan per hari. Masuk atau daftar untuk bertanya lagi, atau kembali pada ${formatResetTime(limit.retryAfter)}.`,
+          error: t.guestLimit(formatResetTime(limit.retryAfter, language)),
           needsAccount: true,
         },
         { status: 429, headers: { "Retry-After": String(limit.retryAfter) } },
@@ -49,7 +74,7 @@ export async function POST(request: Request) {
     }
     if (!limit.ok) {
       return NextResponse.json(
-        { error: `Terlalu banyak pertanyaan. Coba lagi pada ${formatResetTime(limit.retryAfter)}.` },
+        { error: t.limit(formatResetTime(limit.retryAfter, language)) },
         { status: 429, headers: { "Retry-After": String(limit.retryAfter) } },
       );
     }
@@ -77,7 +102,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ ...base, answer: null, results: [] });
     }
 
-    const generated = await generateAnswer(question, results);
+    const generated = await generateAnswer(question, results, language);
     console.log(
       JSON.stringify({
         event: "answer",
@@ -104,13 +129,13 @@ export async function POST(request: Request) {
       (error instanceof Anthropic.APIError && error.status === 429);
     if (busy) {
       return NextResponse.json(
-        { error: "Layanan sedang sibuk. Coba lagi dalam satu menit." },
+        { error: t.busy },
         { status: 429 },
       );
     }
     console.error(error);
     return NextResponse.json(
-      { error: "Terjadi kesalahan. Silakan coba lagi." },
+      { error: t.failed },
       { status: 500 },
     );
   }

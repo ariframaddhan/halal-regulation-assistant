@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A retrieval-augmented Q&A site ("Asisten Regulasi Halal") over BPJPH halal-certification decisions. All user-facing text, API error messages and the answer prompt are in Indonesian; code and comments are in English. Answers must come only from the indexed documents, with citations.
+A retrieval-augmented Q&A site ("Asisten Regulasi Halal") over BPJPH halal-certification decisions. The site is in Indonesian by default, with an English version; the answer prompt is in Indonesian, and code and comments are in English. Answers must come only from the indexed documents, with citations.
 
 ## Commands
 
@@ -59,7 +59,9 @@ node --env-file=.env.local scripts/accounts.mjs add <email>       # BPJPH employ
 
 **Rate limiting (`lib/rate-limit.ts`)** keeps per-visitor (hashed IP) and global daily counters in Postgres, with separate limits for the `search`, `ask` (logged in, counted per user) and `guest` (1 question a day per IP) scopes. Employees skip the check.
 
-**Accounts** use managed Neon Auth (`lib/auth/`, users in the `neon_auth` schema). `getVisitor` in `lib/account.ts` decides the tier: guest, user, or employee (verified email listed in `employees`). `/api/ask` saves answers of logged-in visitors to `question_history`; guests keep theirs in localStorage (`lib/history.ts`). The browser auth client throws on refused requests instead of returning `error`; see `call` in `components/AuthForm.tsx`.
+**Accounts** use managed Neon Auth (`lib/auth/`, users in the `neon_auth` schema). `getVisitor` in `lib/account.ts` decides the tier: guest, user, or employee (verified email listed in `employees`). `/api/ask` saves answers of logged-in visitors to `question_history`; guests keep theirs in localStorage (`lib/history.ts`). The browser auth client throws on refused requests instead of returning `error`; see `call` in `components/AuthForm.tsx`. Google sign-in returns to `/` with a one-time verifier in the URL, which `useSession` exchanges for the session; failures return to `/masuk?error=...`. Every deployed origin must be a trusted domain in Neon Auth (`neon neon-auth domain add`).
+
+**Language and theme** are saved in localStorage (`lib/preferences.ts`) and put on `<html>` before the first paint by the script in `lib/preferences-script.ts`. Each component holds its own `id` and `en` texts, so add both. `/api/ask` takes `language` for its error messages and the answer. The `dark:` variant is redefined in `globals.css`: it follows `data-theme`, or the device when that is not set.
 
 ## Things to know before changing code
 

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Chat from "@/components/Chat";
+import Tagline from "@/components/Tagline";
 
 export default function Home() {
   return (
@@ -22,9 +23,7 @@ export default function Home() {
         className="mx-auto mb-6 hidden h-32 w-auto dark:block"
       />
       <h1 className="text-center text-3xl font-bold">Halal Regulation Assistant</h1>
-      <p className="mt-2 text-center text-zinc-600 dark:text-zinc-400">
-        Cari ketentuan sertifikasi halal lengkap dengan sumber dan halamannya.
-      </p>
+      <Tagline />
     </Chat>
   );
 }

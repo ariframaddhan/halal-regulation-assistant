@@ -14,22 +14,46 @@ import {
   type Entry,
   type Result,
 } from "@/lib/history";
+import { useLanguage } from "@/lib/preferences";
 
-const t = {
-  placeholder: "Tulis pertanyaan tentang sertifikasi halal...",
-  send: "Tanya",
-  searching: "Mencari dan menyusun jawaban...",
-  none: "Tidak ditemukan ketentuan yang relevan di dokumen yang tersedia. Coba ubah kata kunci pertanyaan Anda.",
-  noAnswer:
-    "Dokumen yang tersedia tidak menjawab pertanyaan ini secara langsung. Kutipan terkait ditampilkan di bawah.",
-  answerLabel: "Jawaban",
-  aiNote: "Jawaban dibuat otomatis oleh AI dari kutipan di bawah. Periksa sumbernya.",
-  sources: "Sumber",
-  related: "Kutipan terkait",
-  openDocument: "Buka dokumen",
-  newTab: "tab baru",
-  login: "Masuk",
-  register: "Daftar",
+const texts = {
+  id: {
+    placeholder: "Tulis pertanyaan tentang sertifikasi halal...",
+    send: "Tanya",
+    searching: "Mencari dan menyusun jawaban...",
+    none: "Tidak ditemukan ketentuan yang relevan di dokumen yang tersedia. Coba ubah kata kunci pertanyaan Anda.",
+    noAnswer:
+      "Dokumen yang tersedia tidak menjawab pertanyaan ini secara langsung. Kutipan terkait ditampilkan di bawah.",
+    answerLabel: "Jawaban",
+    aiNote: "Jawaban dibuat otomatis oleh AI dari kutipan di bawah. Periksa sumbernya.",
+    sources: "Sumber",
+    related: "Kutipan terkait",
+    openDocument: "Buka dokumen",
+    newTab: "tab baru",
+    login: "Masuk",
+    register: "Daftar",
+    page: "hlm.",
+    failed: "Terjadi kesalahan.",
+    offline: "Tidak dapat terhubung ke server.",
+  },
+  en: {
+    placeholder: "Ask a question about halal certification...",
+    send: "Ask",
+    searching: "Searching and writing an answer...",
+    none: "No relevant rules were found in the available documents. Try different keywords.",
+    noAnswer: "The available documents do not answer this question directly. Related passages are shown below.",
+    answerLabel: "Answer",
+    aiNote: "This answer was written by AI from the passages below, which are in Indonesian. Check the sources.",
+    sources: "Sources",
+    related: "Related passages",
+    openDocument: "Open document",
+    newTab: "new tab",
+    login: "Log in",
+    register: "Sign up",
+    page: "p.",
+    failed: "Something went wrong.",
+    offline: "Could not reach the server.",
+  },
 };
 
 
@@ -60,6 +84,8 @@ function withCitations(text: string, results: Result[]) {
 
 /** The whole page: recent questions on the left, the open chat on the right. */
 export default function Chat({ children }: { children: ReactNode }) {
+  const language = useLanguage();
+  const t = texts[language];
   const { data: session, isPending } = authClient.useSession();
   const user = session?.user ?? null;
   const userId = user?.id ?? null;
@@ -109,13 +135,13 @@ export default function Chat({ children }: { children: ReactNode }) {
       const response = await fetch("/api/ask", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question: q, id: entry.id, chatId: entry.chatId }),
+        body: JSON.stringify({ question: q, id: entry.id, chatId: entry.chatId, language }),
       });
       const data = await response.json();
       if (!response.ok) {
         updateEntry(entry.id, {
           status: "error",
-          message: data.error ?? "Terjadi kesalahan.",
+          message: data.error ?? t.failed,
           needsAccount: data.needsAccount,
         });
         return;
@@ -126,7 +152,7 @@ export default function Chat({ children }: { children: ReactNode }) {
         results: data.results,
       });
     } catch {
-      updateEntry(entry.id, { status: "error", message: "Tidak dapat terhubung ke server." });
+      updateEntry(entry.id, { status: "error", message: t.offline });
     }
   }
 
@@ -153,7 +179,7 @@ export default function Chat({ children }: { children: ReactNode }) {
                   const results = entry.results ?? [];
                   return (
                     <section key={entry.id} id={`q-${entry.id}`} className="scroll-mt-20 last:min-h-[calc(100dvh-13.5rem)]">
-                      <p className="rounded-lg bg-blue-600 px-4 py-3 text-white">{entry.question}</p>
+                      <p className="rounded-lg bg-brand-600 px-4 py-3 text-white">{entry.question}</p>
 
                       {entry.status === "loading" && (
                         <p className="mt-3 text-sm text-zinc-500">{t.searching}</p>
@@ -166,7 +192,7 @@ export default function Chat({ children }: { children: ReactNode }) {
                           <Link href="/masuk" className="rounded-lg border border-zinc-300 px-3 py-1.5 hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-900">
                             {t.login}
                           </Link>
-                          <Link href="/daftar" className="rounded-lg bg-blue-600 px-3 py-1.5 text-white hover:bg-blue-700">
+                          <Link href="/daftar" className="rounded-lg bg-brand-600 px-3 py-1.5 text-white hover:bg-brand-700">
                             {t.register}
                           </Link>
                         </p>
@@ -180,8 +206,8 @@ export default function Chat({ children }: { children: ReactNode }) {
 
                       {entry.status === "done" && results.length > 0 && (
                         <>
-                          <div className="mt-3 rounded-xl border border-blue-200 bg-blue-50 p-4 dark:border-blue-900 dark:bg-blue-950/40">
-                            <p className="text-xs font-semibold uppercase tracking-wide text-blue-700 dark:text-blue-300">
+                          <div className="mt-3 rounded-xl border border-brand-200 bg-brand-50 p-4 dark:border-brand-900 dark:bg-brand-950/40">
+                            <p className="text-xs font-semibold uppercase tracking-wide text-brand-600 dark:text-brand-300">
                               {t.answerLabel}
                             </p>
                             <p className="mt-2 whitespace-pre-line">{formatAnswer(entry.answer || t.noAnswer, results)}</p>
@@ -219,10 +245,10 @@ export default function Chat({ children }: { children: ReactNode }) {
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   aria-label={`${t.openDocument}: ${r.citation} (${t.newTab})`}
-                                  className="mt-3 inline-block text-sm font-medium text-blue-700 hover:underline dark:text-blue-300"
+                                  className="mt-3 inline-block text-sm font-medium text-brand-600 hover:underline dark:text-brand-300"
                                 >
                                   {t.openDocument}
-                                  {r.pageStart ? ` (hlm. ${r.pageStart})` : ""}
+                                  {r.pageStart ? ` (${t.page} ${r.pageStart})` : ""}
                                 </a>
                               </li>
                             ))}
@@ -260,14 +286,14 @@ export default function Chat({ children }: { children: ReactNode }) {
               placeholder={t.placeholder}
               maxLength={500}
               aria-label={t.placeholder}
-              className="block field-sizing-content max-h-40 min-h-18 w-full resize-none rounded-2xl border border-zinc-300 bg-transparent py-3 pr-16 pl-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:border-zinc-700"
+              className="block field-sizing-content max-h-40 min-h-18 w-full resize-none rounded-2xl border border-zinc-300 bg-transparent py-3 pr-16 pl-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus dark:border-zinc-700"
             />
             <button
               type="submit"
               disabled={busy || question.trim().length < 3}
               aria-label={busy ? t.searching : t.send}
               title={busy ? t.searching : t.send}
-              className="absolute right-3 bottom-7 flex size-10 items-center justify-center rounded-full bg-blue-600 text-white hover:bg-blue-700 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:outline-none disabled:opacity-50"
+              className="absolute right-3 bottom-7 flex size-10 items-center justify-center rounded-full bg-brand-600 text-white hover:bg-brand-700 focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:outline-none disabled:opacity-50"
             >
               <svg
                 aria-hidden="true"

@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { neon, type NeonQueryFunction } from "@neondatabase/serverless";
+import type { Language } from "@/lib/preferences";
 
 type Limit = { name: string; windowSeconds: number; max: number };
 type Scope = "search" | "ask" | "guest";
@@ -68,8 +69,8 @@ function secondsLeft(windowSeconds: number) {
 
 // The moment the limit resets, in Jakarta time whatever the server's time zone,
 // e.g. "26 Desember 2026 pukul 07.00 WIB".
-export function formatResetTime(retryAfter: number): string {
-  const formatted = new Intl.DateTimeFormat("id-ID", {
+export function formatResetTime(retryAfter: number, language: Language = "id"): string {
+  const formatted = new Intl.DateTimeFormat(language === "en" ? "en-GB" : "id-ID", {
     dateStyle: "long",
     timeStyle: "short",
     timeZone: "Asia/Jakarta",
