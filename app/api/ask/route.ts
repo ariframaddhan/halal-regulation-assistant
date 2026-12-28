@@ -5,6 +5,7 @@ import { generateAnswer } from "@/lib/answer";
 import type { Language } from "@/lib/preferences";
 import { checkRateLimit, formatResetTime, refundGuest } from "@/lib/rate-limit";
 import { MIN_SCORE, RateLimitError, searchChunks, WEAK_SCORE } from "@/lib/search";
+import { translateQuestion } from "@/lib/translate";
 
 export const maxDuration = 30;
 
@@ -91,7 +92,9 @@ export async function POST(request: Request) {
       }
     };
 
-    const found = await searchChunks(question, PASSAGES_FOR_ANSWER);
+    // The documents are in Indonesian, and so is the best question to search them with.
+    const query = language === "en" ? await translateQuestion(question) : question;
+    const found = await searchChunks(query, PASSAGES_FOR_ANSWER);
     const bestScore = Math.max(0, ...found.map((r) => r.score));
     const results = found.filter((r) => r.score >= MIN_SCORE || r.keyword);
     const base = { bestScore, minScore: MIN_SCORE, weakScore: WEAK_SCORE };

@@ -63,6 +63,8 @@ node --env-file=.env.local scripts/accounts.mjs add <email>       # BPJPH employ
 
 **Language and theme** are saved in localStorage (`lib/preferences.ts`) and put on `<html>` before the first paint by the script in `lib/preferences-script.ts`. Each component holds its own `id` and `en` texts, so add both. `/api/ask` takes `language` for its error messages and the answer. The `dark:` variant is redefined in `globals.css`: it follows `data-theme`, or the device when that is not set.
 
+**English content** (`lib/translate.ts`, model override `TRANSLATE_MODEL`): in English mode `/api/ask` translates the question into Indonesian before searching, and `components/Answer.tsx` asks `/api/translate` for the passages and for answers written in the other language. Passages are read from the database by ID and cached with `unstable_cache` until their text changes; raise the version in its key after changing the prompt. Failed passages are shown in Indonesian. The original text always stays available next to a translation.
+
 ## Things to know before changing code
 
 - **Some of the database schema is not in the repo.** `embed.py` creates `chunks` without the `tsv` column that `lib/search.ts` queries, and nothing creates the `rate_limits` table (it needs a unique constraint on `(key, window_start)`). A fresh database needs both added by hand. `embed.py` doesn't write `tsv`, so it has to be populated by the database.

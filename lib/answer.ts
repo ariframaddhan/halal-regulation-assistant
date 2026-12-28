@@ -20,7 +20,7 @@ export const NOT_FOUND = "TIDAK_DITEMUKAN";
 
 const LANGUAGE_RULE: Record<Language, string> = {
   id: "Tulis dalam bahasa Indonesia",
-  en: "Tulis dalam bahasa Inggris, apa pun bahasa pertanyaannya. Terjemahkan isi kutipan dengan setia, biarkan nama dan nomor peraturan dalam bahasa Indonesia, dan sertakan istilah resmi Indonesia dalam tanda kurung saat pertama kali disebut, misalnya halal supervisor (Penyelia Halal). Jawaban harus",
+  en: "Tulis dalam bahasa Inggris, apa pun bahasa pertanyaannya. Terjemahkan isi kutipan dengan setia, tulis Pasal, ayat dan huruf sebagai Article, paragraph dan point, biarkan nama dan nomor peraturan dalam bahasa Indonesia, dan sertakan istilah resmi Indonesia dalam tanda kurung saat pertama kali disebut, misalnya halal supervisor (Penyelia Halal). Jawaban harus",
 };
 
 const systemPrompt = (language: Language) => `Anda adalah asisten informasi regulasi sertifikasi halal di Indonesia.

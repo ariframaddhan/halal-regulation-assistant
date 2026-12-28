@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { useLanguage } from "@/lib/preferences";
+import { useLanguage, type Language } from "@/lib/preferences";
 
 export type CitedPassage = {
   source: string;
@@ -24,6 +24,11 @@ const EDGE = 16; // space kept between the card and the side of the window
 export function preview(text: string, length = 220) {
   const flat = text.replace(/\s+/g, " ");
   return flat.length > length ? `${flat.slice(0, length)}...` : flat;
+}
+
+/** The page abbreviation is Indonesian in the database: "PP 42/2024, hlm. 33". */
+export function citationText(citation: string, language: Language) {
+  return language === "en" ? citation.replace(/\bhlm\./g, "p.") : citation;
 }
 
 export function documentUrl(passage: CitedPassage) {
@@ -53,7 +58,7 @@ export default function Citation({ number, passage }: { number: number; passage:
         href={documentUrl(passage)}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`${t.source} ${number}: ${passage.citation} (${t.newTab})`}
+        aria-label={`${t.source} ${number}: ${citationText(passage.citation, language)} (${t.newTab})`}
         className="relative px-0.5 font-semibold text-brand-600 hover:underline dark:text-brand-300"
         onMouseEnter={(e) => open(e.currentTarget)}
         onMouseLeave={() => setShift(null)}
@@ -84,7 +89,7 @@ export default function Citation({ number, passage }: { number: number; passage:
               )}
               <span className="block p-3">
                 <span className="block">
-                  {passage.citation}
+                  {citationText(passage.citation, language)}
                 </span>
                 <span className="mt-1 line-clamp-3 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
                   {passage.title}

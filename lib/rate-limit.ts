@@ -3,7 +3,7 @@ import { neon, type NeonQueryFunction } from "@neondatabase/serverless";
 import type { Language } from "@/lib/preferences";
 
 type Limit = { name: string; windowSeconds: number; max: number };
-type Scope = "search" | "ask" | "guest";
+type Scope = "search" | "ask" | "guest" | "translate";
 
 // Edit these numbers to taste. "guest" is asking without an account, "ask" is asking with one.
 // BPJPH employees are not limited: /api/ask doesn't check them at all.
@@ -29,6 +29,15 @@ const LIMITS: Record<Scope, { perVisitor: Limit[]; globalPerDay: number; globalK
     ],
     globalPerDay: 300,
     globalKey: "ask",
+  },
+  // One request translates everything under one question.
+  translate: {
+    perVisitor: [
+      { name: "minute", windowSeconds: 60, max: 20 },
+      { name: "day", windowSeconds: 86400, max: 100 },
+    ],
+    globalPerDay: 1000,
+    globalKey: "translate",
   },
 };
 
