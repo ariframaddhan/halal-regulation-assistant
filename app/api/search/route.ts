@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { checkRateLimit, formatResetTime } from "@/lib/rate-limit";
 import { MIN_SCORE, RateLimitError, searchChunks } from "@/lib/search";
+import { metered, SpendCapError } from "@/lib/usage";
 
 export async function POST(request: Request) {
   let question = "";
@@ -27,9 +28,15 @@ export async function POST(request: Request) {
       );
     }
 
-    const results = await searchChunks(question);
+    const results = await metered("search", () => searchChunks(question));
     return NextResponse.json({ results, minScore: MIN_SCORE });
   } catch (error) {
+    if (error instanceof SpendCapError) {
+      return NextResponse.json(
+        { error: `Batas pemakaian situs ini sudah tercapai. Coba lagi pada ${formatResetTime(error.retryAfter)}.` },
+        { status: 503, headers: { "Retry-After": String(error.retryAfter) } },
+      );
+    }
     if (error instanceof RateLimitError) {
       return NextResponse.json(
         { error: "Layanan sedang sibuk. Coba lagi dalam satu menit." },

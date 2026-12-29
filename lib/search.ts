@@ -2,6 +2,7 @@ import { neon, type NeonQueryFunction } from "@neondatabase/serverless";
 import glossary from "@/data/glossary.json";
 import restrictedSources from "@/data/restricted_sources.json";
 import sources from "@/data/sources.json";
+import { meter } from "@/lib/usage";
 
 export type SearchResult = {
   id: string;
@@ -66,6 +67,19 @@ const AMENDED_BY = new Map(
 const AMENDMENT_MARGIN = 0.1;
 const AMENDMENT_LIMIT = 2; // passages added per amendment
 
+// Terms with a legal definition that can decide a case, e.g. an LHLN certifies only "di negara
+// setempat". BPJPH and MUI are left out: their definitions only say which institution they are.
+const DEFINED_TERMS = Object.entries(GLOSSARY)
+  .filter(([acronym]) => acronym !== "BPJPH" && acronym !== "MUI")
+  .map(([acronym, meaning]) => ({
+    acronym,
+    asked: new RegExp(`\\b(?:${acronym}|${meaning})\\b`, "i"),
+  }));
+const DEFINITION_LIMIT = 2; // definitions added per question
+
+const definitionPattern = (acronym: string) =>
+  `selanjutnya\\s+(disingkat|disebut)\\s+${acronym}\\s+adalah`;
+
 function excludedSources(question: string): string[] {
   const outOfContext = RESTRICTED.filter(([, pattern]) => !pattern.test(question));
   return [...NOT_IN_FORCE, ...outOfContext.map(([source]) => source)];
@@ -94,6 +108,7 @@ function extractTerms(question: string): string[] {
 async function embedQuery(question: string): Promise<number[]> {
   const key = process.env.VOYAGE_API_KEY;
   if (!key) throw new Error("VOYAGE_API_KEY is not set");
+  await meter().allowSpending();
 
   const baseUrl = process.env.VOYAGE_BASE_URL ?? "https://ai.mongodb.com/v1";
   const response = await fetch(`${baseUrl}/embeddings`, {
@@ -118,6 +133,7 @@ async function embedQuery(question: string): Promise<number[]> {
   }
 
   const json = await response.json();
+  meter().add(MODEL, json.usage?.total_tokens ?? 0);
   return json.data[0].embedding as number[];
 }
 
@@ -256,6 +272,30 @@ export async function searchChunks(
       return rows.map((row) => toResult(row, false)).filter((r) => r.score >= minimum);
     }),
   );
-  const shown = new Set(results.map((r) => r.id));
-  return [...results, ...added.flat().filter((r) => !shown.has(r.id))];
+
+  // The definition of a term in the question often scores too low to be found by the search, but
+  // the answer may depend on it. Many regulations repeat it: take the one closest to the question.
+  const definitions = await Promise.all(
+    DEFINED_TERMS.filter(({ asked }) => asked.test(question))
+      .map(({ acronym }) => definitionPattern(acronym))
+      .filter((pattern) => !results.some((r) => new RegExp(pattern, "i").test(r.content)))
+      .slice(0, DEFINITION_LIMIT)
+      .map(async (pattern) => {
+        const rows = await sql`
+          SELECT id, source, citation, heading, page_start, page_end, content,
+                 1 - (embedding <=> ${vector}::vector) AS score
+          FROM chunks
+          WHERE kind = 'content' AND source <> ALL(${excluded}::text[]) AND content ~* ${pattern}
+          ORDER BY (embedding <=> ${vector}::vector) + 0
+          LIMIT 1
+        `;
+        return rows.map((row) => toResult(row, false));
+      }),
+  );
+
+  const unique = new Map<string, SearchResult>();
+  for (const r of [...results, ...added.flat(), ...definitions.flat()]) {
+    if (!unique.has(r.id)) unique.set(r.id, r);
+  }
+  return [...unique.values()];
 }

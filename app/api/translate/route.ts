@@ -4,6 +4,7 @@ import sources from "@/data/sources.json";
 import { getVisitor } from "@/lib/account";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { translateAnswer, translatePassage, type PassageText } from "@/lib/translate";
+import { metered, SpendCapError, type Meter } from "@/lib/usage";
 
 export const maxDuration = 60;
 
@@ -16,6 +17,10 @@ const TITLES: Record<string, { title: string }> = sources;
  * English, and an answer into `language`. Whatever fails is left out of the response.
  */
 export async function POST(request: Request) {
+  return metered("translate", (meter) => handle(request, meter));
+}
+
+async function handle(request: Request, meter: Meter) {
   let ids: string[] = [];
   let answer = "";
   let language: "id" | "en" = "en";
@@ -33,6 +38,7 @@ export async function POST(request: Request) {
 
   try {
     const visitor = await getVisitor();
+    meter.tier = visitor.tier;
     if (visitor.tier !== "employee") {
       const userId = visitor.tier === "user" ? visitor.userId : undefined;
       const limit = await checkRateLimit(request, "translate", userId);
@@ -51,8 +57,10 @@ export async function POST(request: Request) {
           WHERE kind = 'content' AND id = ANY(${ids}::text[])`
       : [];
 
+    // Saved translations are free, so they are still given when the spend cap is reached.
     const failed = (error: unknown) => {
-      console.error("Translation failed", error);
+      if (error instanceof SpendCapError) meter.outcome = "capped";
+      else console.error("Translation failed", error);
       return null;
     };
     const [translatedAnswer, translated] = await Promise.all([

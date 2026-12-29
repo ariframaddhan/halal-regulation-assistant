@@ -38,6 +38,10 @@ Python scripts use the `.venv` virtualenv (there is no requirements file) and **
 node --env-file=.env.local scripts/accounts.mjs setup             # creates `employees` and `question_history`
 node --env-file=.env.local scripts/accounts.mjs add <email>       # BPJPH employee, no question limit; also remove, list
 
+# Cost, speed and saved answers
+node --env-file=.env.local scripts/usage.mjs setup                # creates `usage` and `answer_cache`; the site needs both
+node --env-file=.env.local scripts/usage.mjs report 7             # cost per question, latency and spending per day; also clear-cache
+
 # Retrieval checks
 .venv/Scripts/python scripts/search.py "pertanyaan"   # one ad hoc query
 .venv/Scripts/python scripts/evaluate.py              # data/eval_questions.txt -> report + data/eval_last.json
@@ -47,7 +51,7 @@ node --env-file=.env.local scripts/accounts.mjs add <email>       # BPJPH employ
 
 ## Environment
 
-`.env.local` needs `DATABASE_URL` (Neon Postgres with pgvector), `VOYAGE_API_KEY`, `ANTHROPIC_API_KEY`, `NEON_AUTH_BASE_URL` and `NEON_AUTH_COOKIE_SECRET` (32+ random characters; `next build` fails without it). Optional: `ANSWER_MODEL` (overrides the default in `lib/answer.ts`), `VOYAGE_BASE_URL`, `RATE_LIMIT_SALT`.
+`.env.local` needs `DATABASE_URL` (Neon Postgres with pgvector), `VOYAGE_API_KEY`, `ANTHROPIC_API_KEY`, `NEON_AUTH_BASE_URL` and `NEON_AUTH_COOKIE_SECRET` (32+ random characters; `next build` fails without it). Optional: `ANSWER_MODEL` (overrides the default in `lib/answer.ts`), `TRANSLATE_MODEL`, `VOYAGE_BASE_URL`, `RATE_LIMIT_SALT`, `SPEND_CAP_DAILY_USD` (default 1) and `SPEND_CAP_MONTHLY_USD` (default 10).
 
 ## Architecture
 
@@ -58,6 +62,10 @@ node --env-file=.env.local scripts/accounts.mjs add <email>       # BPJPH employ
 **"Not found" is decided twice in `/api/ask`:** passages below `MIN_SCORE` without a rare-keyword match are dropped, and if none remain the model is never called. Otherwise the model can reply with the `NOT_FOUND` sentinel defined in `lib/answer.ts`. Both cases return `answer: null, results: []`. Citation numbers `[n]` in answers refer to positions in the returned `results` array, so its order must match what was sent to the model.
 
 **Rate limiting (`lib/rate-limit.ts`)** keeps per-visitor (hashed IP) and global daily counters in Postgres, with separate limits for the `search`, `ask` (logged in, counted per user) and `guest` (1 question a day per IP) scopes. Employees skip the check.
+
+**Cost and spend cap (`lib/usage.ts`):** routes run inside `metered()`, which saves one row per request in `usage` (cost, tokens, latency; never the question or the user). These numbers are only in the database: never send them to the browser. Every paid call must do `await meter().allowSpending()` before and `meter().add(model, ...)` after; add new models to `PRICES`. The daily and monthly caps (UTC) also apply to employees.
+
+**Answer cache (`lib/answer-cache.ts`):** `/api/ask` reuses the answer to the same question in the same language for 7 days. Changes to the model, the prompt or the JSON files in `data/` make old answers unreachable, and `embed.py` clears them; raise `VERSION` after changing `lib/search.ts`.
 
 **Accounts** use managed Neon Auth (`lib/auth/`, users in the `neon_auth` schema). `getVisitor` in `lib/account.ts` decides the tier: guest, user, or employee (verified email listed in `employees`). `/api/ask` saves answers of logged-in visitors to `question_history`; guests keep theirs in localStorage (`lib/history.ts`). The browser auth client throws on refused requests instead of returning `error`; see `call` in `components/AuthForm.tsx`. Google sign-in returns to `/` with a one-time verifier in the URL, which `useSession` exchanges for the session; failures return to `/masuk?error=...`. Every deployed origin must be a trusted domain in Neon Auth (`neon neon-auth domain add`).
 
@@ -73,6 +81,7 @@ node --env-file=.env.local scripts/accounts.mjs add <email>       # BPJPH employ
 - **Adding a document:** PDFs go in `public/dokumen/`, which the site serves publicly at `/dokumen/<stem>.pdf` (source cards link there), so only add documents cleared for public download. The PDF's filename stem must be a key in `data/sources.json` (`title`, `short`, `number`, `year`, `status` = `Berlaku`/`Diubah`/`Dicabut`/`Tidak Berlaku`, and `status_note` naming the regulation that changed it); `chunk.py` only processes documents listed there. The stem also becomes the chunk ID prefix and the document name used in `data/eval_questions.txt`.
 - **Text of scanned PDFs is reviewed by hand.** `data/text/<stem>.txt` for a scan comes from `ocr.py` and may hold manual corrections, so `extract.py` keeps it. Always check dates and numbers against the PDF: `ocr.py` lists only those its two models read differently.
 - **Amending regulations:** set the old document's `status` to `Diubah` with a `status_note`, plus `amended_by` (the stem of the amending document) once that one is indexed. `lib/search.ts` then adds the matching passages of the amendment to any result from the old document, so `searchChunks` can return more than `limit`. `lib/answer.ts` passes the note to the model, which must then prefer the amending regulation.
+- **Definitions come first.** When a question uses a glossary term (acronym or full name, except BPJPH and MUI), `lib/search.ts` adds the passage that defines it ("yang selanjutnya disingkat X adalah"), so `searchChunks` can return more than `limit`. Rule 9 of the prompt in `lib/answer.ts` applies the definition to the case, e.g. an LHLN certifies only "di negara setempat". To cover another term, add it to `data/glossary.json`.
 - **`embed.py` skips chunk IDs already stored.** IDs are sequential per document, so after changing chunking or text, run it with `--reset` or old content stays in the database. It is deliberately slow because of Voyage rate limits.
 - **The embedding model must match everywhere:** `voyage-4` is hardcoded in `lib/search.ts`, `embed.py`, `evaluate.py` and `search.py`, and the column is `vector(1024)`. Documents are embedded with `input_type="document"`, questions with `"query"`.
 - **`evaluate.py` measures vector search only,** not the keyword half or the fusion. Use its cut-off table to tune `MIN_SCORE`, but check fusion changes through the running app.

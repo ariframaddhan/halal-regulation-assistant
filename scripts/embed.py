@@ -120,5 +120,11 @@ with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
         if number < len(batches):
             time.sleep(max(MIN_PAUSE, 60 * tokens / TOKENS_PER_MINUTE))
 
+    # Saved answers were made without the new passages (table from scripts/usage.mjs).
+    if todo or RESET:
+        if conn.execute("SELECT to_regclass('answer_cache')").fetchone()[0]:
+            conn.execute("DELETE FROM answer_cache")
+            conn.commit()
+
     rows = conn.execute("SELECT kind, count(*) FROM chunks GROUP BY kind").fetchall()
     print("Done:", dict(rows))

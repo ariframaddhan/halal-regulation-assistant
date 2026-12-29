@@ -2,11 +2,13 @@ import Anthropic from "@anthropic-ai/sdk";
 import { NextResponse } from "next/server";
 import { getVisitor, saveHistory } from "@/lib/account";
 import { generateAnswer } from "@/lib/answer";
+import { findAnswer, storeAnswer, type CachedAnswer } from "@/lib/answer-cache";
 import type { Language } from "@/lib/preferences";
 import { questionLanguage } from "@/lib/language";
 import { checkRateLimit, formatResetTime, refundGuest } from "@/lib/rate-limit";
 import { MIN_SCORE, RateLimitError, searchChunks, WEAK_SCORE } from "@/lib/search";
 import { translateQuestion } from "@/lib/translate";
+import { metered, SpendCapError, type Meter } from "@/lib/usage";
 
 export const maxDuration = 30;
 
@@ -20,6 +22,8 @@ const messages = {
     guestLimit: (time: string) =>
       `Tanpa akun, Anda hanya dapat mengajukan 1 pertanyaan per hari. Masuk atau daftar untuk bertanya lagi, atau kembali pada ${time}.`,
     limit: (time: string) => `Terlalu banyak pertanyaan. Coba lagi pada ${time}.`,
+    capped: (time: string) =>
+      `Batas pemakaian situs ini sudah tercapai. Coba lagi pada ${time}.`,
     busy: "Layanan sedang sibuk. Coba lagi dalam satu menit.",
     failed: "Terjadi kesalahan. Silakan coba lagi.",
   },
@@ -29,12 +33,39 @@ const messages = {
     guestLimit: (time: string) =>
       `Without an account you can ask 1 question a day. Log in or sign up to ask more, or come back on ${time}.`,
     limit: (time: string) => `Too many questions. Try again on ${time}.`,
+    capped: (time: string) => `This site has reached its usage limit. Try again on ${time}.`,
     busy: "The service is busy. Try again in a minute.",
     failed: "Something went wrong. Please try again.",
   },
 };
 
+/** Searches the documents and lets the model answer from what was found. */
+async function findNewAnswer(
+  question: string,
+  language: Language,
+  meter: Meter,
+): Promise<CachedAnswer> {
+  const found = await meter.time("searchMs", async () => {
+    // The documents are in Indonesian, and so is the best question to search them with.
+    const query = language === "en" ? await translateQuestion(question) : question;
+    return searchChunks(query, PASSAGES_FOR_ANSWER);
+  });
+  const results = found.filter((r) => r.score >= MIN_SCORE || r.keyword);
+
+  // Nothing relevant: skip the model entirely (costs nothing).
+  if (results.length === 0) return { answer: null, results: [] };
+
+  const generated = await meter.time("answerMs", () => generateAnswer(question, results, language));
+  // Claude judged that the passages don't answer the question: show the
+  // plain "not found" message and hide the passages.
+  return generated.notFound ? { answer: null, results: [] } : { answer: generated.text, results };
+}
+
 export async function POST(request: Request) {
+  return metered("ask", (meter) => handle(request, meter));
+}
+
+async function handle(request: Request, meter: Meter) {
   let question = "";
   let id = "";
   let chatId = "";
@@ -64,6 +95,7 @@ export async function POST(request: Request) {
   let guestCharged = false;
   try {
     const visitor = await getVisitor();
+    meter.tier = visitor.tier;
     const userId = visitor.tier === "guest" ? undefined : visitor.userId;
     const limit =
       visitor.tier === "employee"
@@ -87,51 +119,38 @@ export async function POST(request: Request) {
 
     guestCharged = visitor.tier === "guest";
 
+    // An earlier answer costs nothing, so it is given even when the spend cap is reached.
+    const cached = await findAnswer(question, answerLanguage);
+    meter.cached = cached !== null;
+    const { answer, results } = cached ?? (await findNewAnswer(question, answerLanguage, meter));
+    if (!cached) await storeAnswer(question, answerLanguage, { answer, results });
+    meter.outcome = answer === null ? "not_found" : "answered";
+
     // Keep the answer in the account's history. Failing to save must not lose the answer.
-    const remember = async (answer: string | null, results: unknown[]) => {
-      if (!userId || !ID.test(id) || !ID.test(chatId)) return;
+    if (userId && ID.test(id) && ID.test(chatId)) {
       try {
         await saveHistory(userId, { id, chatId, question, answer, results });
       } catch (error) {
         console.error("Saving history failed", error);
       }
-    };
-
-    // The documents are in Indonesian, and so is the best question to search them with.
-    const query = answerLanguage === "en" ? await translateQuestion(question) : question;
-    const found = await searchChunks(query, PASSAGES_FOR_ANSWER);
-    const bestScore = Math.max(0, ...found.map((r) => r.score));
-    const results = found.filter((r) => r.score >= MIN_SCORE || r.keyword);
-    const base = { bestScore, minScore: MIN_SCORE, weakScore: WEAK_SCORE };
-
-    // Nothing relevant: skip the model entirely (costs nothing).
-    if (results.length === 0) {
-      await remember(null, []);
-      return NextResponse.json({ ...base, answer: null, results: [] });
     }
 
-    const generated = await generateAnswer(question, results, answerLanguage);
-    console.log(
-      JSON.stringify({
-        event: "answer",
-        inputTokens: generated.inputTokens,
-        outputTokens: generated.outputTokens,
-        passages: results.length,
-        notFound: generated.notFound,
-      }),
-    );
-
-    // Claude judged that the passages don't answer the question: show the
-    // plain "not found" message and hide the passages.
-    if (generated.notFound) {
-      await remember(null, []);
-      return NextResponse.json({ ...base, answer: null, results: [] });
-    }
-
-    await remember(generated.text, results);
-    return NextResponse.json({ ...base, answer: generated.text, results });
+    return NextResponse.json({
+      bestScore: Math.max(0, ...results.map((r) => r.score)),
+      minScore: MIN_SCORE,
+      weakScore: WEAK_SCORE,
+      answer,
+      results,
+    });
   } catch (error) {
+    meter.outcome = error instanceof SpendCapError ? "capped" : "error";
     if (guestCharged) await refundGuest(request).catch(console.error);
+    if (error instanceof SpendCapError) {
+      return NextResponse.json(
+        { error: t.capped(formatResetTime(error.retryAfter, language)) },
+        { status: 503, headers: { "Retry-After": String(error.retryAfter) } },
+      );
+    }
     const busy =
       error instanceof RateLimitError ||
       (error instanceof Anthropic.APIError && error.status === 429);

@@ -3,6 +3,7 @@ import { unstable_cache } from "next/cache";
 import glossary from "@/data/glossary.json";
 import { languageOf } from "@/lib/language";
 import type { Language } from "@/lib/preferences";
+import { meter, SpendCapError } from "@/lib/usage";
 
 const MODEL = process.env.TRANSLATE_MODEL ?? "claude-haiku-5-5";
 
@@ -18,6 +19,7 @@ async function complete(
   maxTokens: number,
   effort: "low" | "medium" = "low",
 ) {
+  await meter().allowSpending();
   const client = new Anthropic(); // reads ANTHROPIC_API_KEY
   const message = await client.messages.create({
     model: MODEL,
@@ -26,6 +28,7 @@ async function complete(
     system,
     messages: [{ role: "user", content }],
   });
+  meter().add(MODEL, message.usage.input_tokens, message.usage.output_tokens);
   const text = message.content
     .flatMap((block) => (block.type === "text" ? [block.text] : []))
     .join("")
@@ -52,6 +55,7 @@ export async function translateQuestion(question: string): Promise<string> {
     );
     return inTag("translation", text).slice(0, 1000) || question;
   } catch (error) {
+    if (error instanceof SpendCapError) throw error;
     // The search also understands English, only less well.
     console.error("Translating the question failed", error);
     return question;
