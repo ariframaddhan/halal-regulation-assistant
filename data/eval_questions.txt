@@ -55,6 +55,10 @@ in | keputusan-kepala-bpjph-221-2025 | Jika produk diproduksi di satu negara tet
 in | peraturan-pemerintah-40-2026 | Sampai kapan penahapan kewajiban bersertifikat halal bagi pelaku usaha mikro dan kecil?
 in | peraturan-pemerintah-40-2026 | Kapan produk makanan dari luar negeri wajib bersertifikat halal?
 
+# --- Exempt products (the lookup in lib/search.ts, which evaluate.py does not have) ---
+in | keputusan-kepala-bpjph-301-2026 | Apakah beras wajib bersertifikat halal?
+in | keputusan-kepala-bpjph-387-2026 | Apakah tepung beras wajib bersertifikat halal?
+
 # --- Administrative sanctions ---
 in | peraturan-bpjph-2-2026 | Apa sanksi administratif bagi pelaku usaha yang melanggar kewajiban jaminan produk halal?
 in | peraturan-bpjph-2-2026 | Bagaimana cara mengajukan keberatan atas pengenaan sanksi administratif?

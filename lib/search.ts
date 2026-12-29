@@ -86,6 +86,18 @@ const DEFINITION_LIMIT = 2; // definitions added per question
 const definitionPattern = (acronym: string) =>
   `selanjutnya\\s+(disingkat|disebut)\\s+${acronym}\\s+adalah`;
 
+// The list of products exempt from halal certification. Its entries look like "Beras/Rice", which
+// Postgres full-text search stores as one word, and a long list matches no question well by
+// meaning. So a question on whether something must be certified looks its words up here directly.
+const EXEMPTION_LIST = "keputusan-kepala-bpjph-301-2026";
+const ASKS_OBLIGATION =
+  /(?=[^]*\b(?:wajib|kewajiban|diwajibkan|harus|perlu|memerlukan|butuh|membutuhkan|dikecualikan|pengecualian|bebas|tanpa)\b)(?=[^]*(?:sertifi|halal))/i;
+const NOT_A_PRODUCT = new Set([
+  "halal", "sertifikat", "bersertifikat", "sertifikasi", "disertifikasi", "produk", "bahan", "jenis",
+  "kewajiban", "diwajibkan", "perlu", "memerlukan", "butuh", "membutuhkan", "dikecualikan",
+  "pengecualian", "bebas", "tanpa", "memiliki", "punya", "berasal", "bpjph", "indonesia", "termasuk",
+]);
+
 function excludedSources(question: string): string[] {
   const outOfContext = RESTRICTED.filter(([, pattern]) => !pattern.test(question));
   return [...NOT_IN_FORCE, ...outOfContext.map(([source]) => source)];
@@ -299,8 +311,31 @@ export async function searchChunks(
       }),
   );
 
+  const products = ASKS_OBLIGATION.test(question)
+    ? extractTerms(question).filter((term) => !NOT_A_PRODUCT.has(term))
+    : [];
+  const exemptions =
+    products.length > 0 && !excluded.includes(EXEMPTION_LIST)
+      ? await sql`
+          SELECT id, source, citation, heading, page_start, page_end, content,
+                 1 - (embedding <=> ${vector}::vector) AS score
+          FROM chunks, LATERAL (
+            SELECT count(*) AS n FROM unnest(${products}::text[]) AS term
+            WHERE content ~* ('\\m' || term || '\\M')
+          ) AS matched
+          WHERE kind = 'content' AND source = ${EXEMPTION_LIST} AND matched.n > 0
+          ORDER BY matched.n DESC, (embedding <=> ${vector}::vector) + 0
+          LIMIT 1
+        `
+      : noRows;
+
   const unique = new Map<string, SearchResult>();
-  for (const r of [...results, ...added.flat(), ...definitions.flat()]) {
+  for (const r of [
+    ...results,
+    ...added.flat(),
+    ...definitions.flat(),
+    ...exemptions.map((row) => toResult(row, true)),
+  ]) {
     if (!unique.has(r.id)) unique.set(r.id, r);
   }
 
