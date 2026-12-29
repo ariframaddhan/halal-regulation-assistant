@@ -69,11 +69,14 @@ const AMENDMENT_LIMIT = 2; // passages added per amendment
 
 // Terms with a legal definition that can decide a case, e.g. an LHLN certifies only "di negara
 // setempat". BPJPH and MUI are left out: their definitions only say which institution they are.
+// HCB is another name for LHLN, which no regulation defines; data/restricted_sources.json has it too.
+const OTHER_NAMES: Record<string, string> = { LHLN: "HCBs?|Halal Certification Bod(?:y|ies)" };
+const NO_DEFINITION = ["BPJPH", "MUI", "HCB"];
 const DEFINED_TERMS = Object.entries(GLOSSARY)
-  .filter(([acronym]) => acronym !== "BPJPH" && acronym !== "MUI")
+  .filter(([acronym]) => !NO_DEFINITION.includes(acronym))
   .map(([acronym, meaning]) => ({
     acronym,
-    asked: new RegExp(`\\b(?:${acronym}|${meaning})\\b`, "i"),
+    asked: new RegExp(`\\b(?:${[acronym, meaning, OTHER_NAMES[acronym]].filter(Boolean).join("|")})\\b`, "i"),
   }));
 const DEFINITION_LIMIT = 2; // definitions added per question
 
