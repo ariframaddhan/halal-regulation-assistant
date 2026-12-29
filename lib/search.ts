@@ -2,6 +2,7 @@ import { neon, type NeonQueryFunction } from "@neondatabase/serverless";
 import glossary from "@/data/glossary.json";
 import restrictedSources from "@/data/restricted_sources.json";
 import sources from "@/data/sources.json";
+import { isCutOff, nextId } from "@/lib/continuation";
 import { meter } from "@/lib/usage";
 
 export type SearchResult = {
@@ -16,6 +17,7 @@ export type SearchResult = {
   content: string;
   score: number; // meaning similarity, 0 to 1
   keyword: boolean; // true if a rare question word also matched this passage
+  continues?: string; // id of the passage before it, whose list or sentence this one finishes
 };
 
 export class RateLimitError extends Error {}
@@ -66,6 +68,7 @@ const AMENDED_BY = new Map(
 // amendment that is not about the question scored about 0.2 lower than the old regulation.
 const AMENDMENT_MARGIN = 0.1;
 const AMENDMENT_LIMIT = 2; // passages added per amendment
+const CONTINUATION_LIMIT = 3; // cut-off passages completed per question
 
 // Terms with a legal definition that can decide a case, e.g. an LHLN certifies only "di negara
 // setempat". BPJPH and MUI are left out: their definitions only say which institution they are.
@@ -300,5 +303,34 @@ export async function searchChunks(
   for (const r of [...results, ...added.flat(), ...definitions.flat()]) {
     if (!unique.has(r.id)) unique.set(r.id, r);
   }
-  return [...unique.values()];
+
+  // A list that stops halfway would give an incomplete answer: put the next passage after it.
+  const nextIds = [...results, ...added.flat()]
+    .filter((r) => r.score >= MIN_SCORE || r.keyword)
+    .map((r) => nextId(r.id))
+    .filter((id) => !unique.has(id));
+  const following = new Map<string, SearchResult>();
+  if (nextIds.length > 0) {
+    const rows = await sql`
+      SELECT id, source, citation, heading, page_start, page_end, content,
+             1 - (embedding <=> ${vector}::vector) AS score
+      FROM chunks
+      WHERE kind = 'content' AND id = ANY(${nextIds}::text[])
+    `;
+    for (const row of rows) following.set(row.id as string, toResult(row, false));
+  }
+  const continuations = new Map(
+    [...unique.values()]
+      .flatMap((r) => {
+        const next = following.get(nextId(r.id));
+        return next && isCutOff(r.content, next.content) ? [{ ...next, continues: r.id, of: r }] : [];
+      })
+      .sort((a, b) => b.of.score - a.of.score)
+      .slice(0, CONTINUATION_LIMIT)
+      .map(({ of, ...next }) => [of.id, next] as const),
+  );
+  return [...unique.values()].flatMap((r) => {
+    const next = continuations.get(r.id);
+    return next ? [r, next] : [r];
+  });
 }

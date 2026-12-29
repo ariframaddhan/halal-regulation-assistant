@@ -50,7 +50,7 @@ async function findNewAnswer(
     const query = language === "en" ? await translateQuestion(question) : question;
     return searchChunks(query, PASSAGES_FOR_ANSWER);
   });
-  const results = found.filter((r) => r.score >= MIN_SCORE || r.keyword);
+  const results = found.filter((r) => r.score >= MIN_SCORE || r.keyword || r.continues);
 
   // Nothing relevant: skip the model entirely (costs nothing).
   if (results.length === 0) return { answer: null, results: [] };

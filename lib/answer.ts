@@ -51,7 +51,9 @@ export async function generateAnswer(
     .map((p, i) => {
       const note = statusNote(p, passages);
       const heading = p.heading ? ` | ${p.heading}` : "";
-      return `[${i + 1}] ${p.citation}${heading}${note ? ` | Status: ${note}` : ""}\n${p.content}`;
+      const before = p.continues ? passages.findIndex((q) => q.id === p.continues) + 1 : 0;
+      const continues = before ? ` | Lanjutan dari [${before}]` : "";
+      return `[${i + 1}] ${p.citation}${heading}${continues}${note ? ` | Status: ${note}` : ""}\n${p.content}`;
     })
     .join("\n\n");
 
