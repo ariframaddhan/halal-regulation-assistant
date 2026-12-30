@@ -17,6 +17,7 @@
   --background: #ffffff;
   --foreground: #171717;
   --focus: #670075;
+  --notice-height: 1.75rem; /* components/UnofficialNotice.tsx */
 }
 
 @theme inline {

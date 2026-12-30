@@ -136,7 +136,7 @@ export default function Chat({ children }: { children: ReactNode }) {
                 {entries.map((entry) => {
                   const results = entry.results ?? [];
                   return (
-                    <section key={entry.id} id={`q-${entry.id}`} className="scroll-mt-20 last:min-h-[calc(100dvh-13.5rem)]">
+                    <section key={entry.id} id={`q-${entry.id}`} className="scroll-mt-[calc(var(--notice-height)+5rem)] last:min-h-[calc(100dvh-13.5rem-var(--notice-height))]">
                       <p className="rounded-lg bg-brand-600 px-4 py-3 text-white">{entry.question}</p>
 
                       {entry.status === "loading" && (
