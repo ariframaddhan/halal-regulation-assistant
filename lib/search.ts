@@ -90,12 +90,23 @@ const definitionPattern = (acronym: string) =>
 // Postgres full-text search stores as one word, and a long list matches no question well by
 // meaning. So a question on whether something must be certified looks its words up here directly.
 const EXEMPTION_LIST = "keputusan-kepala-bpjph-301-2026";
+// The list of products that must be certified. Its categories, such as "8 Daging dan Produk Daging",
+// start in the middle of passages about something else, so they are looked up by their heading.
+const MANDATORY_LIST = "keputusan-kepala-bpjph-387-2026";
+const MANDATORY_CLAUSE = "Menetapkan Jenis Produk yang Wajib Bersertifikat Halal sebagaimana tercantum";
+// The word a category uses for a product that it does not name in its heading.
+const CATEGORY_WORDS: Record<string, string> = {
+  sapi: "daging", kerbau: "daging", kambing: "daging", domba: "daging",
+  ayam: "daging", bebek: "daging", itik: "daging", kalkun: "daging", unggas: "daging",
+};
 const ASKS_OBLIGATION =
   /(?=[^]*\b(?:wajib|kewajiban|diwajibkan|harus|perlu|memerlukan|butuh|membutuhkan|dikecualikan|pengecualian|bebas|tanpa)\b)(?=[^]*(?:sertifi|halal))/i;
 const NOT_A_PRODUCT = new Set([
   "halal", "sertifikat", "bersertifikat", "sertifikasi", "disertifikasi", "produk", "bahan", "jenis",
   "kewajiban", "diwajibkan", "perlu", "memerlukan", "butuh", "membutuhkan", "dikecualikan",
   "pengecualian", "bebas", "tanpa", "memiliki", "punya", "berasal", "bpjph", "indonesia", "termasuk",
+  "pelaku", "usaha", "mikro", "kecil", "menengah", "besar", "umk", "importir", "mengajukan", "mengurus",
+  "memperbarui", "memperpanjang", "segar", "mentah", "semua", "setiap",
 ]);
 
 function excludedSources(question: string): string[] {
@@ -329,18 +340,51 @@ export async function searchChunks(
         `
       : noRows;
 
+  // Headings are in title case: "8 Daging dan ..." is a category and "8.1 Daging, ..." a part of it.
+  const headingWords = [...new Set(products.flatMap((p) => [p, CATEGORY_WORDS[p] ?? p]))].map(
+    (word) => word[0].toUpperCase() + word.slice(1),
+  );
+  const heading = (number: string) =>
+    `(^|\\s)${number}\\s([A-Z][^.\\n]{0,60}\\W)?(${headingWords.join("|")})\\M`;
+  const isCategory = heading("\\d{1,2}");
+  const isPart = heading("\\d{1,2}\\.\\d{1,2}\\.?");
+  const [clauses, categories] =
+    products.length > 0 && !excluded.includes(MANDATORY_LIST)
+      ? await Promise.all([
+          sql`
+            SELECT id, source, citation, heading, page_start, page_end, content,
+                   1 - (embedding <=> ${vector}::vector) AS score
+            FROM chunks
+            WHERE kind = 'content' AND source = ${MANDATORY_LIST}
+              AND strpos(content, ${MANDATORY_CLAUSE}) > 0
+            LIMIT 1
+          `,
+          sql`
+            SELECT id, source, citation, heading, page_start, page_end, content,
+                   1 - (embedding <=> ${vector}::vector) AS score
+            FROM chunks
+            WHERE kind = 'content' AND source = ${MANDATORY_LIST}
+              AND (content ~ ${isCategory} OR content ~ ${isPart})
+            ORDER BY (content ~ ${isCategory}) DESC, (embedding <=> ${vector}::vector) + 0
+            LIMIT 1
+          `,
+        ])
+      : [noRows, noRows];
+  const mandatory = [...clauses, ...categories].map((row) => toResult(row, true));
+
   const unique = new Map<string, SearchResult>();
   for (const r of [
     ...results,
     ...added.flat(),
     ...definitions.flat(),
     ...exemptions.map((row) => toResult(row, true)),
+    ...mandatory,
   ]) {
     if (!unique.has(r.id)) unique.set(r.id, r);
   }
 
   // A list that stops halfway would give an incomplete answer: put the next passage after it.
-  const nextIds = [...results, ...added.flat()]
+  const nextIds = [...results, ...added.flat(), ...mandatory]
     .filter((r) => r.score >= MIN_SCORE || r.keyword)
     .map((r) => nextId(r.id))
     .filter((id) => !unique.has(id));
@@ -354,13 +398,15 @@ export async function searchChunks(
     `;
     for (const row of rows) following.set(row.id as string, toResult(row, false));
   }
+  const isMandatory = (r: SearchResult) => mandatory.some((m) => m.id === r.id);
   const continuations = new Map(
     [...unique.values()]
       .flatMap((r) => {
         const next = following.get(nextId(r.id));
         return next && isCutOff(r.content, next.content) ? [{ ...next, continues: r.id, of: r }] : [];
       })
-      .sort((a, b) => b.of.score - a.of.score)
+      // A category heading says what the whole category covers, so finish that one first.
+      .sort((a, b) => Number(isMandatory(b.of)) - Number(isMandatory(a.of)) || b.of.score - a.of.score)
       .slice(0, CONTINUATION_LIMIT)
       .map(({ of, ...next }) => [of.id, next] as const),
   );
