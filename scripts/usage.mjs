@@ -1,6 +1,6 @@
 // What the site costs and how fast it answers, from the `usage` table filled by lib/usage.ts.
 //
-//   node --env-file=.env.local scripts/usage.mjs setup         creates `usage` and `answer_cache`
+//   node --env-file=.env.local scripts/usage.mjs setup         creates `usage`, `answer_cache` and the evaluation tables
 //   node --env-file=.env.local scripts/usage.mjs report [days] the last days, 7 by default
 //   node --env-file=.env.local scripts/usage.mjs clear-cache   forgets the saved answers
 import { neon } from "@neondatabase/serverless";
@@ -35,6 +35,32 @@ if (command === "setup") {
       results jsonb NOT NULL,
       created_at timestamptz NOT NULL DEFAULT now()
     )`;
+  await sql`
+    CREATE TABLE IF NOT EXISTS evaluation_runs (
+      id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+      started_at timestamptz NOT NULL DEFAULT now(),
+      answer_model text NOT NULL,
+      judge_model text NOT NULL,
+      total integer NOT NULL
+    )`;
+  await sql`
+    CREATE TABLE IF NOT EXISTS evaluation_embeddings (
+      key text PRIMARY KEY,
+      embedding jsonb NOT NULL
+    )`;
+  // A score is null when it does not apply, e.g. faithfulness when there was no answer.
+  await sql`
+    CREATE TABLE IF NOT EXISTS evaluation_results (
+      run_id integer NOT NULL REFERENCES evaluation_runs (id) ON DELETE CASCADE,
+      question text NOT NULL,
+      faithfulness real,
+      answer_relevance real NOT NULL,
+      context_precision real NOT NULL,
+      context_recall real NOT NULL,
+      hit boolean NOT NULL,
+      detail jsonb NOT NULL,
+      PRIMARY KEY (run_id, question)
+    )`;
   console.log("Tables are ready.");
 } else if (command === "report") {
   const days = Number(argument ?? 7);
@@ -54,6 +80,7 @@ if (command === "setup") {
              FILTER (WHERE kind = 'ask' AND outcome IN ('answered', 'not_found') AND NOT cached) AS p95,
            coalesce(sum(cost_usd) FILTER (WHERE kind = 'ask'), 0) AS ask_cost,
            coalesce(sum(cost_usd) FILTER (WHERE kind = 'translate'), 0) AS translate_cost,
+           coalesce(sum(cost_usd) FILTER (WHERE kind = 'evaluate'), 0) AS evaluate_cost,
            sum(cost_usd) AS total
     FROM usage
     WHERE at >= date_trunc('day', now(), 'UTC') - make_interval(days => ${days - 1})
@@ -71,6 +98,7 @@ if (command === "setup") {
       "95% within": seconds(r.p95),
       questions$: usd(r.ask_cost),
       translations$: usd(r.translate_cost),
+      evaluations$: usd(r.evaluate_cost),
       total$: usd(r.total),
     })),
   );

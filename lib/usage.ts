@@ -38,7 +38,10 @@ function db() {
   return neon(databaseUrl);
 }
 
-async function checkSpend() {
+// Evaluations stop at this share of the caps, so that visitors still get answers.
+const EVALUATION_SHARE = 0.5;
+
+async function checkSpend(share: number) {
   const [row] = await db()`
     SELECT coalesce(sum(cost_usd), 0)::float8 AS month,
            coalesce(sum(cost_usd) FILTER (
@@ -50,11 +53,11 @@ async function checkSpend() {
   const now = new Date();
   const [year, month, day] = [now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()];
   const secondsUntil = (time: number) => Math.ceil((time - now.getTime()) / 1000);
-  if (row.month >= MONTHLY_CAP) throw new SpendCapError(secondsUntil(Date.UTC(year, month + 1, 1)));
-  if (row.day >= DAILY_CAP) throw new SpendCapError(secondsUntil(Date.UTC(year, month, day + 1)));
+  if (row.month >= MONTHLY_CAP * share) throw new SpendCapError(secondsUntil(Date.UTC(year, month + 1, 1)));
+  if (row.day >= DAILY_CAP * share) throw new SpendCapError(secondsUntil(Date.UTC(year, month, day + 1)));
 }
 
-type Kind = "ask" | "translate" | "search";
+type Kind = "ask" | "translate" | "search" | "evaluate";
 
 export class Meter {
   private readonly startedAt = performance.now();
@@ -76,7 +79,7 @@ export class Meter {
 
   /** Throws SpendCapError when no more may be spent. Asks the database once per request. */
   allowSpending() {
-    this.spendCheck ??= checkSpend();
+    this.spendCheck ??= checkSpend(this.kind === "evaluate" ? EVALUATION_SHARE : 1);
     return this.spendCheck;
   }
 

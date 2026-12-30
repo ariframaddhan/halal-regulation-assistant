@@ -25,6 +25,14 @@ export async function getVisitor(): Promise<Visitor> {
   return { tier: rows.length > 0 ? "employee" : "user", userId: user.id };
 }
 
+/** Whether this is the one verified account that may use /dashboard. Nobody is when OWNER_EMAIL is not set. */
+export async function isOwner(): Promise<boolean> {
+  const { data: session } = await auth.getSession(); // first, so that the page is never prerendered
+  const owner = process.env.OWNER_EMAIL?.trim().toLowerCase();
+  const user = session?.user;
+  return Boolean(owner && user?.emailVerified && user.email.toLowerCase() === owner);
+}
+
 export async function saveHistory(
   userId: string,
   entry: { id: string; chatId: string; question: string; answer: string | null; results: unknown },

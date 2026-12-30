@@ -35,7 +35,7 @@ RERANK_DEPTH = 20  # candidates sent to a reranker
 RRF_K = 60
 MAX_DOC_FREQ = 40
 MAX_TERMS = 12
-K = 6  # passages sent to the answer model by /api/ask
+K = 8  # passages sent to the answer model by /api/ask
 POOL_DEPTH = 6  # passages per variant that get graded
 THREADS = 6
 

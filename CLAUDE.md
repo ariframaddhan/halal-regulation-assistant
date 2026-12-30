@@ -39,7 +39,7 @@ node --env-file=.env.local scripts/accounts.mjs setup             # creates `emp
 node --env-file=.env.local scripts/accounts.mjs add <email>       # BPJPH employee, no question limit; also remove, list
 
 # Cost, speed and saved answers
-node --env-file=.env.local scripts/usage.mjs setup                # creates `usage` and `answer_cache`; the site needs both
+node --env-file=.env.local scripts/usage.mjs setup                # creates `usage`, `answer_cache` and `evaluation_*`; the site needs them
 node --env-file=.env.local scripts/usage.mjs report 7             # cost per question, latency and spending per day; also clear-cache
 
 # Retrieval checks
@@ -47,17 +47,18 @@ node --env-file=.env.local scripts/usage.mjs report 7             # cost per que
 .venv/Scripts/python scripts/evaluate.py              # data/eval_questions.txt -> report + data/eval_last.json
 .venv/Scripts/python scripts/score_questions.py       # data/test_questions.txt via the running dev server's /api/search
 .venv/Scripts/python scripts/sample_chunks.py 25      # random passages to help write new eval questions
+node --env-file=.env.local scripts/reference_facts.mjs    # drafts facts for new "in" questions -> data/eval_references.json
 ```
 
 ## Environment
 
-`.env.local` needs `DATABASE_URL` (Neon Postgres with pgvector), `VOYAGE_API_KEY`, `ANTHROPIC_API_KEY`, `NEON_AUTH_BASE_URL` and `NEON_AUTH_COOKIE_SECRET` (32+ random characters; `next build` fails without it). Optional: `ANSWER_MODEL` (overrides the default in `lib/answer.ts`), `TRANSLATE_MODEL`, `VOYAGE_BASE_URL`, `RATE_LIMIT_SALT`, `SPEND_CAP_DAILY_USD` (default 1) and `SPEND_CAP_MONTHLY_USD` (default 10).
+`.env.local` needs `DATABASE_URL` (Neon Postgres with pgvector), `VOYAGE_API_KEY`, `ANTHROPIC_API_KEY`, `NEON_AUTH_BASE_URL` and `NEON_AUTH_COOKIE_SECRET` (32+ random characters; `next build` fails without it). Optional: `ANSWER_MODEL` (overrides the default in `lib/answer.ts`), `TRANSLATE_MODEL`, `JUDGE_MODEL`, `RERANK_MODEL`, `OWNER_EMAIL` (who may open `/dashboard`; nobody when unset), `VOYAGE_BASE_URL`, `RATE_LIMIT_SALT`, `SPEND_CAP_DAILY_USD` (default 1) and `SPEND_CAP_MONTHLY_USD` (default 10).
 
 ## Architecture
 
-**Request flow:** `components/Chat.tsx` → `POST /api/ask` → `getVisitor` → `checkRateLimit` → `searchChunks` → `generateAnswer`. `/api/search` is the same flow without the generation step; the UI doesn't use it, but `score_questions.py` does.
+**Request flow:** `components/Chat.tsx` → `POST /api/ask` → `getVisitor` → `checkRateLimit` → `findPassages` (`searchChunks`) → `generateAnswer`. `/api/search` is the same flow without the generation step; the UI doesn't use it, but `score_questions.py` does.
 
-**Search (`lib/search.ts`)** is hybrid. Vector similarity (Voyage embeddings, acronyms expanded from `data/glossary.json`) and Postgres full-text search are merged with reciprocal rank fusion. Full-text search uses only question words that are rare in the corpus. `score` is always cosine similarity, not the fused rank, so results are not sorted by `score`.
+**Search (`lib/search.ts`)** is hybrid. Vector similarity (Voyage embeddings, acronyms expanded from `data/glossary.json`) and Postgres full-text search are merged with reciprocal rank fusion. Full-text search uses only question words that are rare in the corpus. `score` is always cosine similarity, not the fused rank, so results are not sorted by `score`. For answers, `lib/rerank.ts` then lets a model read the best 20 candidates and keep the 4 to 8 that answer the question, best first; if that fails, the fused order is used. `/api/search` skips this step. Passages added by the rules below are never dropped.
 
 **"Not found" is decided twice in `/api/ask`:** passages below `MIN_SCORE` without a rare-keyword match are dropped, and if none remain the model is never called. Otherwise the model can reply with the `NOT_FOUND` sentinel defined in `lib/answer.ts`. Both cases return `answer: null, results: []`. Citation numbers `[n]` in answers refer to positions in the returned `results` array, so its order must match what was sent to the model.
 
@@ -65,7 +66,9 @@ node --env-file=.env.local scripts/usage.mjs report 7             # cost per que
 
 **Cost and spend cap (`lib/usage.ts`):** routes run inside `metered()`, which saves one row per request in `usage` (cost, tokens, latency; never the question or the user). These numbers are only in the database: never send them to the browser. Every paid call must do `await meter().allowSpending()` before and `meter().add(model, ...)` after; add new models to `PRICES`. The daily and monthly caps (UTC) also apply to employees.
 
-**Answer cache (`lib/answer-cache.ts`):** `/api/ask` reuses the answer to the same question in the same language for 7 days. Changes to the model, the prompt or the JSON files in `data/` make old answers unreachable, and `embed.py` clears them; raise `VERSION` after changing `lib/search.ts`.
+**Evaluation (`lib/evaluation.ts`, page `/dashboard`):** only for the one verified account whose email is `OWNER_EMAIL` (`isOwner` in `lib/account.ts`); everyone else, employees included, gets "not found". The rest of the site does not mention or link to it: keep it that way. It runs the "in" questions through `findPassages` and `generateAnswer`, without the answer cache, and a judge model (`JUDGE_MODEL`) scores faithfulness, answer relevance, context precision and context recall; hit rate needs no model. The page sends one request per question, so a run can be stopped and continued. Evaluations stop at half of the spend caps, so visitors still get answers. The questions are embedded together once and kept in `evaluation_embeddings`, because Voyage allows only a few requests a minute. Facts in `data/eval_references.json` are drafts written by a model, to be corrected by hand; `reference_facts.mjs` keeps those already there. Scores of runs with different judge models, judge prompts or facts can't be compared.
+
+**Answer cache (`lib/answer-cache.ts`):** `/api/ask` reuses the answer to the same question in the same language for 7 days. Changes to the model, the prompt or the JSON files in `data/` make old answers unreachable, and `embed.py` clears them; raise `VERSION` after changing `lib/search.ts`, `lib/passages.ts` or `lib/rerank.ts`.
 
 **Accounts** use managed Neon Auth (`lib/auth/`, users in the `neon_auth` schema). `getVisitor` in `lib/account.ts` decides the tier: guest, user, or employee (verified email listed in `employees`). `/api/ask` saves answers of logged-in visitors to `question_history`; guests keep theirs in localStorage (`lib/history.ts`). The browser auth client throws on refused requests instead of returning `error`; see `call` in `components/AuthForm.tsx`. Google sign-in returns to `/` with a one-time verifier in the URL, which `useSession` exchanges for the session; failures return to `/masuk?error=...`. Every deployed origin must be a trusted domain in Neon Auth (`neon neon-auth domain add`).
 

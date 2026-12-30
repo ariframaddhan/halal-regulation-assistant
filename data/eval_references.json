@@ -1,0 +1,593 @@
+[
+  {
+    "question": "Apakah produk yang dikemas ulang boleh disertifikasi halal?",
+    "documents": [
+      "keputusan-kepala-bpjph-371-2026",
+      "keputusan-kepala-bpjph-381-2026",
+      "keputusan-kepala-bpjph-373-2026",
+      "keputusan-kepala-bpjph-20-2023"
+    ],
+    "facts": [
+      "Produk yang dikemas ulang (repacked) atau diberi label ulang (relabeled) dapat diajukan untuk sertifikasi halal.",
+      "Syaratnya, produk tersebut harus memiliki Sertifikat Halal atau nomor registrasi sertifikat halal luar negeri, atau termasuk produk yang dikecualikan dari kewajiban bersertifikat halal."
+    ]
+  },
+  {
+    "question": "syarat bahan pengemas produk halal",
+    "documents": [
+      "keputusan-kepala-bpjph-371-2026",
+      "keputusan-kepala-bpjph-381-2026",
+      "keputusan-kepala-bpjph-373-2026",
+      "keputusan-kepala-bpjph-20-2023"
+    ],
+    "facts": [
+      "Pelaku Usaha wajib menggunakan bahan pengemas yang tidak terbuat atau mengandung bahan yang tidak halal.",
+      "Bahan pengemas yang kontak langsung dengan produk harus berasal dari bahan yang memenuhi kriteria halal dan tidak menimbulkan kontaminasi terhadap produk selama proses produksi."
+    ]
+  },
+  {
+    "question": "Apa yang harus dilakukan dengan produk yang tidak memenuhi kriteria halal?",
+    "documents": [
+      "keputusan-kepala-bpjph-372-2026",
+      "keputusan-kepala-bpjph-374-2026",
+      "keputusan-kepala-bpjph-371-2026",
+      "keputusan-kepala-bpjph-373-2026"
+    ],
+    "facts": [
+      "Pelaku Usaha harus menangani produk yang tidak memenuhi kriteria halal, yaitu produk yang sudah bersertifikat halal tetapi terlanjur diproduksi dari bahan yang tidak memenuhi kriteria atau di fasilitas produksi yang tidak memenuhi kriteria.",
+      "Pelaku Usaha wajib menarik produk yang tidak memenuhi kriteria halal agar produk tersebut tidak masuk ke dalam rantai pasok produk halal.",
+      "Pelaku Usaha wajib menjamin produk yang tidak memenuhi kriteria halal tidak dijual kepada konsumen yang mempersyaratkan produk halal.",
+      "Jika produk yang tidak memenuhi kriteria halal sudah terlanjur beredar atau dijual, produk tersebut harus ditarik dari peredaran."
+    ]
+  },
+  {
+    "question": "produk gagal halal boleh diolah ulang lalu dijual sebagai halal?",
+    "documents": [
+      "keputusan-kepala-bpjph-372-2026",
+      "keputusan-kepala-bpjph-374-2026",
+      "keputusan-kepala-bpjph-371-2026",
+      "keputusan-kepala-bpjph-373-2026"
+    ],
+    "facts": [
+      "Produk yang tidak memenuhi kriteria halal tidak boleh diproses ulang (rework), di-downgrade, atau direformulasi lalu diklaim sebagai produk halal.",
+      "Produk yang tidak memenuhi kriteria halal tidak boleh diklaim sebagai produk halal."
+    ]
+  },
+  {
+    "question": "Apa saja yang harus ada dalam prosedur PPH tertulis untuk bahan?",
+    "documents": [
+      "keputusan-kepala-bpjph-381-2026",
+      "keputusan-kepala-bpjph-370-2026",
+      "keputusan-kepala-bpjph-374-2026",
+      "keputusan-kepala-bpjph-373-2026"
+    ],
+    "facts": [
+      "Prosedur PPH tertulis untuk bahan harus mencakup penggunaan bahan baru yang akan digunakan untuk Produk halal.",
+      "Prosedur PPH tertulis untuk bahan harus mencakup pembelian bahan dan pemeriksaan kedatangan bahan.",
+      "Prosedur PPH tertulis untuk bahan harus memastikan penggunaan bahan dan Produk yang diajukan tidak terkontaminasi najis.",
+      "Prosedur PPH tertulis untuk bahan harus mencakup penyimpanan bahan dan Produk agar tidak terkontaminasi bahan najis atau haram.",
+      "Prosedur PPH tertulis untuk bahan harus mencakup transportasi atau distribusi bahan dan Produk."
+    ]
+  },
+  {
+    "question": "cara memilih dan menyetujui pemasok bahan produk halal",
+    "documents": [
+      "keputusan-kepala-bpjph-381-2026",
+      "keputusan-kepala-bpjph-370-2026",
+      "keputusan-kepala-bpjph-374-2026",
+      "keputusan-kepala-bpjph-373-2026"
+    ],
+    "facts": [
+      "Pelaku Usaha wajib memiliki dan menerapkan prosedur PPH secara tertulis dan terdokumentasi, termasuk dalam pemilihan dan persetujuan pemasok Bahan.",
+      "Dalam pemilihan dan persetujuan pemasok, Pelaku Usaha dapat mempertimbangkan evaluasi dokumen halal pemasok.",
+      "Pertimbangan tersebut juga dapat mencakup kontrol perubahan Bahan, proses, fasilitas atau kemasan, persetujuan penggunaan Bahan pengganti, dan komunikasi perubahan kepada pihak terkait."
+    ]
+  },
+  {
+    "question": "Stunning apa yang diizinkan untuk hewan ruminansia?",
+    "documents": [
+      "keputusan-kepala-bpjph-377-2026",
+      "keputusan-kepala-bpjph-160-2026"
+    ],
+    "facts": [
+      "Untuk hewan ruminansia, stunning yang diizinkan adalah stunning mekanik yang bersifat non penetrative.",
+      "Untuk hewan ruminansia, stunning yang diizinkan adalah head only electrical stunning (stunning listrik yang hanya pada kepala)."
+    ]
+  },
+  {
+    "question": "stunning unggas yang boleh apa",
+    "documents": [
+      "keputusan-kepala-bpjph-377-2026",
+      "keputusan-kepala-bpjph-160-2026"
+    ],
+    "facts": [
+      "Stunning untuk hewan ternak unggas yang diizinkan yaitu water bath head only electrical stunning."
+    ]
+  },
+  {
+    "question": "stuning ruminansia diizinkan apa saja",
+    "documents": [
+      "keputusan-kepala-bpjph-377-2026",
+      "keputusan-kepala-bpjph-160-2026"
+    ],
+    "facts": [
+      "Untuk hewan ruminansia, stunning yang diizinkan adalah stunning mekanik yang bersifat non penetrative.",
+      "Untuk hewan ruminansia, stunning yang diizinkan adalah head only electrical stunning (stunning listrik yang hanya pada kepala)."
+    ]
+  },
+  {
+    "question": "Apa persyaratan hewan ternak yang akan disembelih secara halal?",
+    "documents": [
+      "keputusan-kepala-bpjph-377-2026",
+      "keputusan-kepala-bpjph-160-2026"
+    ],
+    "facts": [
+      "Hewan ternak harus dalam keadaan hidup ketika disembelih.",
+      "Hewan ternak harus memenuhi standar kesehatan hewan sesuai peraturan perundang-undangan, dibuktikan dengan Surat Keterangan Kesehatan Hewan (SKKH).",
+      "Hewan ternak tidak boleh diberi pakan yang mengandung unsur babi atau turunannya.",
+      "Hewan ternak tidak boleh diberi pakan dari hasil rekayasa unsur produk haram yang dapat mengubah bau atau rasa serta membahayakan jika dikonsumsi.",
+      "Hewan ternak boleh diberi pakan atau bahan baku yang najis hanya jika kadarnya tidak lebih banyak dari bahan baku yang suci."
+    ]
+  },
+  {
+    "question": "Apa pengertian stunning?",
+    "documents": [
+      "keputusan-kepala-bpjph-377-2026",
+      "keputusan-kepala-bpjph-160-2026"
+    ],
+    "facts": [
+      "Stunning adalah cara melemahkan hewan melalui pemingsanan sebelum penyembelihan agar hewan tidak banyak bergerak saat disembelih."
+    ]
+  },
+  {
+    "question": "Apa itu RPH?",
+    "documents": [
+      "keputusan-kepala-bpjph-377-2026",
+      "keputusan-kepala-bpjph-160-2026"
+    ],
+    "facts": [
+      "RPH adalah singkatan dari Rumah Potong Hewan.",
+      "Rumah Potong Hewan adalah suatu bangunan atau kompleks bangunan dengan desain dan konstruksi khusus yang memenuhi persyaratan teknis dan higienis.",
+      "Rumah Potong Hewan digunakan sebagai tempat memotong hewan bagi konsumsi masyarakat."
+    ]
+  },
+  {
+    "question": "Apa saja tanggung jawab pelaku usaha dalam menerapkan SJPH?",
+    "documents": [
+      "keputusan-kepala-bpjph-374-2026",
+      "keputusan-kepala-bpjph-376-2026",
+      "keputusan-kepala-bpjph-373-2026",
+      "keputusan-kepala-bpjph-20-2023"
+    ],
+    "facts": [
+      "Pelaku usaha bertanggung jawab menjamin tersedianya sumber daya yang memadai untuk penyusunan, penerapan, dan perbaikan berkelanjutan SJPH.",
+      "Pelaku usaha bertanggung jawab menetapkan dan melaporkan Penyelia Halal sesuai persyaratan peraturan perundang-undangan.",
+      "Pelaku usaha bertanggung jawab mematuhi peraturan perundang-undangan tentang Penyelenggaraan JPH, menggunakan bahan halal, dan melaksanakan PPH sesuai ketentuan peraturan perundang-undangan.",
+      "Pelaku usaha bertanggung jawab memastikan kebijakan halal dipahami dan diterapkan oleh seluruh personel, mensosialisasikannya kepada seluruh pihak terkait, dan melaksanakannya secara konsisten.",
+      "Pelaku usaha dapat menetapkan tim manajemen halal yang melibatkan seluruh pihak terkait dan memastikan personel termasuk pemasok, mitra, dan distributor menjaga integritas JPH."
+    ]
+  },
+  {
+    "question": "Bagaimana cara mensosialisasikan kebijakan halal ke semua pihak terkait?",
+    "documents": [
+      "keputusan-kepala-bpjph-382-2026",
+      "keputusan-kepala-bpjph-375-2026",
+      "keputusan-kepala-bpjph-376-2026",
+      "keputusan-kepala-bpjph-377-2026"
+    ],
+    "facts": [
+      "Kebijakan halal harus disosialisasikan dan dikomunikasikan kepada seluruh pihak terkait (stakeholder) agar mereka memahami bahwa Pelaku Usaha berkomitmen menghasilkan Jasa Pengolahan halal secara konsisten.",
+      "Sosialisasi kebijakan halal dapat dilakukan dengan berbagai media, antara lain rapat, pelatihan, media sosial, poster, banner, surat, kontrak, dan/atau bentuk sosialisasi lainnya."
+    ]
+  },
+  {
+    "question": "Berapa kali monitoring dan evaluasi pedoman SJPH dilakukan setahun?",
+    "documents": [
+      "keputusan-kepala-bpjph-374-2026",
+      "keputusan-kepala-bpjph-376-2026",
+      "keputusan-kepala-bpjph-373-2026",
+      "keputusan-kepala-bpjph-382-2026",
+      "keputusan-kepala-bpjph-371-2026",
+      "keputusan-kepala-bpjph-381-2026"
+    ],
+    "facts": [
+      "Monitoring dan evaluasi pedoman SJPH dilakukan paling sedikit 1 (satu) kali dalam 1 (satu) tahun."
+    ]
+  },
+  {
+    "question": "Apakah bangkai ikan dan belalang halal?",
+    "documents": [
+      "keputusan-kepala-bpjph-381-2026",
+      "keputusan-kepala-bpjph-371-2026",
+      "keputusan-kepala-bpjph-370-2026"
+    ],
+    "facts": [
+      "Bangkai ikan dan bangkai belalang termasuk bangkai hewan yang halal."
+    ]
+  },
+  {
+    "question": "hewan air apa saja yang halal",
+    "documents": [
+      "keputusan-kepala-bpjph-381-2026",
+      "keputusan-kepala-bpjph-371-2026",
+      "keputusan-kepala-bpjph-370-2026"
+    ],
+    "facts": [
+      "Semua hewan air yang hanya hidup di air halal."
+    ]
+  },
+  {
+    "question": "Bagaimana pemisahan tempat penyimpanan produk halal dan tidak halal?",
+    "documents": [
+      "keputusan-kepala-bpjph-20-2023",
+      "keputusan-kepala-bpjph-374-2026",
+      "keputusan-kepala-bpjph-376-2026",
+      "keputusan-kepala-bpjph-373-2026"
+    ],
+    "facts": [
+      "Tempat penyimpanan produk halal dan tidak halal wajib dipisahkan.",
+      "Pemisahan dapat dilakukan dengan memasang pembatas fisik berupa sekat ruangan atau tembok, baik permanen maupun semi permanen.",
+      "Pemisahan harus memastikan barang tidak halal tidak mengontaminasi barang halal, baik secara fisik, biologi maupun kimia.",
+      "Barang tidak halal tidak boleh ditempatkan di atas barang halal untuk mencegah kontaminasi.",
+      "Jika lokasi penyimpanan barang halal dan tidak halal berdekatan, wajib diberi penanda (sign) yang jelas pada tempat penyimpanan barang tidak halal."
+    ]
+  },
+  {
+    "question": "Bagaimana cara menyucikan alat produksi yang terkena najis mughallazah?",
+    "documents": [
+      "keputusan-kepala-bpjph-20-2023",
+      "keputusan-kepala-bpjph-370-2026",
+      "keputusan-kepala-bpjph-381-2026",
+      "keputusan-kepala-bpjph-374-2026"
+    ],
+    "facts": [
+      "Alat produksi yang terkena najis mughallazah disucikan dengan disertu, yaitu dicuci dengan air sebanyak 7 kali, salah satunya dengan tanah/debu atau penggantinya yang memiliki daya pembersih yang sama.",
+      "Alat produksi keras yang tidak menyerap najis dan rusak bila terkena air, jika terkena najis mughallazah, dapat disucikan dengan selain air dan tidak dipersyaratkan dicuci 7 kali."
+    ]
+  },
+  {
+    "question": "cuci najis berat pakai air berapa kali",
+    "documents": [
+      "keputusan-kepala-bpjph-20-2023",
+      "keputusan-kepala-bpjph-370-2026",
+      "keputusan-kepala-bpjph-381-2026",
+      "keputusan-kepala-bpjph-374-2026"
+    ],
+    "facts": [
+      "Najis berat (mughallazhah), seperti najis babi dan anjing, disucikan dengan dicuci menggunakan air sebanyak 7 kali.",
+      "Salah satu dari 7 kali pencucian najis berat harus menggunakan tanah/debu atau bahan penggantinya yang memiliki daya pembersih yang sama."
+    ]
+  },
+  {
+    "question": "Bolehkah peralatan dipakai bergantian untuk produk babi dan non babi?",
+    "documents": [
+      "keputusan-kepala-bpjph-371-2026",
+      "keputusan-kepala-bpjph-381-2026",
+      "keputusan-kepala-bpjph-20-2023",
+      "keputusan-kepala-bpjph-374-2026"
+    ],
+    "facts": [
+      "Peralatan tidak boleh digunakan secara bergantian antara produk babi dan non babi.",
+      "Larangan penggunaan bergantian peralatan antara produk babi dan non babi tetap berlaku meskipun peralatan sudah melalui proses sterilisasi."
+    ]
+  },
+  {
+    "question": "wajib punya dokumen alur proses produksi?",
+    "documents": [
+      "keputusan-kepala-bpjph-371-2026",
+      "keputusan-kepala-bpjph-381-2026",
+      "keputusan-kepala-bpjph-20-2023",
+      "keputusan-kepala-bpjph-374-2026"
+    ],
+    "facts": [
+      "Pelaku Usaha wajib menyiapkan dokumen alur proses produksi."
+    ]
+  },
+  {
+    "question": "Bagaimana ketentuan kulit hewan yang disamak untuk bahan produk halal?",
+    "documents": [
+      "keputusan-kepala-bpjph-374-2026",
+      "keputusan-kepala-bpjph-373-2026"
+    ],
+    "facts": [
+      "Kulit hewan, baik dari hewan halal maupun haram, harus disucikan melalui proses penyamakan sebelum digunakan sebagai bahan produk, kecuali kulit babi, anjing, dan yang lahir dari keduanya atau salah satunya.",
+      "Kesucian kulit samak dapat dijamin dengan sertifikat halal dan/atau dokumen pendukung berupa sumber kulit dan bahan yang digunakan dalam proses penyamakan."
+    ]
+  },
+  {
+    "question": "SNI apa yang menjadi acuan sistem manajemen halal?",
+    "documents": [
+      "keputusan-kepala-bpjph-370-2026",
+      "keputusan-kepala-bpjph-377-2026",
+      "keputusan-kepala-bpjph-382-2026"
+    ],
+    "facts": [
+      "SNI 99001 tentang Sistem Manajemen Halal menjadi acuan normatif untuk sistem manajemen halal."
+    ]
+  },
+  {
+    "question": "Apa yang dimaksud dengan bahan kritis?",
+    "documents": [
+      "keputusan-kepala-bpjph-20-2023"
+    ],
+    "facts": [
+      "Bahan kritis adalah bahan yang berpotensi berasal, mengandung, atau bercampur dengan bahan haram."
+    ]
+  },
+  {
+    "question": "definisi PPH",
+    "documents": [
+      "keputusan-kepala-bpjph-20-2023"
+    ],
+    "facts": [
+      "Proses Produk Halal (PPH) adalah rangkaian kegiatan untuk menjamin kehalalan produk.",
+      "PPH mencakup penyediaan bahan, pengolahan, penyimpanan, pengemasan, pendistribusian, dan penyajian produk."
+    ]
+  },
+  {
+    "question": "Apa yang dimaksud dengan produk ruahan?",
+    "documents": [
+      "keputusan-kepala-bpjph-381-2026"
+    ],
+    "facts": [
+      "Produk ruahan adalah bahan atau produk yang telah selesai diolah dan tinggal memerlukan kegiatan pengemasan untuk menjadi produk jadi."
+    ]
+  },
+  {
+    "question": "Berapa kali monitoring dan evaluasi pedoman SJPH barang gunaan dilakukan setahun?",
+    "documents": [
+      "keputusan-kepala-bpjph-374-2026"
+    ],
+    "facts": [
+      "Monitoring dan evaluasi terhadap relevansi pedoman SJPH Barang Gunaan dilakukan minimal 1 (satu) kali dalam 1 (satu) tahun."
+    ]
+  },
+  {
+    "question": "monitoring evaluasi SJPH suplemen kesehatan",
+    "documents": [
+      "keputusan-kepala-bpjph-371-2026"
+    ],
+    "facts": [
+      "Monitoring dan evaluasi relevansi pedoman SJPH Obat Bahan Alam, Obat Kuasi, dan Suplemen Kesehatan dilakukan oleh BPJPH dan pemangku kepentingan lainnya paling sedikit 1 kali dalam 1 tahun.",
+      "Aspek yang dipertimbangkan dalam monitoring dan evaluasi meliputi penerapan di lapangan, perkembangan ilmu dan teknologi, perubahan peraturan perundang-undangan, dan kompetensi sumber daya manusia.",
+      "Hasil monitoring dan evaluasi dijadikan dasar untuk memperbaiki pedoman.",
+      "Pelaku usaha wajib melakukan audit internal minimal 1 kali dalam 1 tahun untuk memantau penerapan SJPH.",
+      "Pelaku usaha wajib melakukan kaji ulang manajemen minimal 1 kali dalam 1 tahun untuk mengevaluasi penerapan SJPH.",
+      "Pelaku usaha harus memiliki prosedur audit internal dan kaji ulang manajemen."
+    ]
+  },
+  {
+    "question": "Apa tujuan pedoman SJPH obat bahan alam, obat kuasi, dan suplemen kesehatan?",
+    "documents": [
+      "keputusan-kepala-bpjph-371-2026"
+    ],
+    "facts": [
+      "Tujuan pedoman ini adalah menjadi panduan dalam pengajuan sertifikasi halal obat bahan alam, obat kuasi, dan suplemen kesehatan.",
+      "Tujuan pedoman ini adalah terwujudnya obat bahan alam, obat kuasi, dan suplemen kesehatan yang terjamin kehalalannya sesuai pemenuhan kriteria SJPH.",
+      "Tujuan pedoman ini adalah terwujudnya kepatuhan terhadap regulasi dan standar melalui penerapan pedoman yang sesuai dengan Undang-Undang Jaminan Produk Halal."
+    ]
+  },
+  {
+    "question": "Peraturan BPOM apa saja yang menjadi dasar pedoman SJPH obat bahan alam?",
+    "documents": [
+      "keputusan-kepala-bpjph-371-2026"
+    ],
+    "facts": [
+      "Peraturan BPOM Nomor 25 Tahun 2021 tentang Penerapan Cara Pembuatan Obat Tradisional yang Baik menjadi acuan normatif pedoman SJPH obat bahan alam.",
+      "Peraturan BPOM Nomor 25 Tahun 2023 tentang Kriteria dan Tata Laksana Registrasi Obat Bahan Alam menjadi dasar pedoman SJPH obat bahan alam.",
+      "Peraturan BPOM Nomor 29 Tahun 2023 tentang Persyaratan Keamanan dan Mutu Obat Bahan Alam menjadi dasar pedoman SJPH obat bahan alam.",
+      "Peraturan BPOM Nomor 10 Tahun 2024 tentang Penandaan Obat Bahan Alam, Obat Kuasi, dan Suplemen Kesehatan menjadi dasar pedoman SJPH obat bahan alam.",
+      "Peraturan BPOM Nomor 26 Tahun 2025 tentang Kajian Risiko Penggunaan Bahan Baku dalam Obat Bahan Alam, Suplemen Kesehatan, Obat Kuasi, dan Kosmetik Sediaan Tertentu menjadi dasar pedoman SJPH obat bahan alam."
+    ]
+  },
+  {
+    "question": "Apa syarat bahan aktif pada obat bahan alam dan suplemen kesehatan?",
+    "documents": [
+      "keputusan-kepala-bpjph-371-2026"
+    ],
+    "facts": [
+      "Bahan aktif wajib berasal dari Bahan yang halal.",
+      "Bahan aktif wajib tidak Najis dan tidak dihasilkan melalui proses yang bertentangan dengan ketentuan syariat Islam.",
+      "Mikroba atau Produk mikrobial yang memanfaatkan unsur babi sebagai media pertumbuhan hukumnya haram."
+    ]
+  },
+  {
+    "question": "Apa yang dimaksud dengan komitmen dan tanggung jawab dalam SJPH jasa pengolahan?",
+    "documents": [
+      "keputusan-kepala-bpjph-382-2026"
+    ],
+    "facts": [
+      "Komitmen dan tanggung jawab adalah pernyataan tertulis dari Pelaku Usaha untuk menerapkan dan mengembangkan kriteria SJPH secara konsisten dan berkesinambungan.",
+      "Komitmen dan tanggung jawab mencakup kewajiban Pelaku Usaha untuk meminimalkan dan menghilangkan segala sesuatu yang tidak halal, serta menyesuaikan dengan peraturan perundang-undangan.",
+      "Pelaku Usaha mewujudkan komitmen dan tanggung jawab dengan menetapkan kebijakan halal dan memperbaikinya bila ditemukan ketidaksesuaian dengan persyaratan."
+    ]
+  },
+  {
+    "question": "Bagaimana sosialisasi kebijakan halal untuk jasa pengolahan dilakukan?",
+    "documents": [
+      "keputusan-kepala-bpjph-382-2026"
+    ],
+    "facts": [
+      "Kebijakan halal disosialisasikan dan dikomunikasikan kepada seluruh pihak terkait (stakeholder) pada jasa pengolahan.",
+      "Sosialisasi ditujukan agar seluruh pemangku kepentingan memahami bahwa Pelaku Usaha berkomitmen menghasilkan Jasa Pengolahan halal secara konsisten.",
+      "Sosialisasi dapat dilakukan melalui berbagai media, antara lain rapat, pelatihan, media sosial, poster, banner, surat, kontrak, dan/atau bentuk sosialisasi lainnya."
+    ]
+  },
+  {
+    "question": "Apakah jasad renik PRG boleh disisipi gen babi?",
+    "documents": [
+      "keputusan-kepala-bpjph-372-2026"
+    ],
+    "facts": [
+      "Jasad renik PRG yang digunakan untuk membuat Produk dengan metode rekayasa genetik tidak boleh disisipi gen yang berasal dari babi atau manusia."
+    ]
+  },
+  {
+    "question": "media pertumbuhan jasad renik PRG harus pakai bahan apa",
+    "documents": [
+      "keputusan-kepala-bpjph-372-2026"
+    ],
+    "facts": [
+      "Media pertumbuhan jasad renik PRG harus menggunakan Bahan yang suci dan halal, terutama jika jasad renik PRG diperoleh tanpa pemisahan dari media pertumbuhannya.",
+      "Jasad renik PRG yang memanfaatkan unsur babi sebagai media pertumbuhan hukumnya haram.",
+      "Jasad renik PRG yang tumbuh pada media yang terkena Najis hanya halal jika dipisahkan dari medianya lalu disucikan, atau disucikan secara syar'i dengan air mutlak minimal dua qullah (270 liter)."
+    ]
+  },
+  {
+    "question": "Apa persyaratan area karantina untuk barang yang terkontaminasi?",
+    "documents": [
+      "keputusan-kepala-bpjph-406-2026"
+    ],
+    "facts": [
+      "Tersedia area karantina untuk barang yang masih dalam proses penentuan status terkontaminasi.",
+      "Tersedia area khusus untuk barang yang terkontaminasi dan area khusus untuk barang yang mengalami kerusakan kualitas.",
+      "Tersedia area penanganan limbah dari barang yang terkontaminasi atau barang yang mengalami kerusakan kualitas."
+    ]
+  },
+  {
+    "question": "proses pengemasan harus pertimbangkan kontaminasi apa saja",
+    "documents": [
+      "keputusan-kepala-bpjph-406-2026"
+    ],
+    "facts": [
+      "Proses pengemasan harus mempertimbangkan potensi kontaminasi fisik, kimia, dan biologi."
+    ]
+  },
+  {
+    "question": "Bagaimana tingkat risiko kontaminasi dan skala kemungkinannya?",
+    "documents": [
+      "keputusan-kepala-bpjph-406-2026"
+    ],
+    "facts": [
+      "Tingkat risiko kontaminasi dihitung dengan Risk Score = Severity x Likelihood, masing-masing bernilai 1 sampai 5.",
+      "Severity (tingkat keparahan) skala 1: tidak terjadi kontaminasi; 2: kontaminasi minor (najis mutawasitah, kadar air rendah, hanya sebagian produk); 3: kontaminasi sedang (najis mutawasitah, kadar air tinggi, hanya sebagian produk); 4: kontaminasi tinggi (najis mughallazah, kadar air rendah, seluruh produk); 5: kontaminasi ekstrem (najis mughallazah, kadar air tinggi, seluruh produk).",
+      "Likelihood (kemungkinan) skala 1: sangat jarang; 2: jarang; 3: kadang-kadang; 4: sering; 5: hampir pasti, dan nilainya ditentukan oleh Pelaku Usaha dan Auditor berdasarkan data kejadian.",
+      "Risk score 12 atau lebih termasuk Medium Risk, sedangkan skor di bawah itu termasuk Low Risk.",
+      "Barang segar asal hewan tidak halal (babi, anjing dan turunannya) di fasilitas pendingin atau basah langsung dikategorikan High Risk."
+    ]
+  },
+  {
+    "question": "Apa hak dan kewajiban LHLN yang telah diakreditasi?",
+    "documents": [
+      "peraturan-bpjph-3-2023"
+    ],
+    "facts": [
+      "LHLN yang telah diakreditasi berhak menerbitkan dan mencabut sertifikat halal yang diterbitkannya, serta memberlakukan label halal Indonesia dan logo halal miliknya pada produk bersertifikat yang akan diekspor ke wilayah NKRI.",
+      "LHLN yang telah diakreditasi berhak memperoleh informasi tentang perubahan persyaratan akreditasi dan/atau penilaian kesesuaian.",
+      "LHLN yang telah diakreditasi berhak mengajukan keluhan dan banding kepada BPJPH, serta mengajukan permohonan penambahan, pengurangan, pembekuan, dan pencabutan lingkup kompetensi.",
+      "LHLN yang telah diakreditasi wajib memenuhi kriteria dan persyaratan akreditasi dan/atau penilaian kesesuaian, menyesuaikan diri jika persyaratan berubah, dan membayar biaya layanan sesuai ketentuan BPJPH.",
+      "LHLN yang telah diakreditasi wajib memberikan akses kepada tim asesmen serta kepada Kepala BPJPH dan/atau Dewan Pelaksana, menggunakan kewenangan sesuai lingkup kompetensi, dan menjamin informasi serta dokumentasi selalu termutakhir dan terkendali.",
+      "LHLN yang telah diakreditasi wajib menjaga nama baik dan reputasi BPJPH di negara asalnya dan di tingkat internasional, serta menginformasikan kepada BPJPH apabila terdapat perubahan pemenuhan persyaratan atau dokumen pendukung."
+    ]
+  },
+  {
+    "question": "Apa hak dan kewajiban HCB yang telah diakreditasi?",
+    "documents": [
+      "peraturan-bpjph-3-2023"
+    ],
+    "facts": [
+      "Hak HCB yang telah diakreditasi: menerbitkan dan mencabut sertifikat halal yang diterbitkan LHLN.",
+      "Hak HCB yang telah diakreditasi: memberlakukan penggunaan label halal Indonesia dan logo halal milik LHLN pada produk bersertifikat halal yang akan diekspor ke wilayah Negara Kesatuan Republik Indonesia.",
+      "Hak HCB yang telah diakreditasi: memperoleh informasi tentang perubahan persyaratan akreditasi dan/atau penilaian kesesuaian, mengajukan keluhan dan banding kepada BPJPH, serta mengajukan penambahan, pengurangan, pembekuan, dan pencabutan lingkup kompetensi.",
+      "Kewajiban HCB yang telah diakreditasi: memenuhi kriteria dan persyaratan akreditasi dan/atau penilaian kesesuaian serta menyesuaikan diri jika terdapat perubahan persyaratan, dan menggunakan kewenangan sesuai lingkup kompetensi yang diberikan.",
+      "Kewajiban HCB yang telah diakreditasi: menyediakan akses kepada tim asesmen, menginformasikan kepada BPJPH setiap perubahan pemenuhan persyaratan atau dokumen pendukung, dan menjamin informasi serta dokumentasi selalu termutakhir dan terkendali.",
+      "Kewajiban HCB yang telah diakreditasi: membayar biaya layanan sesuai ketentuan BPJPH, menjaga nama baik dan reputasi BPJPH di negara asal dan tingkat internasional, serta memberikan akses kepada Kepala BPJPH dan/atau Dewan Pelaksana dalam penyelesaian keluhan."
+    ]
+  },
+  {
+    "question": "Bagaimana penilaian kesesuaian lembaga halal luar negeri dilakukan?",
+    "documents": [
+      "peraturan-bpjph-3-2023"
+    ],
+    "facts": [
+      "Penilaian kesesuaian LHLN hanya diproses untuk LHLN yang memiliki akreditasi lembaga sertifikasi halal berdasarkan ISO/IEC 17065 dari lembaga akreditasi anggota IAF MLA, SMIIC, dan/atau IHAF.",
+      "Penilaian kesesuaian LHLN dilakukan dalam bentuk asesmen oleh tim asesmen LHLN yang ditugaskan oleh Kepala BPJPH untuk memenuhi standar jaminan produk halal Indonesia pada aspek teknis dan syariah.",
+      "Permohonan penilaian kesesuaian diajukan oleh pimpinan LHLN kepada Kepala BPJPH melalui SIHALAL disertai dokumen persyaratan, termasuk sertifikat akreditasi ISO/IEC 17065 bagi LHLN yang hanya mengajukan penilaian kesesuaian.",
+      "Setelah dokumen diverifikasi dan biaya dibayar, tim asesmen memeriksa keabsahan dokumen melalui reviu tanpa kunjungan, lalu melakukan pemeriksaan lapangan ke kantor LHLN, atau asesmen jarak jauh dalam keadaan atau kondisi khusus.",
+      "Hasil asesmen dinilai oleh tim penilai minimal 3 orang, dan hasil yang memenuhi persyaratan menjadi dasar penerbitan Surat Keterangan Hasil Penilaian Kesesuaian yang berlaku 4 tahun."
+    ]
+  },
+  {
+    "question": "Jika produk diproduksi di satu negara tetapi sertifikat halalnya dari LHLN negara lain, apakah boleh diregistrasi?",
+    "documents": [
+      "keputusan-kepala-bpjph-221-2025"
+    ],
+    "facts": [
+      "LHLN berwenang memeriksa, menguji, dan menerbitkan sertifikat kehalalan produk di negara setempat."
+    ]
+  },
+  {
+    "question": "Sampai kapan penahapan kewajiban bersertifikat halal bagi pelaku usaha mikro dan kecil?",
+    "documents": [
+      "peraturan-pemerintah-40-2026"
+    ],
+    "facts": [
+      "Penahapan kewajiban bersertifikat halal bagi Pelaku Usaha mikro dan kecil untuk Produk makanan, minuman, hasil sembelihan, dan jasa penyembelihan dimulai dari tanggal 17 Oktober 2019 sampai dengan tanggal 17 Oktober 2028.",
+      "Untuk Produk selain makanan, minuman, hasil sembelihan, dan jasa penyembelihan, penahapan berakhir pada tanggal 17 Oktober 2028, 17 Oktober 2029, atau 17 Oktober 2034 tergantung kategori Produknya."
+    ]
+  },
+  {
+    "question": "Kapan produk makanan dari luar negeri wajib bersertifikat halal?",
+    "documents": [
+      "peraturan-pemerintah-40-2026"
+    ],
+    "facts": [
+      "Kewajiban bersertifikat halal untuk produk makanan yang berasal dari luar negeri mulai berlaku pada tanggal 18 Oktober 2028.",
+      "Waktu pemberlakuan kewajiban tersebut ditetapkan setelah mempertimbangkan penyelesaian kerja sama saling pengakuan Sertifikat Halal."
+    ]
+  },
+  {
+    "question": "Apakah beras wajib bersertifikat halal?",
+    "documents": [
+      "keputusan-kepala-bpjph-301-2026"
+    ],
+    "facts": [
+      "Beras termasuk dalam daftar produk dan bahan yang dikecualikan dari kewajiban bersertifikat halal."
+    ]
+  },
+  {
+    "question": "Apakah tepung beras wajib bersertifikat halal?",
+    "documents": [
+      "keputusan-kepala-bpjph-387-2026"
+    ],
+    "facts": [
+      "Tepung termasuk dalam daftar jenis produk yang wajib bersertifikat halal.",
+      "Semua jenis produk dalam Lampiran Keputusan BPJPH 387/2026 wajib bersertifikat halal."
+    ]
+  },
+  {
+    "question": "Apakah daging sapi segar wajib bersertifikat halal?",
+    "documents": [
+      "keputusan-kepala-bpjph-387-2026"
+    ],
+    "facts": [
+      "Daging segar termasuk dalam kategori daging dan produk daging pada daftar jenis produk yang wajib bersertifikat halal.",
+      "Semua jenis produk dalam Lampiran Keputusan BPJPH 387/2026 wajib bersertifikat halal."
+    ]
+  },
+  {
+    "question": "Apa sanksi administratif bagi pelaku usaha yang melanggar kewajiban jaminan produk halal?",
+    "documents": [
+      "peraturan-bpjph-2-2026"
+    ],
+    "facts": [
+      "Pelaku usaha yang melanggar ketentuan penyelenggaraan jaminan produk halal dapat dikenai sanksi administratif berupa peringatan tertulis, denda administratif, pencabutan Sertifikat Halal, dan/atau penarikan barang dari peredaran.",
+      "Pelaku usaha yang tidak bersertifikat halal pada produk yang beredar setelah masa penahapan dikenai peringatan tertulis dan/atau penarikan barang dari peredaran.",
+      "Pelaku usaha yang sudah memiliki Sertifikat Halal dan melanggar ketentuan seperti tidak memberikan informasi benar, tidak memisahkan lokasi, tidak memiliki penyelia halal, tidak menjaga kehalalan produk, tidak memperbarui sertifikat, atau tidak menerapkan sistem JPH dikenai denda administratif dan/atau pencabutan Sertifikat Halal.",
+      "Pelaku usaha yang tidak melaporkan perubahan komposisi bahan, tidak mencantumkan Label Halal, atau tidak melakukan registrasi sertifikat halal luar negeri dikenai sanksi secara berjenjang mulai dari peringatan tertulis hingga penarikan barang dari peredaran.",
+      "Pelaku usaha yang tidak mencantumkan keterangan tidak halal pada produk yang mengandung bahan diharamkan dikenai peringatan tertulis."
+    ]
+  },
+  {
+    "question": "Bagaimana cara mengajukan keberatan atas pengenaan sanksi administratif?",
+    "documents": [
+      "peraturan-bpjph-2-2026"
+    ],
+    "facts": [
+      "Pelaku Usaha atau LPH yang dikenakan sanksi administratif dapat mengajukan keberatan kepada Kepala Badan dalam jangka waktu paling lama 5 (lima) Hari sejak sanksi administratif ditetapkan.",
+      "Keberatan diajukan dalam bentuk permohonan keberatan yang paling sedikit memuat identitas pemohon, alasan keberatan, keputusan yang dimohonkan, dan bukti lain yang mendukung alasan keberatan.",
+      "Pelaku Usaha hanya dapat mengajukan keberatan atas denda administratif, pencabutan Sertifikat Halal, dan/atau penarikan barang dari peredaran, sedangkan LPH hanya dapat mengajukan keberatan atas pembekuan operasional dan/atau pencabutan status akreditasi LPH.",
+      "Kepala Badan membentuk tim banding berjumlah gasal paling banyak 5 orang yang melakukan kajian paling lama 2 (dua) Hari sejak keberatan diterima, lalu Kepala Badan memberikan jawaban paling lama 1 (satu) Hari sejak hasil kajian diterima."
+    ]
+  }
+]

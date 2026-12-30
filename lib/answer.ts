@@ -21,7 +21,7 @@ function statusNote(passage: SearchResult, passages: SearchResult[]): string | u
   return `${meta.status_note}, HANYA pada: ${meta.amended_parts}. Ketentuan lainnya tidak berubah.`;
 }
 
-const MODEL = process.env.ANSWER_MODEL ?? "claude-haiku-5-5";
+export const MODEL = process.env.ANSWER_MODEL ?? "claude-haiku-5-5";
 
 export const NOT_FOUND = "TIDAK_DITEMUKAN";
 
@@ -48,13 +48,9 @@ Aturan:
 /** Everything besides the question and passages that shapes an answer, for the answer cache. */
 export const answerSettings = (language: Language) => [MODEL, systemPrompt(language)];
 
-export async function generateAnswer(
-  question: string,
-  passages: SearchResult[],
-  language: Language,
-) {
-  await meter().allowSpending();
-  const context = passages
+/** The passages as the model reads them, numbered from 1. */
+export function formatPassages(passages: SearchResult[]): string {
+  return passages
     .map((p, i) => {
       const note = statusNote(p, passages);
       const heading = p.heading ? ` | ${p.heading}` : "";
@@ -63,7 +59,14 @@ export async function generateAnswer(
       return `[${i + 1}] ${p.citation} (${p.title})${heading}${continues}${note ? ` | Status: ${note}` : ""}\n${p.content}`;
     })
     .join("\n\n");
+}
 
+export async function generateAnswer(
+  question: string,
+  passages: SearchResult[],
+  language: Language,
+) {
+  await meter().allowSpending();
   const client = new Anthropic(); // reads ANTHROPIC_API_KEY
   const message = await client.messages.create({
     model: MODEL,
@@ -73,7 +76,7 @@ export async function generateAnswer(
     messages: [
       {
         role: "user",
-        content: `<passages>\n${context}\n</passages>\n\nPertanyaan: ${question}`,
+        content: `<passages>\n${formatPassages(passages)}\n</passages>\n\nPertanyaan: ${question}`,
       },
     ],
   });

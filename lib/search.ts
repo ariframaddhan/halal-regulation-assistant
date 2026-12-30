@@ -3,6 +3,7 @@ import glossary from "@/data/glossary.json";
 import restrictedSources from "@/data/restricted_sources.json";
 import sources from "@/data/sources.json";
 import { isCutOff, nextId } from "@/lib/continuation";
+import { rerank } from "@/lib/rerank";
 import { meter } from "@/lib/usage";
 
 export type SearchResult = {
@@ -134,7 +135,11 @@ function extractTerms(question: string): string[] {
   ].slice(0, MAX_TERMS);
 }
 
-async function embedQuery(question: string): Promise<number[]> {
+/** What is embedded for a question: a stored embedding is only valid for this model and text. */
+export const embeddingKey = (question: string) => `${MODEL}: ${expandAcronyms(question)}`;
+
+/** Embeds questions in a single request, because the embedding service allows only a few a minute. */
+export async function embedQuestions(questions: string[]): Promise<number[][]> {
   const key = process.env.VOYAGE_API_KEY;
   if (!key) throw new Error("VOYAGE_API_KEY is not set");
   await meter().allowSpending();
@@ -147,7 +152,7 @@ async function embedQuery(question: string): Promise<number[]> {
       Authorization: `Bearer ${key}`,
     },
     body: JSON.stringify({
-      input: [question],
+      input: questions.map(expandAcronyms),
       model: MODEL,
       input_type: "query",
     }),
@@ -163,7 +168,9 @@ async function embedQuery(question: string): Promise<number[]> {
 
   const json = await response.json();
   meter().add(MODEL, json.usage?.total_tokens ?? 0);
-  return json.data[0].embedding as number[];
+  const embeddings: number[][] = [];
+  for (const { index, embedding } of json.data) embeddings[index] = embedding;
+  return embeddings;
 }
 
 // Keep only the question words that are rare in the documents.
@@ -204,6 +211,10 @@ function toResult(row: Row, keyword: boolean): SearchResult {
 export async function searchChunks(
   question: string,
   limit: number = RESULT_LIMIT,
+  options: {
+    storedEmbedding?: number[]; // of this question, from embedQuestions
+    rerank?: boolean; // let a model choose the passages; costs money and about 2 seconds
+  } = {},
 ): Promise<SearchResult[]> {
   const databaseUrl = process.env.DATABASE_URL;
   if (!databaseUrl) throw new Error("DATABASE_URL is not set");
@@ -213,7 +224,7 @@ export async function searchChunks(
 
   // Embedding the question and checking word rarity can happen at the same time.
   const [embedding, rareTerms] = await Promise.all([
-    embedQuery(expandAcronyms(question)),
+    options.storedEmbedding ?? embedQuestions([question]).then(([first]) => first),
     findRareTerms(sql, extractTerms(question), excluded),
   ]);
   const vector = `[${embedding.join(",")}]`;
@@ -274,54 +285,6 @@ export async function searchChunks(
     }),
   );
 
-  const results = [...fused.values()]
-    .sort((a, b) => b.rrf - a.rrf)
-    .slice(0, limit)
-    .map((item) => item.result);
-
-  // An old article must not be shown without the version that replaced it, so results from an
-  // amended regulation bring the matching passages of its amendment (beyond `limit`).
-  const amendments = new Map<string, number>(); // amendment -> lowest score to accept
-  for (const { source, score } of results) {
-    const amendment = AMENDED_BY.get(source);
-    if (!amendment || excluded.includes(amendment)) continue;
-    const minimum = score - AMENDMENT_MARGIN;
-    amendments.set(amendment, Math.max(minimum, amendments.get(amendment) ?? 0));
-  }
-  const added = await Promise.all(
-    [...amendments].map(async ([source, minimum]) => {
-      const rows = await sql`
-        SELECT id, source, citation, heading, page_start, page_end, content,
-               1 - (embedding <=> ${vector}::vector) AS score
-        FROM chunks
-        WHERE kind = 'content' AND source = ${source}
-        ORDER BY (embedding <=> ${vector}::vector) + 0
-        LIMIT ${AMENDMENT_LIMIT}
-      `;
-      return rows.map((row) => toResult(row, false)).filter((r) => r.score >= minimum);
-    }),
-  );
-
-  // The definition of a term in the question often scores too low to be found by the search, but
-  // the answer may depend on it. Many regulations repeat it: take the one closest to the question.
-  const definitions = await Promise.all(
-    DEFINED_TERMS.filter(({ asked }) => asked.test(question))
-      .map(({ acronym }) => definitionPattern(acronym))
-      .filter((pattern) => !results.some((r) => new RegExp(pattern, "i").test(r.content)))
-      .slice(0, DEFINITION_LIMIT)
-      .map(async (pattern) => {
-        const rows = await sql`
-          SELECT id, source, citation, heading, page_start, page_end, content,
-                 1 - (embedding <=> ${vector}::vector) AS score
-          FROM chunks
-          WHERE kind = 'content' AND source <> ALL(${excluded}::text[]) AND content ~* ${pattern}
-          ORDER BY (embedding <=> ${vector}::vector) + 0
-          LIMIT 1
-        `;
-        return rows.map((row) => toResult(row, false));
-      }),
-  );
-
   const products = ASKS_OBLIGATION.test(question)
     ? extractTerms(question).filter((term) => !NOT_A_PRODUCT.has(term))
     : [];
@@ -371,14 +334,70 @@ export async function searchChunks(
         ])
       : [noRows, noRows];
   const mandatory = [...clauses, ...categories].map((row) => toResult(row, true));
+  const lookups = [...exemptions.map((row) => toResult(row, true)), ...mandatory];
+
+  const candidates = [...fused.values()].sort((a, b) => b.rrf - a.rrf).map((item) => item.result);
+  const reranked = options.rerank
+    ? await rerank(
+        question,
+        [
+          ...candidates.slice(0, CANDIDATES).filter((c) => !lookups.some((l) => l.id === c.id)),
+          ...lookups,
+        ],
+        limit,
+      )
+    : null;
+  const results = reranked ?? candidates.slice(0, limit);
+
+  // An old article must not be shown without the version that replaced it, so results from an
+  // amended regulation bring the matching passages of its amendment (beyond `limit`).
+  const amendments = new Map<string, number>(); // amendment -> lowest score to accept
+  for (const { source, score } of results) {
+    const amendment = AMENDED_BY.get(source);
+    if (!amendment || excluded.includes(amendment)) continue;
+    const minimum = score - AMENDMENT_MARGIN;
+    amendments.set(amendment, Math.max(minimum, amendments.get(amendment) ?? 0));
+  }
+  const added = await Promise.all(
+    [...amendments].map(async ([source, minimum]) => {
+      const rows = await sql`
+        SELECT id, source, citation, heading, page_start, page_end, content,
+               1 - (embedding <=> ${vector}::vector) AS score
+        FROM chunks
+        WHERE kind = 'content' AND source = ${source}
+        ORDER BY (embedding <=> ${vector}::vector) + 0
+        LIMIT ${AMENDMENT_LIMIT}
+      `;
+      return rows.map((row) => toResult(row, false)).filter((r) => r.score >= minimum);
+    }),
+  );
+
+  // The definition of a term in the question often scores too low to be found by the search, but
+  // the answer may depend on it. Many regulations repeat it: take the one closest to the question.
+  const definitions = await Promise.all(
+    DEFINED_TERMS.filter(({ asked }) => asked.test(question))
+      .map(({ acronym }) => definitionPattern(acronym))
+      .filter((pattern) => !results.some((r) => new RegExp(pattern, "i").test(r.content)))
+      .slice(0, DEFINITION_LIMIT)
+      .map(async (pattern) => {
+        const rows = await sql`
+          SELECT id, source, citation, heading, page_start, page_end, content,
+                 1 - (embedding <=> ${vector}::vector) AS score
+          FROM chunks
+          WHERE kind = 'content' AND source <> ALL(${excluded}::text[]) AND content ~* ${pattern}
+          ORDER BY (embedding <=> ${vector}::vector) + 0
+          LIMIT 1
+        `;
+        return rows.map((row) => toResult(row, false));
+      }),
+  );
 
   const unique = new Map<string, SearchResult>();
   for (const r of [
     ...results,
     ...added.flat(),
     ...definitions.flat(),
-    ...exemptions.map((row) => toResult(row, true)),
-    ...mandatory,
+    ...lookups, // also when the model did not choose them
   ]) {
     if (!unique.has(r.id)) unique.set(r.id, r);
   }

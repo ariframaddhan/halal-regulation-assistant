@@ -11,7 +11,7 @@ import type { SearchResult } from "@/lib/search";
 // An answer is reused for the same question in the same language, until it is a week old, the
 // model, the prompt or a file in data/ changes, or embed.py stores new passages.
 
-const VERSION = 6; // raise this after changing how lib/search.ts finds passages
+const VERSION = 8; // raise this after changing how lib/search.ts, passages.ts or rerank.ts finds passages
 const MAX_AGE_DAYS = 7;
 
 const DATA = JSON.stringify([sources, restrictedSources, glossary]);

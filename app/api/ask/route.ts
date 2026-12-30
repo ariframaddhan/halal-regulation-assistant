@@ -5,14 +5,13 @@ import { generateAnswer } from "@/lib/answer";
 import { findAnswer, storeAnswer, type CachedAnswer } from "@/lib/answer-cache";
 import type { Language } from "@/lib/preferences";
 import { questionLanguage } from "@/lib/language";
+import { findPassages } from "@/lib/passages";
 import { checkRateLimit, formatResetTime, refundGuest } from "@/lib/rate-limit";
-import { MIN_SCORE, RateLimitError, searchChunks, WEAK_SCORE } from "@/lib/search";
-import { translateQuestion } from "@/lib/translate";
+import { MIN_SCORE, RateLimitError, WEAK_SCORE } from "@/lib/search";
 import { metered, SpendCapError, type Meter } from "@/lib/usage";
 
 export const maxDuration = 30;
 
-const PASSAGES_FOR_ANSWER = 6;
 const ID = /^[\w-]{1,40}$/; // ids made by the browser, see lib/history.ts
 
 const messages = {
@@ -45,12 +44,7 @@ async function findNewAnswer(
   language: Language,
   meter: Meter,
 ): Promise<CachedAnswer> {
-  const found = await meter.time("searchMs", async () => {
-    // The documents are in Indonesian, and so is the best question to search them with.
-    const query = language === "en" ? await translateQuestion(question) : question;
-    return searchChunks(query, PASSAGES_FOR_ANSWER);
-  });
-  const results = found.filter((r) => r.score >= MIN_SCORE || r.keyword || r.continues);
+  const results = await findPassages(question, language, meter);
 
   // Nothing relevant: skip the model entirely (costs nothing).
   if (results.length === 0) return { answer: null, results: [] };
