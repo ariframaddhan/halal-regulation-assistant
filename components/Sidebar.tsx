@@ -91,7 +91,7 @@ export default function Sidebar({ entries, loggedIn, ownerLink, selectedId, onSe
         onClick={() => setOpen(true)}
         aria-label={t.open}
         aria-expanded={open}
-        className={`fixed top-[calc(var(--notice-height)+0.75rem)] left-3 z-20 rounded-lg border border-zinc-200 bg-background p-2 md:hidden dark:border-zinc-800 ${focusRing}`}
+        className={`fixed top-3 left-3 z-20 rounded-lg border border-zinc-200 bg-background p-2 md:hidden dark:border-zinc-800 ${focusRing}`}
       >
         <Icon path="M4 6h16M4 12h16M4 18h16" />
       </button>
@@ -106,7 +106,7 @@ export default function Sidebar({ entries, loggedIn, ownerLink, selectedId, onSe
 
       <aside
         aria-label={t.label}
-        className={`fixed inset-y-0 left-0 z-40 flex h-dvh w-72 shrink-0 flex-col border-r border-zinc-200 bg-zinc-50 p-3 transition-[translate,visibility] md:visible md:sticky md:top-(--notice-height) md:h-[calc(100dvh-var(--notice-height))] md:z-auto md:w-64 md:translate-x-0 dark:border-zinc-800 dark:bg-zinc-900 ${
+        className={`fixed inset-y-0 left-0 z-40 flex h-dvh w-72 shrink-0 flex-col border-r border-zinc-200 bg-zinc-50 p-3 transition-[translate,visibility] md:visible md:sticky md:top-0 md:z-auto md:w-64 md:translate-x-0 dark:border-zinc-800 dark:bg-zinc-900 ${
           open ? "visible translate-x-0" : "invisible -translate-x-full"
         }`}
       >

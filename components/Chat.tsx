@@ -6,6 +6,7 @@ import AccountNav from "@/components/AccountNav";
 import Answer from "@/components/Answer";
 import Progress from "@/components/Progress";
 import Sidebar from "@/components/Sidebar";
+import UnofficialNotice from "@/components/UnofficialNotice";
 import { EVENT_STREAM, readEvents } from "@/lib/ask-events";
 import { authClient } from "@/lib/auth/client";
 import {
@@ -172,7 +173,7 @@ export default function Chat({ children }: { children: ReactNode }) {
                 {entries.map((entry) => {
                   const results = entry.results ?? [];
                   return (
-                    <section key={entry.id} id={`q-${entry.id}`} className="scroll-mt-[calc(var(--notice-height)+5rem)] last:min-h-[calc(100dvh-13.5rem-var(--notice-height))]">
+                    <section key={entry.id} id={`q-${entry.id}`} className="scroll-mt-20 last:min-h-[calc(100dvh-13.5rem-var(--notice-height))]">
                       <p className="rounded-lg bg-brand-600 px-4 py-3 text-white">{entry.question}</p>
 
                       {entry.status === "loading" && !entry.answer && <Progress entry={entry} />}
@@ -212,7 +213,7 @@ export default function Chat({ children }: { children: ReactNode }) {
               e.preventDefault();
               ask(question);
             }}
-            className={`pb-4 ${empty ? "relative" : "sticky bottom-0 mt-auto bg-background pt-2"}`}
+            className={`pb-4 ${empty ? "relative" : "sticky bottom-(--notice-height) mt-auto bg-background pt-2"}`}
           >
             <textarea
               ref={input}
@@ -253,6 +254,7 @@ export default function Chat({ children }: { children: ReactNode }) {
             </button>
           </form>
         </main>
+        <UnofficialNotice position="bottom" />
       </div>
     </div>
   );

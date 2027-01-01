@@ -56,7 +56,7 @@ export default function AccountNav({ user, isPending, isEmployee }: Props) {
   }
 
   return (
-    <header className="sticky top-(--notice-height) z-10 bg-background">
+    <header className="sticky top-0 z-10 bg-background">
       <nav
         aria-label={t.label}
         className="flex h-14 items-center justify-end gap-2 pr-4 pl-16 text-sm font-medium"

@@ -30,7 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: PREFERENCES_SCRIPT }} />
       </head>
       <body className="min-h-full flex flex-col">
-        <UnofficialNotice />
+        <UnofficialNotice position="top" />
         {children}
       </body>
     </html>
