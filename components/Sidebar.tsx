@@ -18,8 +18,10 @@ const texts = {
     clear: "Hapus semua",
     confirmClear: "Hapus semua riwayat pertanyaan?",
     deleteFailed: "Riwayat gagal dihapus. Silakan coba lagi.",
-    guestNote: "Riwayat hanya tersimpan di browser ini.",
+    guestNote: "Riwayat tersimpan di browser ini.",
     accountNote: "Riwayat tersimpan di akun Anda.",
+    logNote:
+      "Untuk memperbaiki layanan ini, pertanyaan, jawaban, dan penilaian juga dicatat tanpa nama Anda selama 90 hari, termasuk yang Anda hapus dari riwayat.",
   },
   en: {
     label: "Question history",
@@ -32,8 +34,10 @@ const texts = {
     clear: "Delete all",
     confirmClear: "Delete all your question history?",
     deleteFailed: "Could not delete the history. Please try again.",
-    guestNote: "History is only saved in this browser.",
+    guestNote: "History is saved in this browser.",
     accountNote: "History is saved in your account.",
+    logNote:
+      "To improve this service, questions, answers and ratings are also recorded without your name for 90 days, including those you delete from your history.",
   },
 };
 
@@ -195,6 +199,7 @@ export default function Sidebar({ entries, loggedIn, ownerLink, selectedId, onSe
 
         <div className="mt-3 px-3 text-xs text-zinc-600 dark:text-zinc-400">
           <p>{loggedIn ? t.accountNote : t.guestNote}</p>
+          <p className="mt-1">{t.logNote}</p>
           {entries.length > 0 && (
             <button
               type="button"

@@ -23,6 +23,8 @@ export type Entry = {
   results?: Result[];
   message?: string;
   needsAccount?: boolean; // the guest limit was reached
+  logId?: string; // sent back with the rating; not kept in an account's history
+  useful?: boolean; // the visitor's rating
 };
 
 const STORAGE_KEY = "riwayat-pertanyaan";

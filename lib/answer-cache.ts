@@ -3,8 +3,9 @@ import { neon } from "@neondatabase/serverless";
 import glossary from "@/data/glossary.json";
 import restrictedSources from "@/data/restricted_sources.json";
 import sources from "@/data/sources.json";
-import { answerSettings } from "@/lib/answer";
+import { answerSettings, MODEL } from "@/lib/answer";
 import type { Language } from "@/lib/preferences";
+import { MODEL as RERANK_MODEL } from "@/lib/rerank";
 import type { SearchResult } from "@/lib/search";
 
 // Answers to questions asked before, in the `answer_cache` table (see scripts/usage.mjs).
@@ -15,6 +16,16 @@ const VERSION = 8; // raise this after changing how lib/search.ts, passages.ts o
 const MAX_AGE_DAYS = 7;
 
 const DATA = JSON.stringify([sources, restrictedSources, glossary]);
+
+const fingerprint = (value: unknown) =>
+  createHash("sha256").update(JSON.stringify(value)).digest("hex").slice(0, 8);
+
+/** What an answer is made with, for the question log: a changed fingerprint means a changed prompt or search. */
+export const ANSWER_VERSION = {
+  model: MODEL,
+  prompt: fingerprint([answerSettings("id")[1], answerSettings("en")[1]]),
+  search: `${VERSION}-${fingerprint([RERANK_MODEL, DATA])}`,
+};
 
 export type CachedAnswer = { answer: string | null; results: SearchResult[] };
 

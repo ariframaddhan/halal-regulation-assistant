@@ -157,6 +157,10 @@ Log in as `OWNER_EMAIL` and open `/dashboard`. An evaluation asks the 50 test qu
 | Context recall | Were the expected facts found? |
 | Retrieval hit rate | Was an expected document found? |
 
+The Log tab (`/dashboard/log`) shows what visitors really ask, with the cost, speed, errors, version and
+the visitor's rating of each answer. Questions are kept for 90 days, without who asked them. A database
+from before this page existed needs `scripts/usage.mjs setup` once more.
+
 A run costs roughly $0.30 and stops at half of the spending caps, so visitors can still ask questions.
 
 ## Project structure

@@ -99,20 +99,23 @@ export class Meter {
     }
   }
 
-  /** Saves one row, without the question or who asked it. */
-  async save() {
-    if (!this.outcome && this.costUsd === 0) return; // refused before anything was done
+  /** Saves one row, without the question or who asked it. Returns its id, or null when nothing was saved. */
+  async save(): Promise<string | null> {
+    if (!this.outcome && this.costUsd === 0) return null; // refused before anything was done
     try {
-      await db()`
+      const [row] = await db()`
         INSERT INTO usage (kind, tier, outcome, cached, input_tokens, output_tokens, cost_usd,
                            latency_ms, search_ms, answer_ms)
         VALUES (${this.kind}, ${this.tier}, ${this.outcome}, ${this.cached}, ${this.inputTokens},
                 ${this.outputTokens}, ${this.costUsd}, ${this.latencyMs}, ${this.searchMs},
                 ${this.answerMs})
+        RETURNING id
       `;
+      return String(row.id);
     } catch (error) {
       // The visitor should still get their answer.
       console.error("Saving usage failed", error);
+      return null;
     }
   }
 }
@@ -126,12 +129,17 @@ export function meter(): Meter {
   return active;
 }
 
-/** Handles a request and saves what it cost, also when it fails. */
-export async function metered<T>(kind: Kind, handle: (meter: Meter) => Promise<T>): Promise<T> {
+/** Handles a request and saves what it cost, also when it fails. `onSaved` then gets the id of the row. */
+export async function metered<T>(
+  kind: Kind,
+  handle: (meter: Meter) => Promise<T>,
+  onSaved?: (usageId: string) => Promise<void>,
+): Promise<T> {
   const active = new Meter(kind);
   try {
     return await current.run(active, () => handle(active));
   } finally {
-    await active.save();
+    const usageId = await active.save();
+    if (usageId) await onSaved?.(usageId);
   }
 }

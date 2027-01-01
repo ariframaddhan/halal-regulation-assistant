@@ -1,6 +1,6 @@
 // What the site costs and how fast it answers, from the `usage` table filled by lib/usage.ts.
 //
-//   node --env-file=.env.local scripts/usage.mjs setup         creates `usage`, `answer_cache` and the evaluation tables
+//   node --env-file=.env.local scripts/usage.mjs setup         creates `usage`, `question_log`, `answer_cache` and the evaluation tables
 //   node --env-file=.env.local scripts/usage.mjs report [days] the last days, 7 by default
 //   node --env-file=.env.local scripts/usage.mjs clear-cache   forgets the saved answers
 import { neon } from "@neondatabase/serverless";
@@ -28,6 +28,22 @@ if (command === "setup") {
       answer_ms integer
     )`;
   await sql`CREATE INDEX IF NOT EXISTS usage_at ON usage (at)`;
+  // Apart from `usage`, because questions are deleted after a while and costs are not.
+  await sql`
+    CREATE TABLE IF NOT EXISTS question_log (
+      id uuid PRIMARY KEY,
+      at timestamptz NOT NULL DEFAULT now(),
+      usage_id bigint NOT NULL UNIQUE REFERENCES usage (id) ON DELETE CASCADE,
+      question text NOT NULL,
+      answer text,
+      error text,
+      app_version text NOT NULL,
+      answer_model text NOT NULL,
+      prompt_version text NOT NULL,
+      search_version text NOT NULL,
+      useful boolean
+    )`;
+  await sql`CREATE INDEX IF NOT EXISTS question_log_at ON question_log (at)`;
   await sql`
     CREATE TABLE IF NOT EXISTS answer_cache (
       key text PRIMARY KEY,

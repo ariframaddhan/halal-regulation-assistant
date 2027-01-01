@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import AccountNav from "@/components/AccountNav";
 import Answer from "@/components/Answer";
+import Feedback from "@/components/Feedback";
 import Progress from "@/components/Progress";
 import Sidebar from "@/components/Sidebar";
 import UnofficialNotice from "@/components/UnofficialNotice";
@@ -99,7 +100,12 @@ export default function Chat({ children }: { children: ReactNode }) {
           patch.answer = answer += event.text;
         } else if (event.type === "done") {
           finished = true;
-          Object.assign(patch, { status: "done", answer: event.answer, results: event.results });
+          Object.assign(patch, {
+            status: "done",
+            answer: event.answer,
+            results: event.results,
+            logId: event.logId,
+          });
         } else {
           finished = true;
           Object.assign(patch, { status: "error", message: event.error });
@@ -144,6 +150,7 @@ export default function Chat({ children }: { children: ReactNode }) {
         status: "done",
         answer: data.answer,
         results: data.results,
+        logId: data.logId,
       });
     } catch {
       updateEntry(entry.id, { status: "error", message: t.offline });
@@ -194,6 +201,7 @@ export default function Chat({ children }: { children: ReactNode }) {
                       {entry.status === "done" && results.length === 0 && (
                         <div className="mt-3 text-sm text-zinc-700 dark:text-zinc-300">
                           <p>{texts[questionLanguage(entry.question) ?? language].none}</p>
+                          <Feedback entry={entry} />
                         </div>
                       )}
 

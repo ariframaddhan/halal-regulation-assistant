@@ -10,7 +10,7 @@ export type AskEvent =
   | { type: "stage"; stage: Stage; passages?: number }
   | { type: "results"; results: Result[] } // before the first text, so that its citations work
   | { type: "text"; text: string } // the next piece of the answer
-  | { type: "done"; answer: string | null; results: Result[] } // replaces everything before it
+  | { type: "done"; answer: string | null; results: Result[]; logId: string } // replaces everything before it
   | { type: "error"; error: string };
 
 export const EVENT_STREAM = "application/x-ndjson";

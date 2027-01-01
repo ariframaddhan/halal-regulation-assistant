@@ -39,7 +39,7 @@ node --env-file=.env.local scripts/accounts.mjs setup             # creates `emp
 node --env-file=.env.local scripts/accounts.mjs add <email>       # BPJPH employee, no question limit; also remove, list
 
 # Cost, speed and saved answers
-node --env-file=.env.local scripts/usage.mjs setup                # creates `usage`, `answer_cache` and `evaluation_*`; the site needs them
+node --env-file=.env.local scripts/usage.mjs setup                # creates `usage`, `question_log`, `answer_cache` and `evaluation_*`; the site needs them
 node --env-file=.env.local scripts/usage.mjs report 7             # cost per question, latency and spending per day; also clear-cache
 
 # Retrieval checks
@@ -66,9 +66,11 @@ node --env-file=.env.local scripts/reference_facts.mjs    # drafts facts for new
 
 **Rate limiting (`lib/rate-limit.ts`)** keeps per-visitor (hashed IP) and global daily counters in Postgres, with separate limits for the `search`, `ask` (logged in, counted per user) and `guest` (1 question a day per IP) scopes. Employees skip the check.
 
-**Cost and spend cap (`lib/usage.ts`):** routes run inside `metered()`, which saves one row per request in `usage` (cost, tokens, latency; never the question or the user). These numbers are only in the database: never send them to the browser. Every paid call must do `await meter().allowSpending()` before and `meter().add(model, ...)` after; add new models to `PRICES`. The daily and monthly caps (UTC) also apply to employees.
+**Cost and spend cap (`lib/usage.ts`):** routes run inside `metered()`, which saves one row per request in `usage` (cost, tokens, latency; never the question or the user). Never send these numbers to the browser, except to the owner on `/dashboard/log`. Every paid call must do `await meter().allowSpending()` before and `meter().add(model, ...)` after; add new models to `PRICES`. The daily and monthly caps (UTC) also apply to employees.
 
 **Evaluation (`lib/evaluation.ts`, page `/dashboard`):** only for the one verified account whose email is `OWNER_EMAIL` (`isOwner` in `lib/account.ts`); everyone else, employees included, gets "not found". Only the owner sees a link to it, in the sidebar: `/api/history` sends its address to that account alone. Nothing else on the site, the browser code of other pages included, may mention it: keep it that way. It runs the "in" questions through `findPassages` and `generateAnswer`, without the answer cache, and a judge model (`JUDGE_MODEL`) scores faithfulness, answer relevance, context precision and context recall; hit rate needs no model. The page sends one request per question, so a run can be stopped and continued. Evaluations stop at half of the spend caps, so visitors still get answers. The questions are embedded together once and kept in `evaluation_embeddings`, because Voyage allows only a few requests a minute. Facts in `data/eval_references.json` are drafts written by a model, to be corrected by hand; `reference_facts.mjs` keeps those already there. Scores of runs with different judge models, judge prompts or facts can't be compared.
+
+**Question log (`lib/question-log.ts`, page `/dashboard/log`):** `/api/ask` also saves each question it handles, with its answer, error and versions, in `question_log`, linked to its row in `usage` and never to who asked. It is for the owner only, under the same rules as `/dashboard`. Rows are deleted after 90 days. `components/Sidebar.tsx` tells visitors what is saved and for how long: keep that text true. Visitors rate answers with `components/Feedback.tsx` → `/api/feedback`, which needs only the random `logId` sent with the answer; it is not in `question_history`, so an account's older answers can't be rated. A version is the answer model, a fingerprint of the prompts, and `VERSION` from `lib/answer-cache.ts` with a fingerprint of the JSON files in `data/` and the rerank model; `APP_VERSION` is the commit, set in `next.config.ts`.
 
 **Answer cache (`lib/answer-cache.ts`):** `/api/ask` reuses the answer to the same question in the same language for 7 days. Changes to the model, the prompt or the JSON files in `data/` make old answers unreachable, and `embed.py` clears them; raise `VERSION` after changing `lib/search.ts`, `lib/passages.ts` or `lib/rerank.ts`.
 
