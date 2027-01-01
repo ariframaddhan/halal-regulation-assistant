@@ -21,7 +21,7 @@ export default function UnofficialNotice({ position }: { position: "top" | "bott
   return (
     <p
       role="note"
-      className={`sticky z-20 flex h-(--notice-height) shrink-0 items-center justify-center bg-amber-100 px-4 text-xs font-medium text-amber-950 dark:bg-amber-950 dark:text-amber-100 ${position === "top" ? "top-0" : "bottom-0"}`}
+      className={`sticky z-20 flex h-(--notice-height) shrink-0 items-center justify-center bg-background px-4 text-xs font-medium text-zinc-600 dark:text-zinc-400 ${position === "top" ? "top-0" : "bottom-0"}`}
     >
       {text}
     </p>
