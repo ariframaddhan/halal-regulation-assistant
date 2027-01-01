@@ -2,6 +2,7 @@
 
 import { Fragment, type ReactNode } from "react";
 import Citation, { citationText, documentUrl, preview } from "@/components/Citation";
+import Feedback from "@/components/Feedback";
 import type { Entry, Result } from "@/lib/history";
 import { useLanguage } from "@/lib/preferences";
 import { useAnswerLanguage, useTranslation } from "@/lib/translations";
@@ -110,6 +111,7 @@ export default function Answer({ entry }: { entry: Entry }) {
           )}
         </p>
         {entry.answer && !writing && <p className="mt-3 text-xs text-zinc-500">{t.aiNote}</p>}
+        {!writing && <Feedback entry={entry} />}
       </div>
 
       {!writing && (

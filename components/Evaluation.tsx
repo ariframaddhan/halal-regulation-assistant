@@ -3,14 +3,13 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import PreferenceButtons from "@/components/PreferenceButtons";
+import DashboardHeader, { cell, formatTime, muted, percent } from "@/components/DashboardHeader";
 import type { QuestionResult, Run, Scores } from "@/lib/evaluation";
-import { useLanguage, type Language } from "@/lib/preferences";
+import { useLanguage } from "@/lib/preferences";
 
 const texts = {
   id: {
     title: "Dashboard evaluasi",
-    back: "Kembali ke asisten",
     start: "Mulai evaluasi",
     resume: "Lanjutkan evaluasi",
     stop: "Berhenti",
@@ -58,7 +57,6 @@ const texts = {
   },
   en: {
     title: "Evaluation dashboard",
-    back: "Back to the assistant",
     start: "Start an evaluation",
     resume: "Continue the evaluation",
     stop: "Stop",
@@ -122,20 +120,6 @@ const button =
   "rounded-lg px-3 py-1.5 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-50";
 const outlined = `${button} border border-zinc-300 hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-900`;
 const filled = `${button} bg-brand-600 text-white hover:bg-brand-700`;
-const muted = "text-zinc-600 dark:text-zinc-400";
-const cell = "px-3 py-2 text-right tabular-nums";
-
-const percent = (score: number | null) => (score === null ? "–" : `${Math.round(score * 100)}%`);
-
-function formatTime(iso: string, language: Language) {
-  // A fixed time zone, so that the server and the browser write the same text.
-  const formatted = new Intl.DateTimeFormat(language === "en" ? "en-GB" : "id-ID", {
-    dateStyle: "medium",
-    timeStyle: "short",
-    timeZone: "Asia/Jakarta",
-  }).format(new Date(iso));
-  return `${formatted} WIB`;
-}
 
 type ErrorCode = keyof (typeof texts)["id"]["errors"];
 type Progress = { done: number; total: number; stopping: boolean };
@@ -228,14 +212,9 @@ export default function Evaluation({ runs, run, results }: Props) {
 
   return (
     <main className="mx-auto w-full max-w-6xl px-4 pb-16">
-      <header className="flex h-14 items-center justify-between gap-2">
-        <Link href="/" className={outlined}>
-          {t.back}
-        </Link>
-        <PreferenceButtons />
-      </header>
+      <DashboardHeader page="evaluation" />
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold">{t.title}</h1>
         <div className="flex gap-2">
           {progress ? (

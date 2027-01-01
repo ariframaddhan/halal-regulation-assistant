@@ -5,7 +5,7 @@ import { meter } from "@/lib/usage";
 // Search finds the right passages but often puts others above them. A quick model reads the
 // candidates and keeps those that state the answer, best first.
 
-const MODEL = process.env.RERANK_MODEL ?? "claude-haiku-5-5";
+export const MODEL = process.env.RERANK_MODEL ?? "claude-haiku-5-5";
 const TIMEOUT_MS = 8000;
 const MIN_KEPT = 4; // the model can be wrong, so a few of the others are kept behind its choice
 

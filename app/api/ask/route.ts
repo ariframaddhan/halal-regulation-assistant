@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import Anthropic from "@anthropic-ai/sdk";
 import { after, NextResponse } from "next/server";
 import { getVisitor, saveHistory } from "@/lib/account";
@@ -7,6 +8,7 @@ import { eventStream, type AskEvent } from "@/lib/ask-events";
 import type { Language } from "@/lib/preferences";
 import { questionLanguage } from "@/lib/language";
 import { findPassages } from "@/lib/passages";
+import { saveLog, type QuestionLog } from "@/lib/question-log";
 import { checkRateLimit, formatResetTime, refundGuest } from "@/lib/rate-limit";
 import { MIN_SCORE, RateLimitError, WEAK_SCORE } from "@/lib/search";
 import { metered, SpendCapError, type Meter } from "@/lib/usage";
@@ -79,7 +81,12 @@ export function POST(request: Request) {
       resolve(events.response());
       return events.send;
     };
-    const work = metered("ask", (meter) => handle(request, meter, startStream))
+    const log: QuestionLog = { id: randomUUID(), question: null, answer: null, error: null };
+    const work = metered(
+      "ask",
+      (meter) => handle(request, meter, log, startStream),
+      (usageId) => saveLog(usageId, log),
+    )
       .then((response) => {
         if (response) resolve(response);
       }, reject)
@@ -93,6 +100,7 @@ export function POST(request: Request) {
 async function handle(
   request: Request,
   meter: Meter,
+  log: QuestionLog,
   startStream: () => (event: AskEvent) => void,
 ): Promise<Response | undefined> {
   let question = "";
@@ -148,6 +156,7 @@ async function handle(
     }
 
     guestCharged = visitor.tier === "guest";
+    log.question = question;
 
     // An earlier answer costs nothing, so it is given even when the spend cap is reached.
     const cached = await findAnswer(question, answerLanguage);
@@ -157,6 +166,7 @@ async function handle(
       cached ?? (await findNewAnswer(question, answerLanguage, meter, send!));
     if (!cached) await storeAnswer(question, answerLanguage, { answer, results });
     meter.outcome = answer === null ? "not_found" : "answered";
+    log.answer = answer;
 
     // Keep the answer in the account's history. Failing to save must not lose the answer.
     if (userId && ID.test(id) && ID.test(chatId)) {
@@ -168,7 +178,7 @@ async function handle(
     }
 
     if (send) {
-      send({ type: "done", answer, results });
+      send({ type: "done", answer, results, logId: log.id });
       return;
     }
     return NextResponse.json({
@@ -177,9 +187,11 @@ async function handle(
       weakScore: WEAK_SCORE,
       answer,
       results,
+      logId: log.id,
     });
   } catch (error) {
     meter.outcome = error instanceof SpendCapError ? "capped" : "error";
+    log.error = String(error).slice(0, 500);
     if (guestCharged) await refundGuest(request).catch(console.error);
     const busy =
       error instanceof RateLimitError ||
