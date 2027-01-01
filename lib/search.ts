@@ -214,6 +214,7 @@ export async function searchChunks(
   options: {
     storedEmbedding?: number[]; // of this question, from embedQuestions
     rerank?: boolean; // let a model choose the passages; costs money and about 2 seconds
+    onRerank?: () => void; // called when that starts
   } = {},
 ): Promise<SearchResult[]> {
   const databaseUrl = process.env.DATABASE_URL;
@@ -337,6 +338,7 @@ export async function searchChunks(
   const lookups = [...exemptions.map((row) => toResult(row, true)), ...mandatory];
 
   const candidates = [...fused.values()].sort((a, b) => b.rrf - a.rrf).map((item) => item.result);
+  if (options.rerank) options.onRerank?.();
   const reranked = options.rerank
     ? await rerank(
         question,

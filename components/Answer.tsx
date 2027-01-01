@@ -64,12 +64,20 @@ function withCitations(text: string, results: Result[]) {
   });
 }
 
-/** A finished answer and the passages it came from, in the language of the question. */
+// An answer that is still being written can stop inside a mark: hide half a citation, and show
+// half a bold text in bold.
+function closeMarks(text: string) {
+  const visible = text.replace(/ ?\[[\d, ]*$/, "").replace(/\*+$/, "");
+  return visible.split("**").length % 2 === 0 ? `${visible}**` : visible;
+}
+
+/** An answer, also while it is being written, and then the passages it came from, in the language of the question. */
 export default function Answer({ entry }: { entry: Entry }) {
   const language = useLanguage();
   const t = texts[language];
   const answerLanguage = useAnswerLanguage(entry);
   const translation = useTranslation(entry, answerLanguage);
+  const writing = entry.status === "loading";
   const originals = entry.results ?? [];
   const results = originals.map((r) => ({ ...r, ...translation.passages[r.id] }));
   const note = translation.translating
@@ -82,59 +90,75 @@ export default function Answer({ entry }: { entry: Entry }) {
 
   return (
     <>
-      <div className="mt-3 rounded-xl border border-brand-200 bg-brand-50 p-4 dark:border-brand-900 dark:bg-brand-950/40">
+      {/* aria-busy: screen readers wait for the whole answer instead of reading every piece. */}
+      <div aria-busy={writing} className="mt-3 rounded-xl border border-brand-200 bg-brand-50 p-4 dark:border-brand-900 dark:bg-brand-950/40">
         <p className="text-xs font-semibold uppercase tracking-wide text-brand-600 dark:text-brand-300">
           {t.answerLabel}
         </p>
         <p className="mt-2 whitespace-pre-line" lang={answerLanguage}>
-          {formatAnswer(translation.answer || entry.answer || t.noAnswer, results)}
+          {formatAnswer(
+            writing
+              ? closeMarks(entry.answer ?? "")
+              : translation.answer || entry.answer || t.noAnswer,
+            results,
+          )}
+          {writing && (
+            <span
+              aria-hidden="true"
+              className="ml-1 inline-block h-4 w-2 rounded-sm bg-brand-600 align-text-bottom motion-safe:animate-pulse dark:bg-brand-300"
+            />
+          )}
         </p>
-        {entry.answer && <p className="mt-3 text-xs text-zinc-500">{t.aiNote}</p>}
+        {entry.answer && !writing && <p className="mt-3 text-xs text-zinc-500">{t.aiNote}</p>}
       </div>
 
-      <h3 className="mt-5 text-sm font-semibold">{entry.answer ? t.sources : t.related}</h3>
-      {note && <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400">{note}</p>}
-      <ul className="mt-2 space-y-3">
-        {results.map((r, n) => {
-          const citation = citationText(r.citation, language);
-          const translated = r.id in translation.passages;
-          return (
-            <li key={r.id} className="rounded-xl border border-zinc-200 p-4 dark:border-zinc-800">
-              <p className="font-semibold">
-                <sup className="mr-1">{n + 1}</sup>
-                {citation}
-              </p>
-              {r.heading && (
-                <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{r.heading}</p>
-              )}
-              <details className="mt-2 text-sm">
-                <summary className="cursor-pointer text-zinc-700 dark:text-zinc-300">
-                  {preview(r.content)}
-                </summary>
-                <p className="mt-3 whitespace-pre-line">{r.content}</p>
-                {translated && (
-                  <details className="mt-3 border-l-2 border-zinc-200 pl-3 dark:border-zinc-700">
-                    <summary className="cursor-pointer font-medium">{t.original}</summary>
-                    <p lang="id" className="mt-2 whitespace-pre-line">
-                      {originals[n].content}
-                    </p>
+      {!writing && (
+        <>
+          <h3 className="mt-5 text-sm font-semibold">{entry.answer ? t.sources : t.related}</h3>
+          {note && <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400">{note}</p>}
+          <ul className="mt-2 space-y-3">
+            {results.map((r, n) => {
+              const citation = citationText(r.citation, language);
+              const translated = r.id in translation.passages;
+              return (
+                <li key={r.id} className="rounded-xl border border-zinc-200 p-4 dark:border-zinc-800">
+                  <p className="font-semibold">
+                    <sup className="mr-1">{n + 1}</sup>
+                    {citation}
+                  </p>
+                  {r.heading && (
+                    <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{r.heading}</p>
+                  )}
+                  <details className="mt-2 text-sm">
+                    <summary className="cursor-pointer text-zinc-700 dark:text-zinc-300">
+                      {preview(r.content)}
+                    </summary>
+                    <p className="mt-3 whitespace-pre-line">{r.content}</p>
+                    {translated && (
+                      <details className="mt-3 border-l-2 border-zinc-200 pl-3 dark:border-zinc-700">
+                        <summary className="cursor-pointer font-medium">{t.original}</summary>
+                        <p lang="id" className="mt-2 whitespace-pre-line">
+                          {originals[n].content}
+                        </p>
+                      </details>
+                    )}
                   </details>
-                )}
-              </details>
-              <a
-                href={documentUrl(r)}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${t.openDocument}: ${citation} (${t.newTab})`}
-                className="mt-3 inline-block text-sm font-medium text-brand-600 hover:underline dark:text-brand-300"
-              >
-                {t.openDocument}
-                {r.pageStart ? ` (${t.page} ${r.pageStart})` : ""}
-              </a>
-            </li>
-          );
-        })}
-      </ul>
+                  <a
+                    href={documentUrl(r)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${t.openDocument}: ${citation} (${t.newTab})`}
+                    className="mt-3 inline-block text-sm font-medium text-brand-600 hover:underline dark:text-brand-300"
+                  >
+                    {t.openDocument}
+                    {r.pageStart ? ` (${t.page} ${r.pageStart})` : ""}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </>
+      )}
     </>
   );
 }

@@ -1,8 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import SiteLogo from "@/components/SiteLogo";
-import { clearHistory, removeEntry, type Entry } from "@/lib/history";
+import { clearHistory, removeEntry, type Entry, type OwnerLink } from "@/lib/history";
 import { useLanguage } from "@/lib/preferences";
 
 const texts = {
@@ -59,13 +60,14 @@ function Icon({ path }: { path: string }) {
 type Props = {
   entries: Entry[];
   loggedIn: boolean;
+  ownerLink?: OwnerLink;
   selectedId: string | null;
   onSelect: (entry: Entry) => void;
   onNew: () => void;
 };
 
 /** Recent questions: a fixed column on wide screens, a drawer behind a menu button on phones. */
-export default function Sidebar({ entries, loggedIn, selectedId, onSelect, onNew }: Props) {
+export default function Sidebar({ entries, loggedIn, ownerLink, selectedId, onSelect, onNew }: Props) {
   const t = texts[useLanguage()];
   const [open, setOpen] = useState(false);
 
@@ -139,6 +141,16 @@ export default function Sidebar({ entries, loggedIn, selectedId, onSelect, onNew
           <Icon path="M12 5v14M5 12h14" />
           {t.newQuestion}
         </button>
+
+        {ownerLink && (
+          <Link
+            href={ownerLink.href}
+            className={`mt-2 flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium hover:bg-zinc-200 dark:hover:bg-zinc-800 ${focusRing}`}
+          >
+            <Icon path="M4 20h16M7 16v-5M12 16V5M17 16v-8" />
+            {ownerLink.label}
+          </Link>
+        )}
 
         <h2 className="mt-5 px-3 text-xs font-semibold text-zinc-600 dark:text-zinc-400">
           {t.recent}

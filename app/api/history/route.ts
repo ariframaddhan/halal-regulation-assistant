@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { deleteHistory, getVisitor, loadHistory } from "@/lib/account";
+import { deleteHistory, getVisitor, isOwner, loadHistory } from "@/lib/account";
 
 const notLoggedIn = () =>
   NextResponse.json({ error: "Silakan masuk terlebih dahulu." }, { status: 401 });
@@ -13,9 +13,12 @@ export async function GET() {
   try {
     const visitor = await getVisitor();
     if (visitor.tier === "guest") return notLoggedIn();
+    const [entries, owner] = await Promise.all([loadHistory(visitor.userId), isOwner()]);
     return NextResponse.json({
       tier: visitor.tier,
-      entries: await loadHistory(visitor.userId),
+      entries,
+      // Only the owner is told that this page exists: keep its address out of the browser code.
+      ...(owner && { ownerLink: { href: "/dashboard", label: "Dashboard" } }),
     });
   } catch (error) {
     return failed(error);

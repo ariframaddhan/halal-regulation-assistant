@@ -4,7 +4,9 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import AccountNav from "@/components/AccountNav";
 import Answer from "@/components/Answer";
+import Progress from "@/components/Progress";
 import Sidebar from "@/components/Sidebar";
+import { EVENT_STREAM, readEvents } from "@/lib/ask-events";
 import { authClient } from "@/lib/auth/client";
 import {
   addEntry,
@@ -47,7 +49,7 @@ export default function Chat({ children }: { children: ReactNode }) {
   const { data: session, isPending } = authClient.useSession();
   const user = session?.user ?? null;
   const userId = user?.id ?? null;
-  const { entries: history, tier } = useHistory();
+  const { entries: history, tier, ownerLink } = useHistory();
   const [chatId, setChatId] = useState<string | null>(null); // null: a new, empty chat
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [jump, setJump] = useState<{ id: string } | null>(null); // a new object on every click
@@ -79,6 +81,35 @@ export default function Chat({ children }: { children: ReactNode }) {
     input.current?.focus();
   }
 
+  /** Shows an answer while it is being written. */
+  async function follow(id: string, response: Response) {
+    let answer = "";
+    let finished = false;
+    for await (const events of readEvents(response)) {
+      // One update for everything that arrived together.
+      const patch: Partial<Entry> = {};
+      for (const event of events) {
+        if (event.type === "stage") {
+          patch.stage = event.stage;
+          patch.passages = event.passages;
+        } else if (event.type === "results") {
+          patch.results = event.results;
+        } else if (event.type === "text") {
+          patch.answer = answer += event.text;
+        } else if (event.type === "done") {
+          finished = true;
+          Object.assign(patch, { status: "done", answer: event.answer, results: event.results });
+        } else {
+          finished = true;
+          Object.assign(patch, { status: "error", message: event.error });
+        }
+      }
+      updateEntry(id, patch);
+      if (finished) return;
+    }
+    throw new Error("The connection closed before the answer was finished");
+  }
+
   async function ask(text: string) {
     const q = text.trim();
     if (q.length < 3 || busy) return;
@@ -95,6 +126,10 @@ export default function Chat({ children }: { children: ReactNode }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ question: q, id: entry.id, chatId: entry.chatId, language }),
       });
+      if (response.headers.get("Content-Type")?.startsWith(EVENT_STREAM)) {
+        await follow(entry.id, response);
+        return;
+      }
       const data = await response.json();
       if (!response.ok) {
         updateEntry(entry.id, {
@@ -119,6 +154,7 @@ export default function Chat({ children }: { children: ReactNode }) {
       <Sidebar
         entries={history}
         loggedIn={userId !== null}
+        ownerLink={ownerLink}
         selectedId={selectedId}
         onSelect={select}
         onNew={startNew}
@@ -139,9 +175,7 @@ export default function Chat({ children }: { children: ReactNode }) {
                     <section key={entry.id} id={`q-${entry.id}`} className="scroll-mt-[calc(var(--notice-height)+5rem)] last:min-h-[calc(100dvh-13.5rem-var(--notice-height))]">
                       <p className="rounded-lg bg-brand-600 px-4 py-3 text-white">{entry.question}</p>
 
-                      {entry.status === "loading" && (
-                        <p className="mt-3 text-sm text-zinc-500">{t.searching}</p>
-                      )}
+                      {entry.status === "loading" && !entry.answer && <Progress entry={entry} />}
                       {entry.status === "error" && (
                         <p className="mt-3 text-sm text-red-600 dark:text-red-400">{entry.message}</p>
                       )}
@@ -162,7 +196,8 @@ export default function Chat({ children }: { children: ReactNode }) {
                         </div>
                       )}
 
-                      {entry.status === "done" && results.length > 0 && <Answer entry={entry} />}
+                      {((entry.status === "done" && results.length > 0) ||
+                        (entry.status === "loading" && entry.answer)) && <Answer entry={entry} />}
                     </section>
                   );
                 })}

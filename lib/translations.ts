@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { Entry } from "@/lib/history";
-import { languageOf } from "@/lib/language";
+import { languageOf, questionLanguage } from "@/lib/language";
 import { useLanguage, useSwitchedAt, type Language } from "@/lib/preferences";
 
 type PassageText = { title: string; heading: string | null; content: string };
@@ -26,6 +26,8 @@ async function request(body: object): Promise<Translation> {
 export function useAnswerLanguage(entry: Entry): Language {
   const language = useLanguage();
   const switchedAt = useSwitchedAt();
+  // The first words of an answer don't tell its language yet, but the question does.
+  if (entry.status === "loading") return questionLanguage(entry.question) ?? language;
   if (!entry.answer || entry.askedAt < switchedAt) return language;
   return languageOf(entry.answer);
 }

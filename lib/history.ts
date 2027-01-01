@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import type { CitedPassage } from "@/components/Citation";
+import type { Stage } from "@/lib/ask-events";
 
 // Questions and their answers. Guests keep them in this browser only (localStorage);
 // for a logged-in visitor the server saves them and they are loaded from the account.
@@ -16,7 +17,9 @@ export type Entry = {
   askedAt: number;
   question: string;
   status: "loading" | "done" | "error";
-  answer?: string | null;
+  stage?: Stage; // while loading
+  passages?: number; // how many the answer is being written from
+  answer?: string | null; // while loading: the part written so far
   results?: Result[];
   message?: string;
   needsAccount?: boolean; // the guest limit was reached
@@ -27,7 +30,8 @@ const MAX_ENTRIES = 50;
 const NONE: Entry[] = [];
 
 export type Tier = "guest" | "user" | "employee";
-type State = { entries: Entry[]; tier: Tier };
+export type OwnerLink = { href: string; label: string };
+type State = { entries: Entry[]; tier: Tier; ownerLink?: OwnerLink };
 
 let entries: Entry[] = NONE; // oldest first
 let state: State = { entries: NONE, tier: "guest" };
@@ -35,6 +39,7 @@ const INITIAL = state;
 // The user id, null for a guest, undefined until we know which of the two it is.
 let account: string | null | undefined;
 let tier: Tier = "guest";
+let ownerLink: OwnerLink | undefined; // only the site's owner gets one from the server
 const listeners = new Set<() => void>();
 
 function read(): Entry[] {
@@ -47,7 +52,7 @@ function read(): Entry[] {
 }
 
 function notify() {
-  state = { entries, tier };
+  state = { entries, tier, ownerLink };
   listeners.forEach((listener) => listener());
 }
 
@@ -97,6 +102,7 @@ export async function setAccount(userId: string | null) {
   if (account !== undefined) entries = NONE;
   account = userId;
   tier = "guest";
+  ownerLink = undefined;
   if (userId === null) {
     save([...read(), ...entries]);
     return;
@@ -109,6 +115,7 @@ export async function setAccount(userId: string | null) {
     const saved = new Set(data.entries.map((e) => e.id));
     entries = [...data.entries, ...entries.filter((e) => !saved.has(e.id))];
     tier = data.tier;
+    ownerLink = data.ownerLink;
     notify();
   } catch {
     // Offline: the page still works, only without the older questions.
@@ -135,7 +142,11 @@ export function addEntry(question: string, chatId: string | null): Entry {
 }
 
 export function updateEntry(id: string, patch: Partial<Entry>) {
-  save(entries.map((e) => (e.id === id ? { ...e, ...patch } : e)));
+  const next = entries.map((e) => (e.id === id ? { ...e, ...patch } : e));
+  if (patch.status === "done") return save(next);
+  // Nothing to keep yet. This runs for every piece of an answer, so it must not write to storage.
+  entries = next;
+  notify();
 }
 
 /** Resolves to false when the account's copy could not be deleted; the list is then unchanged. */

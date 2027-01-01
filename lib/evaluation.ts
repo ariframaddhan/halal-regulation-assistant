@@ -159,7 +159,9 @@ function averagePrecision(useful: boolean[]): number {
 export async function evaluate(reference: Reference, active: Meter): Promise<QuestionResult> {
   const { question, documents, facts } = reference;
   const language = questionLanguage(question) ?? "id";
-  const passages = await findPassages(question, language, active, await loadEmbedding(question));
+  const passages = await findPassages(question, language, active, {
+    storedEmbedding: await loadEmbedding(question),
+  });
 
   const [context, { answer, statements }] = await Promise.all([
     passages.length > 0

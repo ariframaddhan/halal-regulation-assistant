@@ -1,8 +1,9 @@
 import Anthropic from "@anthropic-ai/sdk";
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { getVisitor, saveHistory } from "@/lib/account";
 import { generateAnswer } from "@/lib/answer";
 import { findAnswer, storeAnswer, type CachedAnswer } from "@/lib/answer-cache";
+import { eventStream, type AskEvent } from "@/lib/ask-events";
 import type { Language } from "@/lib/preferences";
 import { questionLanguage } from "@/lib/language";
 import { findPassages } from "@/lib/passages";
@@ -43,23 +44,57 @@ async function findNewAnswer(
   question: string,
   language: Language,
   meter: Meter,
+  send: (event: AskEvent) => void,
 ): Promise<CachedAnswer> {
-  const results = await findPassages(question, language, meter);
+  send({ type: "stage", stage: "searching" });
+  const results = await findPassages(question, language, meter, {
+    onRerank: () => send({ type: "stage", stage: "reading" }),
+  });
 
   // Nothing relevant: skip the model entirely (costs nothing).
   if (results.length === 0) return { answer: null, results: [] };
 
-  const generated = await meter.time("answerMs", () => generateAnswer(question, results, language));
+  send({ type: "stage", stage: "writing", passages: results.length });
+  let started = false;
+  const generated = await meter.time("answerMs", () =>
+    generateAnswer(question, results, language, (text) => {
+      if (!started) send({ type: "results", results });
+      started = true;
+      send({ type: "text", text });
+    }),
+  );
   // Claude judged that the passages don't answer the question: show the
   // plain "not found" message and hide the passages.
   return generated.notFound ? { answer: null, results: [] } : { answer: generated.text, results };
 }
 
-export async function POST(request: Request) {
-  return metered("ask", (meter) => handle(request, meter));
+/**
+ * Answers with ordinary JSON when the reply is known at once (refused, or answered before), and
+ * otherwise with a stream of events, see lib/ask-events.ts.
+ */
+export function POST(request: Request) {
+  return new Promise<Response>((resolve, reject) => {
+    const events = eventStream();
+    const startStream = () => {
+      resolve(events.response());
+      return events.send;
+    };
+    const work = metered("ask", (meter) => handle(request, meter, startStream))
+      .then((response) => {
+        if (response) resolve(response);
+      }, reject)
+      .finally(events.close);
+    // A visitor who leaves halfway has used a question, so the answer is still finished and saved.
+    after(work);
+  });
 }
 
-async function handle(request: Request, meter: Meter) {
+/** Returns the response, or nothing when `startStream` was used and the events hold the answer. */
+async function handle(
+  request: Request,
+  meter: Meter,
+  startStream: () => (event: AskEvent) => void,
+): Promise<Response | undefined> {
   let question = "";
   let id = "";
   let chatId = "";
@@ -87,6 +122,7 @@ async function handle(request: Request, meter: Meter) {
   const answerLanguage = questionLanguage(question) ?? language;
 
   let guestCharged = false;
+  let send: ((event: AskEvent) => void) | undefined;
   try {
     const visitor = await getVisitor();
     meter.tier = visitor.tier;
@@ -116,7 +152,9 @@ async function handle(request: Request, meter: Meter) {
     // An earlier answer costs nothing, so it is given even when the spend cap is reached.
     const cached = await findAnswer(question, answerLanguage);
     meter.cached = cached !== null;
-    const { answer, results } = cached ?? (await findNewAnswer(question, answerLanguage, meter));
+    if (!cached) send = startStream();
+    const { answer, results } =
+      cached ?? (await findNewAnswer(question, answerLanguage, meter, send!));
     if (!cached) await storeAnswer(question, answerLanguage, { answer, results });
     meter.outcome = answer === null ? "not_found" : "answered";
 
@@ -129,6 +167,10 @@ async function handle(request: Request, meter: Meter) {
       }
     }
 
+    if (send) {
+      send({ type: "done", answer, results });
+      return;
+    }
     return NextResponse.json({
       bestScore: Math.max(0, ...results.map((r) => r.score)),
       minScore: MIN_SCORE,
@@ -139,15 +181,29 @@ async function handle(request: Request, meter: Meter) {
   } catch (error) {
     meter.outcome = error instanceof SpendCapError ? "capped" : "error";
     if (guestCharged) await refundGuest(request).catch(console.error);
+    const busy =
+      error instanceof RateLimitError ||
+      (error instanceof Anthropic.APIError && error.status === 429);
+    if (send) {
+      // The status was already sent, so the error is an event.
+      const capped = error instanceof SpendCapError;
+      if (!capped && !busy) console.error(error);
+      send({
+        type: "error",
+        error: capped
+          ? t.capped(formatResetTime(error.retryAfter, language))
+          : busy
+            ? t.busy
+            : t.failed,
+      });
+      return;
+    }
     if (error instanceof SpendCapError) {
       return NextResponse.json(
         { error: t.capped(formatResetTime(error.retryAfter, language)) },
         { status: 503, headers: { "Retry-After": String(error.retryAfter) } },
       );
     }
-    const busy =
-      error instanceof RateLimitError ||
-      (error instanceof Anthropic.APIError && error.status === 429);
     if (busy) {
       return NextResponse.json(
         { error: t.busy },

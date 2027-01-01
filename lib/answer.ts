@@ -61,14 +61,17 @@ export function formatPassages(passages: SearchResult[]): string {
     .join("\n\n");
 }
 
+/** Writes the answer. `onText` gets it piece by piece, but never any part of NOT_FOUND. */
 export async function generateAnswer(
   question: string,
   passages: SearchResult[],
   language: Language,
+  onText?: (piece: string) => void,
 ) {
-  await meter().allowSpending();
+  const active = meter();
+  await active.allowSpending();
   const client = new Anthropic(); // reads ANTHROPIC_API_KEY
-  const message = await client.messages.create({
+  const stream = client.messages.stream({
     model: MODEL,
     max_tokens: 6000,
     output_config: { effort: "medium" },
@@ -80,9 +83,31 @@ export async function generateAnswer(
       },
     ],
   });
-  meter().add(MODEL, message.usage.input_tokens, message.usage.output_tokens);
 
-    const text = message.content
+  let sent = 0;
+  if (onText) {
+    stream.on("text", (_, soFar) => {
+      const text = soFar.trimStart();
+      // Wait until it is certain that this is not the "not found" reply.
+      if (NOT_FOUND.startsWith(text) || text.startsWith(NOT_FOUND)) return;
+      onText(text.slice(sent));
+      sent = text.length;
+    });
+  }
+
+  // An answer that breaks off halfway has still cost money.
+  let usage = { input_tokens: 0, output_tokens: 0 };
+  stream.on("streamEvent", (_, snapshot) => {
+    usage = snapshot.usage;
+  });
+  let message: Anthropic.Message;
+  try {
+    message = await stream.finalMessage();
+  } finally {
+    active.add(MODEL, usage.input_tokens, usage.output_tokens);
+  }
+
+  const text = message.content
     .flatMap((block) => (block.type === "text" ? [block.text] : []))
     .join("")
     .trim();
